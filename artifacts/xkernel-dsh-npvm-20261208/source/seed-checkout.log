@@ -1,0 +1,12 @@
+47236f2313a2f003c6312ab5700f2a946c4f01f9   19705 AGENTS.md
+c1f7a78e89e4e4dc7b86664c3b3c76eb5eee1785    1065 LICENSE
+7941e30f7bdca9391befe39b9115d211157fa42d    2673 README.md
+3adc57ce89b3c30e6a6dbaa14dc35df944d52926    3371 README.zh.md
+246b7c60f0363e01ab85e10b12d37869da4ff766   22896 package.json
+050cc8afa669b729229c407c265447be3e4dc70a    7607 pnpm-workspace.yaml
+1403de7e531952d6aeb2ee3710ec0a11e631c55d    8618 apps/cli/README.md
+2b6f507a7b8205b9ed75aea0f876b11b660b6bac    8447 apps/cli/README.zh.md
+90a3c118d53fe8657ef6f72508c6b38952eaaf04    9177 apps/cli/package.json
+614355f7ae436727f857899bb08bae2e23a65c87    2880 apps/cli/src/bin.ts
+HEAD is now at da0d984 Merge pull request #9900 from deepseek-harness/worktree-release-dsh-0.2.3-alpha.4
+Verified partial checkout and clean working tree

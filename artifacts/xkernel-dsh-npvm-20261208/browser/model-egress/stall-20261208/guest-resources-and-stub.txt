@@ -1,0 +1,12 @@
+Guest configured vCPUs: 2
+Guest configured RAM: 2048 MiB
+Guest MemTotal: 2071804 kB
+Guest MemAvailable: 1709876 kB
+Guest MemFree: 1620188 kB
+Guest load averages: 0.00 0.01 0.00
+Guest swap total: 0 kB
+Host free and usable RAM: approximately 9.9 GB available
+Two-second crosvm thread deltas from /proc thread stat counters:
+  vcpu0 user 3803 -> 3857, system 67 -> 68
+  vcpu1 user 3309 -> 3339, system 59 -> 59
+See current-independent-http.txt for the successful independent HTTP test.

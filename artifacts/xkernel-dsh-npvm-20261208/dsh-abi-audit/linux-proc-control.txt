@@ -1,0 +1,6 @@
+linux_devnull_fdlink=/dev/null
+/proc/net/unix True
+/proc/net/tcp True
+/proc/self/task/self/syscall True
+/proc/self/mem True
+linux_node v26.14.0 buffers 16777216 rss_nonzero true cpus_nonzero true

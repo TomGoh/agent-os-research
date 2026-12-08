@@ -1,0 +1,109 @@
+format_version = 1
+owner = "xkernel-test-harness"
+image = "xkernel-rootfs-glibc-aarch64.img"
+distro = "debian"
+libc = "glibc"
+arch = "aarch64"
+arch_alias = "arm64"
+profile = "test"
+generated_at_utc = "2026-11-20T02:37:09Z"
+
+[policy]
+repository = "xkernel-test-harness"
+x_kernel_image_scope = "generic boot rootfs only"
+
+[[component]]
+name = "UnixBench"
+path = "/root/UnixBench"
+status = "installed"
+
+[[component]]
+name = "fio"
+path = "/root/fio"
+status = "installed"
+extra = ["/usr/local/bin/fio"]
+
+[[component]]
+name = "iperf3"
+path = "/root/iperf3"
+status = "installed"
+
+[[component]]
+name = "pjdfstest"
+scope = "filesystem behavior"
+path = "/usr/pjdfstest"
+status = "installed"
+
+[[component]]
+name = "xfstests"
+scope = "filesystem regression"
+path = "/usr/xfstests"
+status = "installed"
+
+[[component]]
+name = "stress-ng"
+scope = "soak workloads"
+path = "/root/longevity/stress-ng"
+status = "installed"
+
+[[component]]
+name = "fsstress"
+scope = "filesystem soak"
+path = "/root/longevity/fsstress"
+status = "installed"
+
+[[component]]
+name = "schbench"
+path = "/root/schbench"
+status = "installed"
+[[component]]
+name = "xtee-guest"
+scope = "TEE regression guest assets"
+path = "/tee/ta"
+status = "installed"
+extra = ["/vsock-manager"]
+[[component]]
+name = "iptables legacy acceptance"
+path = "/usr/iptables-tests"
+status = "installed"
+scope = "pinned upstream test sources; harness selects the IPv4 filter profile"
+extra = ["/usr/sbin/xtables-legacy-multi"]
+
+[[component]]
+name = "e2fuzz"
+path = "/usr/local/sbin/e2fuzz"
+status = "installed"
+
+[[component]]
+name = "libc-test"
+path = "/usr/libc-test"
+status = "installed"
+scope = "upstream functional/math/regression targets available to glibc"
+
+[[component]]
+name = "glibc testsuite"
+path = "/usr/glibc-test"
+status = "installed"
+scope = "upstream source and build artifacts"
+
+[[component]]
+name = "LTP full suite"
+path = "/opt/ltp"
+status = "installed"
+
+[[component]]
+name = "Open POSIX Test Suite"
+path = "/usr/open-posix"
+status = "installed"
+scope = "conformance/functional/stress including stress/threads and stress/semaphores"
+
+[[component]]
+name = "vm-scalability"
+path = "/root/vm-scalability"
+status = "installed"
+scope = "static glibc usemem and bounded daily helpers"
+
+[maintenance]
+base_release = "rootfs-v20261118"
+source_commit = "daf99804"
+operation = "Add distro iptables and diffutils plus pinned upstream acceptance sources; retain existing libc and test assets"

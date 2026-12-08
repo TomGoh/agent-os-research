@@ -1,0 +1,46 @@
+pid=11783
+beb813aa0fb37531c4bffdbf1d309d007b9b1300c011353b8e8f94c7106892ec  /proc/11783/exe
+/apex/com.android.virt/bin/crosvm
+--no-syslog
+run
+--disable-sandbox
+--hypervisor
+xhyper
+--cpus
+2
+--mem
+2048
+--hugepages
+--no-pmu
+--no-balloon
+--no-usb
+--params
+panic=-1 console=ttyS0 loglevel=8
+--serial
+type=stdout,hardware=serial,num=1,console=true,earlycon=true,stdin=true
+--socket
+/data/local/tmp/xkernel-dsh-20261208/crosvm.sock
+--block
+path=/data/local/tmp/xkernel-dsh-20261208/dummy.img,ro=true
+--block
+path=/data/local/tmp/xkernel-dsh-20261208/rootfs.img,ro=false
+--net
+tap-name=xkdsh0,mac=02:00:00:00:02:15
+/data/local/tmp/xkernel-dsh-20261208/Image
+lrwx------ 1 root root 64 2026-12-08 16:47 10 -> anon_inode:xhyper-vm
+lrwx------ 1 root root 64 2026-12-08 16:47 100 -> anon_inode:xhyper-vm
+lrwx------ 1 root root 64 2026-12-08 16:47 128 -> /dev/xhyper
+lrwx------ 1 root root 64 2026-12-08 16:47 129 -> anon_inode:xhyper-vm
+lrwx------ 1 root root 64 2026-12-08 16:47 131 -> /dev/xhyper
+lrwx------ 1 root root 64 2026-12-08 16:47 132 -> anon_inode:xhyper-vm
+lrwx------ 1 root root 64 2026-12-08 16:47 134 -> /dev/xhyper
+lrwx------ 1 root root 64 2026-12-08 16:47 135 -> anon_inode:xhyper-vm
+lrwx------ 1 root root 64 2026-12-08 16:47 136 -> /dev/xhyper
+lrwx------ 1 root root 64 2026-12-08 16:47 137 -> anon_inode:xhyper-vm
+lrwx------ 1 root root 64 2026-12-08 16:47 144 -> /dev/xhyper
+lrwx------ 1 root root 64 2026-12-08 16:47 145 -> anon_inode:xhyper-vm
+lrwx------ 1 root root 64 2026-12-08 16:47 4 -> /dev/xhyper
+lrwx------ 1 root root 64 2026-12-08 16:47 7 -> anon_inode:xhyper-vm
+lrwx------ 1 root root 64 2026-12-08 16:47 8 -> /dev/xhyper
+lrwx------ 1 root root 64 2026-12-08 16:47 9 -> /dev/xhyper
+lrwx------ 1 root root 64 2026-12-08 16:47 98 -> anon_inode:xhyper-vm

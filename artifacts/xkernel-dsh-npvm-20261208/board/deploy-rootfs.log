@@ -1,0 +1,5 @@
+/home/haoze/Kylin/agent-os/artifacts/xkernel-dsh-npvm-20261208/rootfs/output/xkernel-rootfs-dsh-glibc-aarch64.img: OK
+2026-12-08T16:46:00+08:00
+/home/haoze/Kylin/agent-os/artifacts/xkernel-dsh-npvm-20261208/rootfs/output/xkernel-rootfs-dsh-glibc-aarch64.img: 1 file pushed, 0 skipped. 204.2 MB/s (3064504320 bytes in 14.311s)
+7d1ab09755660851694b7a8c2a9f59510d71d5fbaed481e1b3642bb5f491d15e  /data/local/tmp/xkernel-dsh-20261208/rootfs.img
+2026-12-08T16:46:18+08:00

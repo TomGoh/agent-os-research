@@ -1,0 +1,21 @@
+Matching session logs: 1
+{"type":"assistant/attempt","seq":28,"time":1796749391629}
+{"type":"llm/retry","seq":29,"time":1796749391632,"retry":5,"maxRetries":5,"delayMs":8234.471470555263,"code":"TRANSPORT"}
+{"type":"llm/retry-started","seq":30,"time":1796749399867}
+{"type":"assistant/attempt","seq":31,"time":1796749410380}
+{"type":"step/end","seq":32,"time":1796749410382}
+{"type":"turn/end","seq":33,"time":1796749410385,"kind":"error","code":"TRANSPORT"}
+{"type":"turn/start","seq":35,"time":1796749518591}
+{"type":"step/start","seq":37,"time":1796749518638}
+{"type":"assistant/attempt","seq":39,"time":1796749529167}
+{"type":"llm/retry","seq":40,"time":1796749529168,"retry":1,"maxRetries":5,"delayMs":513.8205698102504,"code":"TRANSPORT"}
+{"type":"llm/retry-started","seq":41,"time":1796749529681}
+{"type":"assistant/attempt","seq":42,"time":1796749540191}
+{"type":"llm/retry","seq":43,"time":1796749540193,"retry":2,"maxRetries":5,"delayMs":983.915029237603,"code":"TRANSPORT"}
+{"type":"llm/retry-started","seq":44,"time":1796749541177}
+{"type":"assistant/attempt","seq":45,"time":1796749551708}
+{"type":"llm/retry","seq":46,"time":1796749551709,"retry":3,"maxRetries":5,"delayMs":2128.3444930185574,"code":"TRANSPORT"}
+{"type":"llm/retry-started","seq":47,"time":1796749553839}
+{"type":"assistant/attempt","seq":48,"time":1796749558491}
+{"type":"step/end","seq":49,"time":1796749558494}
+{"type":"turn/end","seq":50,"time":1796749558494,"kind":"aborted"}

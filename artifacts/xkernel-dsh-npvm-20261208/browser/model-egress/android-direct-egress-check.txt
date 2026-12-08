@@ -1,0 +1,5 @@
+2026-12-08 Android 10.42.27.18, frozen ordinary XHyper baseline, active x-kernel 7745e7a57.
+Android one-shot TCP listener on private TAP 10.0.2.2:17895 forwarded directly to api.deepseek.com:443.
+Guest Node.js v24.22.3 connected with servername=api.deepseek.com and rejectUnauthorized=true.
+GET /models sent with no credentials. Guest TLS authorization: 1. HTTP status: 401.
+The temporary listener was gone after the check. The existing Web and model relay were still listening.

@@ -1,0 +1,34 @@
+format-version = 8
+package = "entry"
+guest-ip = "10.0.2.15"
+gateway = "10.0.2.2"
+unittest = false
+coverage-enabled = false
+build-id = "eaf928de70807fd6f2b97de0b751857a163f1b9d5d0f5b5bd56a54e80fcafa7e"
+
+[build-info]
+arch = "aarch64"
+platform = "kplat-aarch64"
+target = "aarch64-unknown-none-softfloat"
+build-mode = "release"
+build-machine = "root@localhost.localdomain"
+default-log-level = "warn"
+backtrace = false
+nr-cpus-max = 2
+vmm-enabled = false
+config-sha256 = "3e465508d970d117694c9830e5c51a4598ab007c6657eeb92cb84778fc04cf72"
+git-commit = "7745e7a57ec23c1d0c957ace7dc4a6f7462b8ae9"
+git-dirty = "false"
+build-time = "2026-12-08T08:29:43.562164016Z"
+
+[kernel-elf]
+path = "kernel.elf"
+size = 12785480
+
+[kernel-debug-elf]
+path = "kernel.debug.elf"
+size = 352836672
+
+[kernel-image]
+path = "kernel.bin"
+size = 12685329

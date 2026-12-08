@@ -1,0 +1,10 @@
+Guest control startup marker unavailable
+Android direct TAP control: no HTTP status
+Android direct TAP dsh: no HTTP status
+GUEST_SELF_DSH=timeout
+GUEST_SELF_DSH=ECONNRESET
+Minimal Guest HTTP server executed its listen callback
+10.0.2.15:3085: HTTP 200
+10.0.2.15:3080: no HTTP status, exit 124
+127.0.0.1:13080: no HTTP status, exit 124
+Guest control startup marker visible: True

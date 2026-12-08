@@ -1,0 +1,10 @@
+Identified the DSH Web process in the Guest (PID 213)
+INSPECTOR local socket ready
+STACK processTimers timers 604
+Only DSH was stopped; it exited on SIGTERM
+Restarted DSH Web, Guest PID 337
+DSH PID 337 stopped on SIGKILL after SIGTERM timeout
+DSH restarted on a clean internal listening port 3086, PID 394
+Android direct TAP to port 3086: HTTP 401
+LISTEN      0      5      127.0.0.1:13080              0.0.0.0:*                   users:(("toybox",pid=19900,fd=3))
+Android localhost 13080 through newly targeted Guest port: HTTP 401 -> 303 -> 200, HTML 48200 bytes

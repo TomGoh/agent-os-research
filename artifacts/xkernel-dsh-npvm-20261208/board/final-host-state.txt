@@ -1,0 +1,10 @@
+2026-12-08T16:49:51+08:00
+663d31c5-3134-4861-af40-a1da5a8faccf
+6.6.103kylin6.6-fortest-4k-g7afaa6ce029f
+BOOT_IMAGE=/xhyper.img acpi=force efi=noruntime console=/dev/ttyAMA0,115200 root=/dev/ram0 elevator=deadline rootwait rw ftg340.allMapInOne=0 ftd330_drm_dc.overlay_enable=1 ftd330_drm_dc.overlay_only_fc=1 pcie_aspm=force loglevel=4 androidboot.hardware=pd2508 androidboot.selinux=permissive hypervisor.version=xhyper-1 kvm-arm.mode=none androidboot.slot_suffix=_a androidboot.boot_device=nvme0n1 earlycon=pl011,0x18002000 androidboot.hypervisor.vm.supported=1 androidboot.hypervisor.protected_vm.supported=1 androidboot.hypervisor.memory_reclaim.supported=0 androidboot.hypervisor.version=xhyper-1 acpi_rsdp=0xf3c4a040 acpi=force efi=noruntime
+14938134872a7d02f4848f7b6ec713d574ec77ff3b7f7ca8d6320f49a1c39958  /sys/kernel/notes
+beb813aa0fb37531c4bffdbf1d309d007b9b1300c011353b8e8f94c7106892ec  /apex/com.android.virt/bin/crosvm
+Running VMs: []
+test_vm_tap_and_socket_clean
+drwxrwxrwx 2 shell shell 4096 2026-12-08 16:49 /data/local/tmp/xkernel-dsh-20261208
+700 shell:shell /data/local/tmp/xkernel-dsh-20261208

@@ -1,0 +1,31 @@
+2026-12-08T16:40:00+08:00
+663d31c5-3134-4861-af40-a1da5a8faccf
+Running VMs: []
+processes
+installed_paths
+missing /system/xkernel
+missing /system/bin/xkernel_vm_launcher
+missing /system_ext/xkernel
+missing /vendor/xkernel
+missing /data/misc/xkernel_vm
+missing /data/local/tmp/xkernel-dsh-20261208
+system_image_names
+service_properties
+[init.svc.vendor.keymint-default]: [running]
+[init.svc_debug_pid.vendor.keymint-default]: [326]
+[ro.boottime.vendor.keymint-default]: [2600993360]
+[ro.build.version.security_patch]: [2025-12-05]
+[ro.starkylin.security.enabled]: [false]
+[ro.starkylin.security.gm.apk.enabled]: [false]
+[ro.starkylin.security.vtee.enabled]: [false]
+[ro.vendor.build.security_patch]: [2025-12-05]
+[security.perf_harden]: [1]
+[xk.vm.keymint.enabled]: [1]
+init_config
+registered_keymint
+31	android.hardware.security.keymint.IKeyMintDevice/default: [android.hardware.security.keymint.IKeyMintDevice]
+32	android.hardware.security.keymint.IRemotelyProvisionedComponent/default: [android.hardware.security.keymint.IRemotelyProvisionedComponent]
+keymint_pid=326
+/vendor/bin/hw/android.hardware.security.keymint-service
+/vendor/etc/init/android.hardware.security.keymint-service.rc:service vendor.keymint-default /vendor/bin/hw/android.hardware.security.keymint-service
+/vendor/etc/init/hw/init.pd2508.rc:    setprop xk.vm.keymint.enabled 1

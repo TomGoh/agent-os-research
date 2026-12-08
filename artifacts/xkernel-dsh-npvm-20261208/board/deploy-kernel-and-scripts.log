@@ -1,0 +1,9 @@
+2026-12-08T16:45:11+08:00
+/home/haoze/Kylin/agent-os/artifacts/xkernel-dsh-npvm-20261208/rebase/kernel.bin: 1 file pushed, 0 skipped. 137.4 MB/s (12685329 bytes in 0.088s)
+/home/haoze/Kylin/agent-os/artifacts/xkernel-dsh-npvm-20261208/board/dummy.img: 1 file pushed, 0 skipped. 2705.5 MB/s (8388608 bytes in 0.003s)
+/home/haoze/Kylin/agent-os/artifacts/xkernel-dsh-npvm-20261208/board/run-xkernel.sh: 1 file pushed, 0 skipped. 17.6 MB/s (2070 bytes in 0.000s)
+/home/haoze/Kylin/agent-os/artifacts/xkernel-dsh-npvm-20261208/board/http-response.sh: 1 file pushed, 0 skipped. 5.5 MB/s (474 bytes in 0.000s)
+32ed16baf9b3cf907163e63243af511737549093bdaf56a3f803802bb1f75bbd  /data/local/tmp/xkernel-dsh-20261208/Image
+2daeb1f36095b44b318410b3f4e8b5d989dcc7bb023d1426c492dab0a3053e74  /data/local/tmp/xkernel-dsh-20261208/dummy.img
+005cc6a5ff8e8c2d318ea5b11e348a090360bb38e271036ce9fd4b7d9199ad00  /data/local/tmp/xkernel-dsh-20261208/run-xkernel.sh
+4450920d5c9feefdeecef2d7c6cda1ba93fbba5aad80890e5c351c5b8c9b2056  /data/local/tmp/xkernel-dsh-20261208/http-response.sh

@@ -1,0 +1,11 @@
+bwrap_package_verified=1
+BWRAP_AUDIT_END=1
+First run: the package transferred successfully. Namespace readlink returned EINVAL. The second probe uses the namespace inode for validation.
+bwrap_package_verified=1
+bwrap_outer_mount_namespace_isolated=1
+bwrap_extract=exit:0
+bwrap_version=exit:0
+bwrap_version_out=bubblewrap 0.13.1
+bwrap_dsh_readonly=exit:1
+bwrap_dsh_readonly_error=bwrap: Can't bind mount /dev/null on null: Unable to open destination O_PATH fd "/newroot/null": No such file or directory
+BWRAP_AUDIT_END=0

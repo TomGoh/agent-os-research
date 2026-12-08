@@ -1,0 +1,3 @@
+[submodule "agents/deepseek-harness"]
+	path = agents/deepseek-harness
+	url = https://github.com/TomGoh/deepseek-harness.git

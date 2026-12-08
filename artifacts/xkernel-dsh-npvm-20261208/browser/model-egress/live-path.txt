@@ -1,0 +1,9 @@
+663d31c5-3134-4861-af40-a1da5a8faccf
+launcher=13391
+crosvm=13417
+relay=13461
+api-relay=14969
+listener=0100007F:3318
+listener=0202000A:45E2
+host-9 localfilesystem:/data/local/tmp/xkernel-dsh-20261208/api-egress/host-relay.sock tcp:46241
+

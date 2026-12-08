@@ -1,0 +1,10 @@
+Old DSH PID 477 stopped via SIGKILL
+Guest port 3088 started with the default browser compression settings and sanitized model diagnostics
+LISTEN      0      5      127.0.0.1:13080              0.0.0.0:*                   users:(("toybox",pid=23583,fd=3))
+Stopped Guest Web PID 541 at port 3088
+Started DSH on Guest 3089 with the temporary Web transport configuration
+LISTEN      0      5      127.0.0.1:13080              0.0.0.0:*                   users:(("toybox",pid=23896,fd=3))
+Stopped Guest Web PID 573 at port 3089
+Guest loopback HTTP: 401
+Guest relay started on TAP port 3091
+LISTEN      0      5      127.0.0.1:13080              0.0.0.0:*                   users:(("toybox",pid=24603,fd=3))

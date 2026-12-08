@@ -1,0 +1,21 @@
+==> latest rootfs release resolves to: rootfs-v20261120
+==> resolving Gitee release: openkylin/starry-test-harness rootfs-v20261120
+curl: (22) The requested URL returned error: 403
+==> Gitee release tag not found via API: openkylin/starry-test-harness rootfs-v20261120
+==> Gitee API metadata unavailable; falling back to release direct URLs
+    SHA256SUMS
+  % Total    % Received % Xferd  Average Speed  Time    Time    Time   Current
+                                 Dload  Upload  Total   Spent   Left   Speed
+  0      0   0      0   0      0      0      0                              0  0      0   0      0   0      0      0      0                              0100    154   0    154   0      0    828      0                              0100    154   0    154   0      0    827      0                              0
+  0      0   0      0   0      0      0      0                              0100    217   0    217   0      0    779      0                              0100    217   0    217   0      0    779      0                              0
+  0      0   0      0   0      0      0      0                              0  0      0   0      0   0      0      0      0                              0100   1657 100   1657   0      0   3474      0                              0100   1657 100   1657   0      0   3474      0                              0100   1657 100   1657   0      0   3473      0                              0
+    xkernel-rootfs-glibc-aarch64.img.manifest.toml
+  % Total    % Received % Xferd  Average Speed  Time    Time    Time   Current
+                                 Dload  Upload  Total   Spent   Left   Speed
+  0      0   0      0   0      0      0      0                              0  0      0   0      0   0      0      0      0                              0100    190   0    190   0      0   1106      0                              0100    190   0    190   0      0   1105      0                              0
+  0      0   0      0   0      0      0      0                              0100    285   0    285   0      0    812      0                              0100    285   0    285   0      0    811      0                              0
+  0      0   0      0   0      0      0      0                              0  0      0   0      0   0      0      0      0                              0100   2430 100   2430   0      0   4383      0                              0100   2430 100   2430   0      0   4382      0                              0100   2430 100   2430   0      0   4381      0                              0
+==> reconstructing split rootfs archives
+==> verifying SHA256SUMS
+xkernel-rootfs-glibc-aarch64.img.manifest.toml: OK
+Release assets ready: /home/haoze/Kylin/agent-os/artifacts/xkernel-dsh-npvm-20261208/rootfs/upstream-release

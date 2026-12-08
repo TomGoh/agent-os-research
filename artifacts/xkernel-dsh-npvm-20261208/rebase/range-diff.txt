@@ -1,0 +1,413 @@
+1:  e8b9d9083 ! 1:  fa9445c2e feat(gunyah): run as a protected VM under the Gunyah hypervisor
+    @@ Commit message
+     
+      ## Jenkinsfile ##
+     @@ Jenkinsfile: def ciBuildStages() {
+    -         type: 'build',
+    +         arch: 'aarch64',
+              platform: 'kplat-aarch64-virtcca',
+              defconfig: 'platforms/kplat-aarch64/qemu_virtcca_defconfig',
+     +    ], [
+     +        name: 'Build Check: aarch64-crosvm-gunyah',
+     +        failure: 'clippy 或 build 失败',
+     +        type: 'build',
+    ++        arch: 'aarch64',
+     +        platform: 'aarch64-crosvm-virt',
+     +        defconfig: 'platforms/kplat-aarch64/gunyah_crosvm_defconfig',
+    -     ]]
+    - 
+    -     if (docCheckEnabled()) {
+    +     ], [
+    +         name: 'Lint Check: dylint kplat-aarch64',
+    +         failure: 'dylint 发现违反 docs/code-guidelines 规则的代码',
+     
+      ## Kconfig ##
+     @@ Kconfig: config KFEAT_KVM_MMIO_GUARD
+    @@ Kconfig: config KFEAT_KVM_MMIO_GUARD
+     +
+      config KFEAT_ARM_TIMER_RESUME_FIXUP
+          bool "Enable AArch64 virtual timer resume fixup"
+    -     depends on ARCH_AARCH64
+    +     depends on ARCH_AARCH64 && !KFEAT_NMI
+     
+      ## api/kfeat/Cargo.toml ##
+     @@ api/kfeat/Cargo.toml: dice = [
+    @@ api/kfeat/Cargo.toml: dice = [
+     +dma_shared_pool = ["kdriver/dma-shared-pool"]
+      arm_timer_resume_fixup = [
+          "kruntime/arm-timer-resume-fixup",
+    -     "ktask?/arm-timer-resume-fixup",
+    +     "ktask/arm-timer-resume-fixup",
+     
+      ## arch/khal/src/mem/mod.rs ##
+     @@ arch/khal/src/mem/mod.rs: const MAX_REGIONS: usize = 256;
+    @@ drivers/integration/kdriver/Cargo.toml
+     @@ drivers/integration/kdriver/Cargo.toml: display = ["dep:display", "kclass/display"]
+      input = ["dep:input", "kclass/input"]
+      vsock = ["dep:vsock", "kclass/vsock"]
+    - dma-trace = ["kdma/dma-trace"]
+    -+dma-shared-pool = ["kdma/shared-pool"]
+    - 
+    - # Concrete driver selection now gates directly on Cargo features; there is no
+    - # build.rs-generated cfg translation layer anymore.
+    + dma-trace = ["dep:kdma", "kdma/dma-trace"]
+    ++dma-shared-pool = ["dep:kdma", "kdma/shared-pool"]
+    + # Dedicated test-only feature for the descriptor binding cross-thread
+    + # regressions. It must not ride on a concrete driver feature such as `block`.
+    + unittest-threads = ["dep:ktask", "dep:kcpu_id_map", "dep:kcompletion"]
+     
+      ## io/kdma/Cargo.toml ##
+     @@ io/kdma/Cargo.toml: documentation.workspace = true
+    @@ io/kdma/Cargo.toml: documentation.workspace = true
+     +shared-pool = []
+      
+      [dependencies]
+    - alloc-engine = { workspace = true, features = ["tlsf"] }
+    + kiface-mm-api.workspace = true
+    +
+    + ## io/kdma/docs/design.md ##
+    +@@ io/kdma/docs/design.md: transitions.
+    +   `kiface_mm_api::DmaMappingIf::set_mode`, and registers the range with the platform
+    +   (`kplat::dma::prepare`). Deallocation restores platform/mapping state before
+    +   returning the original raw allocation to the allocator.
+    ++- Host-shared backing: the `shared-pool` feature gives the firmware's
+    ++  `restricted-dma-pool` reservation its own allocator. If the reservation is
+    ++  present, both allocation paths and the bounce pool use it. Exhaustion fails
+    ++  the allocation because the host cannot access arbitrary protected-guest RAM.
+    ++  The mapping transitions run after the allocator lock has been released.
+    + - Cacheable allocation: `allocate_dma_memory_cacheable(layout)` allocates the
+    +   same pages and bus address but leaves the linear map's Normal attributes in
+    +   place, so the buffer can be shared with userspace as ordinary memory (a
+    +
+    + ## io/kdma/docs/security.md ##
+    +@@
+    + This analysis covers the entire crate: `src/lib.rs` (public unsafe API
+    + and address translation), `src/dma.rs` (`DmaAllocator`, mapping
+    + bookkeeping, `kiface_mm_api::DmaMappingIf`), and `src/bounce_pool.rs` (the TLSF-backed
+    +-coherent pool). No modules are excluded; the private modules are reachable
+    ++coherent pool), and `src/shared_pool.rs` (the optional firmware-reserved shared
+    ++DMA pool). No modules are excluded; the private modules are reachable
+    + only through the six public unsafe entry points audited below.
+    + 
+    + ## Trust Model
+    +@@ io/kdma/docs/security.md: temporary grants are confined to the bounce pool.
+    +   page-granular ranges for share/unshare bookkeeping; a hook failure
+    +   fails the allocation (`AllocError::NoMemory`), never proceeds
+    +   silently.
+    ++- **Firmware reservation**: `restricted-dma-pool` names the pre-shared
+    ++  physical range. Allocations stay in that range if one is present and are
+    ++  returned only to its original allocator after mapping restoration.
+    + 
+    + ### External Input Entries
+    + 
+     
+      ## io/kdma/src/dma.rs ##
+    -@@ io/kdma/src/dma.rs: use kspin::SpinNoIrq;
+    +@@ io/kdma/src/dma.rs: use kspin::{SpinNoIrq, static_lock};
+      use log::error;
+      use memaddr::{PAGE_SIZE_4K, PhysAddr, VirtAddr, va};
+      
+     +#[cfg(feature = "shared-pool")]
+     +use crate::shared_pool::SharedPoolState;
+      use crate::{
+    -     DMAInfo, DmaBusAddress, DmaDirection,
+    +     DmaBusAddress, DmaDirection, DmaInfo,
+          bounce_pool::{BounceMapping, BouncePool, DMA_BOUNCE_POOL_PAGES, bounce_pool_size},
+    -@@ io/kdma/src/dma.rs: pub(crate) static ALLOCATOR: SpinNoIrq<DmaAllocator> = SpinNoIrq::new(DmaAllocat
+    +@@ io/kdma/src/dma.rs: enum CachePolicy {
+      
+      pub(crate) struct DmaAllocator {
+    -     bounce_pool: Option<BouncePool>,
+    -+    /// Where coherent DMA comes from when the hypervisor shares one window
+    -+    /// with the host. Discovered on first use; see `shared_pool`.
+    +     bounce_pool: BouncePool,
+     +    #[cfg(feature = "shared-pool")]
+     +    shared_pool: SharedPoolState,
+          active_mappings: BTreeMap<u64, BounceMapping>,
+          #[cfg(feature = "dma-trace")]
+          coherent_allocs: BTreeMap<usize, CoherentAllocation>,
+    -@@ io/kdma/src/dma.rs: impl DmaAllocator {
+    -     pub const fn new() -> Self {
+    -         Self {
+    -             bounce_pool: None,
+    -+            #[cfg(feature = "shared-pool")]
+    -+            shared_pool: SharedPoolState::new(),
+    -             active_mappings: BTreeMap::new(),
+    -             #[cfg(feature = "dma-trace")]
+    -             coherent_allocs: BTreeMap::new(),
+    -@@ io/kdma/src/dma.rs: impl DmaAllocator {
+    -     #[track_caller]
+    -     fn alloc_coherent_pages(&mut self, layout: Layout) -> AllocResult<DMAInfo> {
+    -         let num_pages = layout_pages(&layout);
+    --        let vaddr_raw = global_allocator().alloc_dma_pages(
+    --            num_pages,
+    --            PAGE_SIZE_4K.max(layout.align()),
+    --            UsageKind::Dma,
+    --        )?;
+    -+        let align = PAGE_SIZE_4K.max(layout.align());
+    -+        let vaddr_raw = self.alloc_coherent_backing(num_pages, align)?;
+    -         let vaddr = va!(vaddr_raw);
+    -         let flags = MappingFlags::READ
+    -             | MappingFlags::WRITE
+    -@@ io/kdma/src/dma.rs: impl DmaAllocator {
+    -         Ok(dma_info)
+    +@@ io/kdma/src/dma.rs: fn alloc_dma_pages(layout: Layout, policy: CachePolicy) -> AllocResult<DmaInfo>
+    +         return Err(AllocError::InvalidInput);
+    +     }
+    +     let num_pages = layout_pages(&layout);
+    +-    let vaddr_raw = global_allocator().alloc_dma_pages(
+    +-        num_pages,
+    +-        PAGE_SIZE_4K.max(layout.align()),
+    +-        UsageKind::Dma,
+    +-    )?;
+    ++    let align = PAGE_SIZE_4K.max(layout.align());
+    ++    let vaddr_raw = allocate_dma_backing(num_pages, align)?;
+    +     let vaddr = va!(vaddr_raw);
+    +     if policy == CachePolicy::NonCacheable
+    +         && let Err(error) = update_mapping_mode(vaddr, num_pages, DmaMappingMode::Coherent)
+    +     {
+    +         // The device has not seen this allocation. Preserve mainline's rollback:
+    +         // return pages only if restoring their normal mapping also succeeds.
+    +-        restore_and_release(vaddr_raw, num_pages);
+    ++        restore_and_release(vaddr_raw, num_pages, align);
+    +         return Err(error);
+          }
+    +     prepare_platform_dma(v2p(vaddr), num_pages * PAGE_SIZE_4K)?;
+    +@@ io/kdma/src/dma.rs: fn alloc_dma_pages(layout: Layout, policy: CachePolicy) -> AllocResult<DmaInfo>
+    +     Ok(dma_info)
+    + }
+      
+    -+    /// Pick where a coherent allocation comes from.
+    -+    ///
+    -+    /// When the firmware describes a window the hypervisor shares with the
+    -+    /// host, buffers a device must see have to live there. Note this does NOT
+    -+    /// fall back to the page allocator once such a window exists but is full:
+    -+    /// a buffer from the general heap is invisible to the host, and that
+    -+    /// failure surfaces later as a host-side fault rather than here, which is
+    -+    /// far worse than an honest ENOMEM. Falling back is only correct when
+    -+    /// there is no window at all.
+    ++fn allocate_dma_backing(num_pages: usize, align: usize) -> AllocResult<usize> {
+     +    #[cfg(feature = "shared-pool")]
+    -+    fn alloc_coherent_backing(&mut self, num_pages: usize, align: usize) -> AllocResult<usize> {
+    ++    if let Some(pool) = ALLOCATOR.lock().shared_pool.get_mut() {
+     +        let size = num_pages * PAGE_SIZE_4K;
+    -+        if let Some(pool) = self.shared_pool.get_mut() {
+    -+            let layout =
+    -+                Layout::from_size_align(size, align).map_err(|_| AllocError::InvalidInput)?;
+    -+            return pool
+    -+                .allocate(layout)
+    -+                .map(|ptr| ptr.as_ptr() as usize)
+    -+                .inspect_err(|_| {
+    -+                    error!("shared DMA pool exhausted: {size:#x} bytes, align {align:#x}");
+    -+                });
+    -+        }
+    -+        global_allocator().alloc_dma_pages(num_pages, align, UsageKind::Dma)
+    -+    }
+    -+
+    -+    #[cfg(not(feature = "shared-pool"))]
+    -+    fn alloc_coherent_backing(&mut self, num_pages: usize, align: usize) -> AllocResult<usize> {
+    -+        global_allocator().alloc_dma_pages(num_pages, align, UsageKind::Dma)
+    ++        let layout = Layout::from_size_align(size, align).map_err(|_| AllocError::InvalidInput)?;
+    ++        return pool.allocate(layout).map(|ptr| ptr.as_ptr() as usize);
+     +    }
+    ++    global_allocator().alloc_dma_pages(num_pages, align, UsageKind::Dma)
+    ++}
+     +
+    -+    /// Return a coherent allocation to whichever backing it came from.
+    -+    fn free_coherent_backing(&mut self, vaddr_raw: usize, num_pages: usize, align: usize) {
+    -+        // Consumed only when the shared pool is compiled in.
+    -+        let _ = align;
+    -+        #[cfg(feature = "shared-pool")]
+    -+        if self.shared_pool.owns(vaddr_raw) {
+    -+            let size = num_pages * PAGE_SIZE_4K;
+    -+            if let Ok(layout) = Layout::from_size_align(size, align)
+    -+                && let Some(pool) = self.shared_pool.get_mut()
+    ++fn release_dma_backing(vaddr_raw: usize, num_pages: usize, align: usize) {
+    ++    let _ = align;
+    ++    #[cfg(feature = "shared-pool")]
+    ++    {
+    ++        let mut allocator = ALLOCATOR.lock();
+    ++        if allocator.shared_pool.owns(vaddr_raw) {
+    ++            if let Ok(layout) = Layout::from_size_align(num_pages * PAGE_SIZE_4K, align)
+    ++                && let Some(pool) = allocator.shared_pool.get_mut()
+     +            {
+     +                pool.deallocate(vaddr_raw, layout);
+     +            }
+     +            return;
+     +        }
+    -+        global_allocator().dealloc_dma_pages(vaddr_raw, num_pages, UsageKind::Dma);
+     +    }
+    ++    global_allocator().dealloc_dma_pages(vaddr_raw, num_pages, UsageKind::Dma);
+    ++}
+     +
+    -     fn update_flags(
+    -         &mut self,
+    -         vaddr: VirtAddr,
+    + fn update_mapping_mode(vaddr: VirtAddr, num_pages: usize, mode: DmaMappingMode) -> AllocResult<()> {
+    +     let expand_size = num_pages * PAGE_SIZE_4K;
+    +     let mapping = DmaMappingIf::set_mode(vaddr, expand_size, mode).map_err(|_| {
+    +@@ io/kdma/src/dma.rs: pub(crate) unsafe fn deallocate_dma_memory(dma: DmaInfo, layout: Layout) {
+    +             #[cfg(unittest)]
+    +             allocator.test_coherent_allocs.remove(&virt_raw);
+    +         }
+    +-        global_allocator().dealloc_dma_pages(virt_raw, num_pages, UsageKind::Dma);
+    ++        release_dma_backing(virt_raw, num_pages, PAGE_SIZE_4K.max(layout.align()));
+    +     })
+    +     .is_err()
+    +     {
+     @@ io/kdma/src/dma.rs: impl DmaAllocator {
+    -         let _ = self.release_platform_dma(v2p(vaddr), size);
+    -         let _ = self.update_flags(vaddr, num_pages, MappingFlags::READ | MappingFlags::WRITE);
+    +     pub(crate) const fn new() -> Self {
+    +         Self {
+    +             bounce_pool: BouncePool::new(),
+    ++            #[cfg(feature = "shared-pool")]
+    ++            shared_pool: SharedPoolState::new(),
+    +             active_mappings: BTreeMap::new(),
+    +             #[cfg(feature = "dma-trace")]
+    +             coherent_allocs: BTreeMap::new(),
+    +@@ io/kdma/src/dma.rs: fn release_after_restore(restore: AllocResult<()>, release: impl FnOnce()) -> Al
+    +     Ok(())
+    + }
+      
+    +-fn restore_and_release(virt_raw: usize, num_pages: usize) {
+    ++fn restore_and_release(virt_raw: usize, num_pages: usize, align: usize) {
+    +     let restore = update_mapping_mode(va!(virt_raw), num_pages, DmaMappingMode::Normal);
+    +     if release_after_restore(restore, || {
+     -        global_allocator().dealloc_dma_pages(virt_raw, num_pages, UsageKind::Dma);
+    -+        self.free_coherent_backing(virt_raw, num_pages, PAGE_SIZE_4K.max(layout.align()));
+    -     }
+    - 
+    -     /// Maps an existing CPU buffer through the bounce pool for a temporary DMA transaction.
+    ++        release_dma_backing(virt_raw, num_pages, align);
+    +     })
+    +     .is_err()
+    +     {
+     
+      ## io/kdma/src/lib.rs ##
+     @@ io/kdma/src/lib.rs: extern crate alloc;
+    @@ platforms/kplat-aarch64/gunyah_crosvm_defconfig (new)
+     +PCI_RANGES=[(0x70000000, 0x2000000)]
+     +PHYS_BUS_OFFSET=0x0
+     +TASK_STACK_SIZE=0x40000
+    -
+    - ## platforms/kplat-aarch64/src/dma.rs ##
+    -@@
+    - 
+    - #[cfg(feature = "kvm-guest-mem-share")]
+    - use khal::mem::PAGE_SIZE_4K;
+    --#[cfg(feature = "kvm-guest-mem-share")]
+    - use kplat::dma::PlatformDmaIf;
+    - 
+    --#[cfg(feature = "kvm-guest-mem-share")]
+    -+/// The single provider of `PlatformDmaIf` for this platform.
+    -+///
+    -+/// # Single-provider note
+    -+///
+    -+/// `kiface` binds an interface by exporting one symbol per method, so a second
+    -+/// `impl` of the same interface anywhere in the build is a link-time symbol
+    -+/// clash -- not a silent override. Cargo features are additive and cannot be
+    -+/// declared mutually exclusive, so a `#[cfg]` on the `impl` itself stops
+    -+/// working as soon as a second backend appears. The dispatch therefore lives
+    -+/// *inside* the one impl. Same reasoning as the single-provider note on
+    -+/// `nmi_pmu_if_impl!` in `peripherals/pmu.rs`.
+    -+///
+    -+/// Backends:
+    -+///
+    -+/// * `kvm-guest-mem-share` -- pKVM shares DMA pages one at a time via its
+    -+///   private vendor hypercall.
+    -+/// * otherwise -- nothing to do. Under Gunyah the host-visible window is the
+    -+///   `restricted-dma-pool` that crosvm shares once at VM creation, so buffers
+    -+///   are already visible to the host and there is no per-page call to make.
+    - #[impl_dev_interface]
+    - impl PlatformDmaIf {
+    --    fn prepare(paddr: usize, size: usize) -> kerrno::KResult {
+    --        dma_share_pages(paddr, size);
+    -+    fn prepare(pa: usize, size: usize) -> kerrno::KResult {
+    -+        // Consumed by one backend only; keep both signatures warning-free.
+    -+        let _ = (pa, size);
+    -+        #[cfg(feature = "kvm-guest-mem-share")]
+    -+        dma_share_pages(pa, size);
+    -         Ok(())
+    -     }
+    - 
+    --    fn release(paddr: usize, size: usize) -> kerrno::KResult {
+    --        dma_unshare_pages(paddr, size);
+    -+    fn release(pa: usize, size: usize) -> kerrno::KResult {
+    -+        let _ = (pa, size);
+    -+        #[cfg(feature = "kvm-guest-mem-share")]
+    -+        dma_unshare_pages(pa, size);
+    -         Ok(())
+    -     }
+    - }
+    - 
+    --#[cfg(not(feature = "kvm-guest-mem-share"))]
+    --kplat::default_dma_if_impl!();
+    --
+    - #[cfg(feature = "kvm-guest-mem-share")]
+    - fn dma_unshare_pages(paddr: usize, size: usize) {
+    -     let pages = size / PAGE_SIZE_4K;
+    -
+    - ## platforms/kplat-aarch64/src/mmio.rs ##
+    -@@
+    - 
+    - #[cfg(feature = "kvm-mmio-guard")]
+    - use klazy::Once;
+    --#[cfg(feature = "kvm-mmio-guard")]
+    - use kplat::mmio::PlatformMmioIf;
+    - 
+    - #[cfg(feature = "kvm-mmio-guard")]
+    -@@ platforms/kplat-aarch64/src/mmio.rs: pub(crate) fn prepare_boot_memory() {
+    -     initialize_guard_granule();
+    - }
+    - 
+    -+/// The single provider of `PlatformMmioIf` for this platform.
+    -+///
+    -+/// # Single-provider note
+    -+///
+    -+/// `kiface` binds an interface by exporting one symbol per method, so a second
+    -+/// `impl` of the same interface anywhere in the build is a link-time symbol
+    -+/// clash -- not a silent override. Cargo features are additive and cannot be
+    -+/// declared mutually exclusive, so the dispatch lives *inside* the one impl
+    -+/// rather than as a `#[cfg]` on the impl itself. Same reasoning as the
+    -+/// single-provider note on `nmi_pmu_if_impl!` in `peripherals/pmu.rs`.
+    -+///
+    -+/// Backends:
+    -+///
+    -+/// * `kvm-mmio-guard` -- pKVM requires the guest to ask for each MMIO granule
+    -+///   before it may touch it.
+    -+/// * otherwise -- nothing to do. Under Gunyah a guest's device access is
+    -+///   configured by the resource manager when the VM is created, so there is no
+    -+///   run-time authorisation step.
+    -+#[impl_dev_interface]
+    -+impl PlatformMmioIf {
+    -+    fn prepare(pa: usize, size: usize) -> kerrno::KResult {
+    -+        // Consumed by one backend only; keep both signatures warning-free.
+    -+        let _ = (pa, size);
+    -+        #[cfg(feature = "kvm-mmio-guard")]
+    -+        map_guarded_granules(pa, size);
+    -+        Ok(())
+    -+    }
+    -+}
+    -+
+    - #[cfg(feature = "kvm-mmio-guard")]
+    - fn initialize_guard_granule() {
+    -     let (guard_granule_bytes, guard_has_range) = crate::peripherals::kvm::mmio_guard_info();
+    -@@ platforms/kplat-aarch64/src/mmio.rs: fn map_guarded_granules(phys_addr: usize, size_bytes: usize) {
+    -         current_phys_addr += newly_mapped_granules * guard_granule_bytes;
+    -     }
+    - }
+    --
+    --#[cfg(feature = "kvm-mmio-guard")]
+    --#[impl_dev_interface]
+    --impl PlatformMmioIf {
+    --    fn prepare(paddr: usize, size: usize) -> kerrno::KResult {
+    --        map_guarded_granules(paddr, size);
+    --        Ok(())
+    --    }
+    --}
+    --
+    --#[cfg(not(feature = "kvm-mmio-guard"))]
+    --kplat::default_mmio_if_impl!();
+2:  78586b51f < -:  --------- fix(kdma): map coherent DMA as cached shared memory under Gunyah
+-:  --------- > 2:  7745e7a57 fix(kdma): map coherent DMA as cached shared memory under Gunyah

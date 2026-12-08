@@ -1,0 +1,10 @@
+2026-12-08T16:58:56+08:00
+663d31c5-3134-4861-af40-a1da5a8faccf
+10.0.2.15 dev xkdsh0 src 10.0.2.2 mark 0x10064 uid 0 
+DSH ready on Android loopback http://127.0.0.1:13080/
+launcher_pid=13391
+crosvm_pid=13417
+relay_pid=13461
+10425:	from all to 10.0.2.15 uidrange 0-0 lookup main 
+loopback_listener=0100007F:3318
+      topResumedActivity=ActivityRecord{23586624 u0 com.kylinos.browser/com.google.android.apps.chrome.Main t18}

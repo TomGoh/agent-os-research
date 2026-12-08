@@ -1,0 +1,36 @@
+harness-glibc-aarch64.img: OK
+node-v24.22.3-linux-arm64.tar.xz: OK
+dsh-linux-arm64.tar.gz: OK
+e2fsck 1.45.6 (20-Mar-2020)
+Pass 1: Checking inodes, blocks, and sizes
+Pass 2: Checking directory structure
+Pass 3: Checking directory connectivity
+Pass 4: Checking reference counts
+Pass 5: Checking group summary information
+xkernel-rootfs: 89748/524288 files (0.1% non-contiguous), 1312511/2097152 blocks
+::respawn:-/bin/sh
+/data3/ago/xkernel-dsh-npvm-20261208/rootfs/mount.X7jqFFIT/bin/busybox:                                                   ELF 64-bit LSB executable, ARM aarch64, version 1 (GNU/Linux), statically linked, BuildID[sha1]=93649d1cf8852d7ca54e1b58b8f1d32b46b951f6, for GNU/Linux 3.7.0, stripped
+/data3/ago/xkernel-dsh-npvm-20261208/rootfs/mount.X7jqFFIT/bin/bash:                                                      ELF 64-bit LSB pie executable, ARM aarch64, version 1 (SYSV), dynamically linked, interpreter /lib/ld-linux-aarch64.so.1, BuildID[sha1]=5cc2f5b859df2eea30d7bbe363beb70e1d9af7ef, for GNU/Linux 3.7.0, stripped
+/data3/ago/xkernel-dsh-npvm-20261208/rootfs/mount.X7jqFFIT/usr/local/bin/node:                                            ELF 64-bit LSB executable, ARM aarch64, version 1 (GNU/Linux), dynamically linked, interpreter /lib/ld-linux-aarch64.so.1, BuildID[sha1]=5ef0ce508660ee51c5b5ce59aa8e5d893792ea3c, for GNU/Linux 3.7.0, with debug_info, not stripped, too many notes (256)
+/data3/ago/xkernel-dsh-npvm-20261208/rootfs/mount.X7jqFFIT/opt/deepseek-harness/node_modules/@deepseek-ai/dsh/lib/bin.js: Node.js script, ASCII text executable
+      [Requesting program interpreter: /lib/ld-linux-aarch64.so.1]
+v24.22.3
+0.2.3-alpha.4
+xkernel-rootfs: 77592/524288 files (0.0% non-contiguous), 499517/2097152 blocks
+resize2fs 1.45.6 (20-Mar-2020)
+Resizing the filesystem on /data3/ago/xkernel-dsh-npvm-20261208/rootfs/xkernel-rootfs-dsh-glibc-aarch64.img.partial.G0HzbzwH to 617098 (4k) blocks.
+The filesystem on /data3/ago/xkernel-dsh-npvm-20261208/rootfs/xkernel-rootfs-dsh-glibc-aarch64.img.partial.G0HzbzwH is now 617098 (4k) blocks long.
+
+resize2fs 1.45.6 (20-Mar-2020)
+Resizing the filesystem on /data3/ago/xkernel-dsh-npvm-20261208/rootfs/xkernel-rootfs-dsh-glibc-aarch64.img.partial.G0HzbzwH to 748170 (4k) blocks.
+The filesystem on /data3/ago/xkernel-dsh-npvm-20261208/rootfs/xkernel-rootfs-dsh-glibc-aarch64.img.partial.G0HzbzwH is now 748170 (4k) blocks long.
+
+e2fsck 1.45.6 (20-Mar-2020)
+Pass 1: Checking inodes, blocks, and sizes
+Pass 2: Checking directory structure
+Pass 3: Checking directory connectivity
+Pass 4: Checking reference counts
+Pass 5: Checking group summary information
+xkernel-rootfs: 77592/188416 files (0.1% non-contiguous), 475382/748170 blocks
+xkernel-rootfs-dsh-glibc-aarch64.img 3064504320 bytes
+7d1ab09755660851694b7a8c2a9f59510d71d5fbaed481e1b3642bb5f491d15e  xkernel-rootfs-dsh-glibc-aarch64.img

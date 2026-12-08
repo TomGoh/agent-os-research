@@ -1,0 +1,113 @@
+22: xkdsh0    inet 10.0.2.2/24 scope global xkdsh0\       valid_lft forever preferred_lft forever
+[2026-12-08T08:49:18.154934580+00:00 INFO  crosvm::crosvm::sys::linux::device_helpers] Trying to attach block device: /data/local/tmp/xkernel-dsh-20261208/dummy.img
+[2026-12-08T08:49:18.154982260+00:00 INFO  disk] disk size 8388608
+[2026-12-08T08:49:18.155008300+00:00 INFO  crosvm::crosvm::sys::linux::device_helpers] Trying to attach block device: /data/local/tmp/xkernel-dsh-20261208/rootfs.img
+[2026-12-08T08:49:18.155034380+00:00 INFO  disk] disk size 3064504320
+[boot] entered primary switched cpu=0 mpidr=0x0 dtb=0xffe00000 kimage_voffset=0xffff7fff80000000
+[boot] boot linear RAM map extended from DT
+[boot] handoff to kruntime boot_info=0xffff800000c0a4f8
+[boot] kruntime primary start cpu=0 boot_info=0xffff800000c0a4f8
+[boot] firmware: DTB at 0xffe00000
+[boot] firmware: chosen stdout-path=/U6_16550A@3f8
+[boot] firmware: chosen bootargs=panic=-1 console=ttyS0 earlycon=uart8250,mmio,0x3f8 panic=-1 console=ttyS0 loglevel=8
+[boot] firmware: hwdesc source=device tree
+[boot] firmware: memory source=device tree
+[boot] firmware: using chosen bootargs as cmdline=panic=-1 console=ttyS0 earlycon=uart8250,mmio,0x3f8 panic=-1 console=ttyS0 loglevel=8
+[boot] kruntime memory regions ready
+[boot] [boot] page metadata: covered_pages=521021, metadata_pages=3053, free inventory pages=517968
+[boot] kruntime allocator ready
+[boot] memory space map ready
+ITS: absent
+
+                 ++
+             *  ***
+           *******
+         *******++
+      ********+===
+    ******#*+======
+   *******#***++===
+   *********+**===
+  ##*********##==                  ====+
+%##****++==+****#                ***+=**
+#****++=====++****##            ********
+####*+=======+******===-     ***#*##****
+ #%#******+**+==++**=======+*+*#%
+ %#****+******=====+====+++==**
+  #*********##***###********##%
+   ***##%#%%%%*****#*###*****#%
+   *#%%%#%%%%%****   %%*******#%
+   #%%%%%%          %%%##***###%%
+    **#%           %%%%#% **#**##
+   ###%%         %%%%%   %%%***
+ %%%%%%        %%%%%%%  %%%%#*
+ %%%%%%                %%%%%%+=
+
+Boot at 2026-12-08 16:49:18.042187820 UTC
+
+ignoring invalid loglevel=8 on the kernel command line
+[37m[  0.119304 0:18446462600896067632 knet:261] [33m  No vsock device found![m[m
+arch = aarch64
+platform = kplat-aarch64
+target = aarch64-unknown-none-softfloat
+build_mode = release
+build_machine = root@localhost.localdomain
+build_time = 2026-12-08T08:29:43.562164016Z
+log_level = warn
+backtrace = false
+nr_cpus_max = 2
+vmm = off
+config_sha256 = 3e465508d970d117694c9830e5c51a4598ab007c6657eeb92cb84778fc04cf72
+git_commit = 7745e7a57ec23c1d0c957ace7dc4a6f7462b8ae9
+result=0; uname -m; test "$(uname -m)" = aarch64 || result=1; cat /etc/os-release; getconf GNU_LIBC_VERSION || result=1; if command -v ip >/dev/null; then ip -4 addr; ip -4 route; fi; timeout 15 /usr/local/bin/node -e ' const http = require('"'"'node:http'"'"'); const [url, expected] = process.argv.slice(1); const request = http.get(url, response => {   let body = '"'"''"'"';   response.setEncoding('"'"'utf8'"'"');   response.on('"'"'data'"'"', chunk => { body += chunk; });   response.on('"'"'end'"'"', () => {     const ok = response.statusCode === 200 && (expected ? body === expected : body.length > 0);     console.log(`HTTP ${response.statusCode} body_bytes=${Buffer.byteLength(body)} valid=${ok}`);     procesgit_dirty = false
+build_id = eaf928de70807fd6f2b97de0b751857a163f1b9d5d0f5b5bd56a54e80fcafa7e
+smp = 2
+s.exitCode = ok ? 0 : 1;   }); }); request.setTimeout(3500, () => request.destroy(new Error('"'"'HTTP timeout'"'"'))); request.on('"'"'error'"'"', error => { console.log(error.message); process.exitCode = 1; });' http://10.0.2.2:18080/xkernel-arm64-smoke xkernel-arm64-tcp-ok || result=1; timeout 25 /usr/local/bin/node --version || result=1; timeout 25 /usr/local/bin/dsh --version || result=1; printf '\nBOARD_SMOKE_1a8a5614ac26=%s\n' "$result"
+Welcome to [96m[1mKylin X[0m!
+HOME=/root
+PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+PWD=/
+
+Use [1m[3mapt[0m to install packages.
+
+x-kernel:~# aarch64
+PRETTY_NAME="Debian GNU/Linux forky/sid"
+NAME="Debian GNU/Linux"
+VERSION_CODENAME=forky
+ID=debian
+HOME_URL="https://www.debian.org/"
+SUPPORT_URL="https://www.debian.org/support"
+BUG_REPORT_URL="https://bugs.debian.org/"
+glibc 2.43
+1: [1;36mlo: [0m<LOOPBACK,UP,LOWER_UP> mtu 65536 state UNKNOWN 
+    inet [1;35m127.0.0.1[0m/8 scope host lo
+2: [1;36meth0: [0m<BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 state [1;32mUP [0m
+    inet [1;35m10.0.2.15[0m/24 scope global eth0
+[1;35m10.0.2.0/24 [0mdev [1;36meth0 [0mproto kernel scope link src [1;35m10.0.2.15 [0m
+default via [1;35m10.0.2.2 [0mdev [1;36meth0 [0msrc [1;35m10.0.2.15 [0m
+HTTP 200 body_bytes=20 valid=true
+v24.22.3
+0.2.3-alpha.4
+
+BOARD_SMOKE_1a8a5614ac26=0
+x-kernel:~# DSH_HOME=/tmp/dsh-board-smoke DSH_TELEMETRY_DISABLED=1 /usr/local/bin/dsh --profile web --host 127.0.0.1 --port 3080 --no-open > /tmp/dsh-board-smoke.log 2>&1 & dsh_pid=$!; web_status=1; for n in $(seq 1 15); do if timeout 15 /usr/local/bin/node -e ' const fs = require('"'"'node:fs'"'"'); const http = require('"'"'node:http'"'"'); const root = new URL('"'"'http://127.0.0.1:3080/'"'"'); function get(url, headers = {}) {   return new Promise((resolve, reject) => {     const request = http.get(url, { headers }, response => {       let body = '"'"''"'"';       response.setEncoding('"'"'utf8'"'"');       response.on('"'"'data'"'"', chunk => { body += chunk; });       response.on('"'"'end'"'"', () => resolve({ status: response.statusCode, headers: response.headers, body }));     });     request.on('"'"'error'"'"', reject);     request.setTimeout(3500, () => request.destroy(new Error('"'"'timeout'"'"')));   }); } (async () => {   const log = fs.readFileSync('"'"'/tmp/dsh-board-smoke.log'"'"', '"'"'utf8'"'"');   const entry = /dsh web: (http:\/\/127\.0\.0\.1:3080\/\?token=[^\s]+)/.exec(log);   if (!entry) throw new Error('"'"'waiting for DSH startup URL'"'"');   const anonymous = await get(root);   const exchange = await get(new URL(entry[1]));   const setCookie = exchange.headers['"'"'set-cookie'"'"'];   const cookie = setCookie && setCookie[0].split('"'"';'"'"', 1)[0];   if (!cookie) throw new Error('"'"'DSH session cookie was not issued'"'"');   const ui = await get(root, { Cookie: cookie });   const ok = anonymous.status === 401 && exchange.status === 303 && ui.status === 200 && /<html/i.test(ui.body);   console.log(`DSH anonymous=${anonymous.status} token_exchange=${exchange.status} authenticated_ui=${ui.status} html_bytes=${Buffer.byteLength(ui.body)}`);   process.exitCode = ok ? 0 : 1; })().catch(error => {   console.log(error.message);   process.exitCode = 1; });'; then web_status=0; break; fi; kill -0 $dsh_pid 2>/dev/null || break; sleep 1; done; kill -TERM $dsh_pid 2>/dev/null; wait $dsh_pid 2>/dev/null; grep -v '^dsh web: http' /tmp/dsh-board-smoke.log | tail -n 35; printf '\nDSH_WEB_1a8a5614ac26=%s\n' "$web_status"
+waiting for DSH startup URL
+waiting for DSH startup URL
+waiting for DSH startup URL
+waiting for DSH startup URL
+waiting for DSH startup URL
+waiting for DSH startup URL
+DSH anonymous=401 token_exchange=303 authenticated_ui=200 html_bytes=48163
+
+DSH_WEB_1a8a5614ac26=0
+[1] + Done                       /usr/local/bin/dsh --profile web --host 127.0.0.1 --port 3080 --no-open 1>/tmp/dsh-board-smoke.log 2>&1[37m[ 10.569530 0:14 kirq::runtime::dispatch:530] [33mUnhandled IRQ 4098 (total unhandled count=1, consecutive unhandled count=1, previous reports suppressed=0, count saturated=false; reports at lifetime powers of two, at the unclaimed streak limit, and first saturation)[m[m
+sync; /bin/busybox poweroff -f
+
+x-kernel:~# [37m[ 10.638549 1:124 ksyscall::sys:324] [33mreboot: powering off system (command 0x4321fedc)[m[m
+[2026-12-08T08:49:29.024329920+00:00 INFO  hypervisor::xhyper] exit type 1
+[2026-12-08T08:49:29.024355580+00:00 INFO  crosvm::crosvm::sys::linux::vcpu] system shutdown event on vcpu 0
+[2026-12-08T08:49:29.024362500+00:00 INFO  hypervisor::xhyper] exit type 1
+[2026-12-08T08:49:29.024374460+00:00 INFO  crosvm::crosvm::sys::linux::vcpu] system shutdown event on vcpu 1
+[2026-12-08T08:49:29.024523960+00:00 INFO  crosvm::crosvm::sys::linux] vcpu requested shutdown
+[2026-12-08T08:49:29.024540080+00:00 ERROR crosvm::crosvm::sys::linux::vcpu] failed to send VcpuControl: sending on a closed channel
+[2026-12-08T08:49:29.024553880+00:00 ERROR crosvm::crosvm::sys::linux::vcpu] failed to send VcpuControl: sending on a closed channel
+[2026-12-08T08:49:29.249407520+00:00 INFO  crosvm] exiting with success

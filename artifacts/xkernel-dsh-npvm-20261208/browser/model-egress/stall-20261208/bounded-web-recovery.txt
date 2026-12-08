@@ -1,0 +1,9 @@
+Guest DSH stopped with SIGKILL
+Closed 0 old DSH Web relay connections
+LISTEN      0      5      127.0.0.1:13080              0.0.0.0:*                   users:(("toybox",pid=20878,fd=3))
+New relay authentication check: 401 -> 303 -> 200, HTML 48200 bytes
++5s authenticated HTTP 200, 48200 bytes
++15s authenticated HTTP 200, 48200 bytes
++30s authenticated HTTP 200, 48200 bytes
++50s authenticated HTTP 200, 48200 bytes
++65s authenticated HTTP 200, 48200 bytes

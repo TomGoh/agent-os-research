@@ -1,0 +1,5 @@
+2026-12-08T16:53:33+08:00
+nc: connect: Connection refused
+/home/haoze/Kylin/agent-os/artifacts/xkernel-dsh-npvm-20261208/browser/run-live.sh: 1 file pushed, 0 skipped. 22.6 MB/s (3237 bytes in 0.000s)
+/home/haoze/Kylin/agent-os/artifacts/xkernel-dsh-npvm-20261208/browser/open-local-browser.sh: 1 file pushed, 0 skipped. 7.9 MB/s (719 bytes in 0.000s)
+launch_requested

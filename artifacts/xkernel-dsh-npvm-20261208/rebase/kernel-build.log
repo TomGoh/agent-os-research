@@ -1,0 +1,706 @@
+rustc 1.95.0 (59807616e 2026-04-14)
+build start 2026-12-08T08:28:22Z
+ Downloading crates ...
+  Downloaded clap_derive v4.6.1
+  Downloaded either v1.16.0
+  Downloaded toml_parser v1.1.2+spec-1.1.0
+  Downloaded toml v1.1.2+spec-1.1.0
+  Downloaded clap v4.6.2
+  Downloaded clap_builder v4.6.2
+  Downloaded syn v3.0.2
+  Downloaded libc v0.2.186
+   Compiling proc-macro2 v1.0.107
+   Compiling unicode-ident v1.0.24
+   Compiling quote v1.0.47
+   Compiling libc v0.2.186
+   Compiling rustversion v1.0.23
+   Compiling serde_core v1.0.229
+   Compiling cfg-if v1.0.4
+   Compiling heck v0.5.0
+   Compiling signal-hook v0.3.18
+   Compiling parking_lot_core v0.9.12
+   Compiling scopeguard v1.2.0
+   Compiling log v0.4.33
+   Compiling utf8parse v0.2.2
+   Compiling smallvec v1.15.2
+   Compiling either v1.16.0
+   Compiling anstyle v1.0.14
+   Compiling itoa v1.0.18
+   Compiling colorchoice v1.0.5
+   Compiling is_terminal_polyfill v1.70.2
+   Compiling allocator-api2 v0.2.21
+   Compiling equivalent v1.0.2
+   Compiling anstyle-query v1.1.5
+   Compiling zmij v1.0.23
+   Compiling paste v1.0.15
+   Compiling foldhash v0.1.5
+   Compiling unicode-segmentation v1.13.3
+   Compiling thiserror v1.0.69
+   Compiling strsim v0.11.1
+   Compiling bitflags v2.13.1
+   Compiling winnow v1.0.4
+   Compiling ryu v1.0.23
+   Compiling unicode-width v0.1.14
+   Compiling serde v1.0.229
+   Compiling static_assertions v1.1.0
+   Compiling clap_lex v1.1.0
+   Compiling serde_json v1.0.151
+   Compiling toml_writer v1.1.2+spec-1.1.0
+   Compiling cassowary v0.3.0
+   Compiling memchr v2.8.3
+   Compiling lock_api v0.4.14
+   Compiling anstyle-parse v1.0.0
+   Compiling itertools v0.13.0
+   Compiling itertools v0.12.1
+   Compiling anstream v1.0.0
+   Compiling hashbrown v0.15.5
+   Compiling clap_builder v4.6.2
+   Compiling toml_parser v1.1.2+spec-1.1.0
+   Compiling castaway v0.2.4
+   Compiling lru v0.12.5
+   Compiling syn v2.0.119
+   Compiling syn v3.0.2
+   Compiling compact_str v0.7.1
+   Compiling unicode-truncate v1.1.0
+   Compiling errno v0.3.14
+   Compiling mio v0.8.11
+   Compiling signal-hook-registry v1.4.8
+   Compiling parking_lot v0.12.5
+   Compiling signal-hook-mio v0.2.5
+   Compiling crossterm v0.27.0
+   Compiling toml_datetime v1.1.1+spec-1.1.0
+   Compiling serde_spanned v1.1.1
+   Compiling toml v1.1.2+spec-1.1.0
+   Compiling serde_derive v1.0.229
+   Compiling strum_macros v0.26.4
+   Compiling clap_derive v4.6.1
+   Compiling thiserror-impl v1.0.69
+   Compiling stability v0.2.1
+   Compiling clap v4.6.2
+   Compiling strum v0.26.3
+   Compiling ratatui v0.26.3
+   Compiling xconfig v0.1.0 (/data3/ago/xkernel-dsh-npvm-20261208/kernel-src/xtask/xconfig)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 13.08s
+     Running `target/tools/xconfig/x86_64-unknown-linux-gnu/debug/xconf defconfig .config --kconfig Kconfig --srctree .`
+Applying defconfig...
+Defconfig: .config
+Kconfig: Kconfig
+✅ Generated .config
+✅ Generated auto.conf
+✅ Generated autoconf.h
+ARCH_AARCH64=y
+KFEAT_DMA_SHARED_POOL=y
+KFEAT_FS_EXT4=y
+KFEAT_NET=y
+KFEAT_ROOTFS_SECONDARY_BLOCK=y
+MACHINE_AARCH64_QEMU=y
+KFEAT_DMA_SHARED_POOL=y
+KFEAT_NET=y
+KFEAT_ROOTFS_SECONDARY_BLOCK=y
+Building x-kernel...
+ Downloading crates ...
+  Downloaded zstd v0.13.3
+  Downloaded jobserver v0.1.35
+  Downloaded zstd-safe v7.3.0
+  Downloaded pkg-config v0.3.34
+  Downloaded cc v1.10.0
+  Downloaded time v0.3.54
+  Downloaded regex-automata v0.4.16
+  Downloaded zstd-sys v2.1.2+zstd.1.5.7
+   Compiling proc-macro2 v1.0.107
+   Compiling libc v0.2.186
+   Compiling quote v1.0.47
+   Compiling unicode-ident v1.0.24
+   Compiling serde_core v1.0.229
+   Compiling log v0.4.33
+   Compiling rustversion v1.0.23
+   Compiling cfg-if v1.0.4
+   Compiling memchr v2.8.3
+   Compiling version_check v0.9.5
+   Compiling shlex v2.0.1
+   Compiling find-msvc-tools v0.1.15
+   Compiling utf8parse v0.2.2
+   Compiling heck v0.5.0
+   Compiling parking_lot_core v0.9.12
+   Compiling signal-hook v0.3.18
+   Compiling pkg-config v0.3.34
+   Compiling anstyle v1.0.14
+   Compiling scopeguard v1.2.0
+   Compiling smallvec v1.15.2
+   Compiling colorchoice v1.0.5
+   Compiling is_terminal_polyfill v1.70.2
+   Compiling either v1.16.0
+   Compiling anstyle-query v1.1.5
+   Compiling typenum v1.20.1
+   Compiling allocator-api2 v0.2.21
+   Compiling itoa v1.0.18
+   Compiling paste v1.0.15
+   Compiling equivalent v1.0.2
+   Compiling foldhash v0.1.5
+   Compiling zmij v1.0.23
+   Compiling anyhow v1.0.104
+   Compiling unicode-width v0.1.14
+   Compiling unicode-segmentation v1.13.3
+   Compiling winnow v1.0.4
+   Compiling bitflags v2.13.1
+   Compiling static_assertions v1.1.0
+   Compiling serde v1.0.229
+   Compiling ryu v1.0.23
+   Compiling clap_lex v1.1.0
+   Compiling zstd-safe v7.3.0
+   Compiling thiserror v1.0.69
+   Compiling strsim v0.11.1
+   Compiling serde_json v1.0.151
+   Compiling regex-syntax v0.8.11
+   Compiling cassowary v0.3.0
+   Compiling toml_writer v1.1.2+spec-1.1.0
+   Compiling time-core v0.1.9
+   Compiling num-conv v0.2.2
+   Compiling powerfmt v0.2.0
+   Compiling rustc-demangle v0.1.28
+   Compiling deranged v0.5.8
+   Compiling cpufeatures v0.2.17
+   Compiling xkmake v0.1.0 (/data3/ago/xkernel-dsh-npvm-20261208/kernel-src/xtask/xkmake)
+   Compiling plain v0.2.3
+   Compiling kernel-image-metadata v0.3.0-rc1 (/data3/ago/xkernel-dsh-npvm-20261208/kernel-src/boot/kernel-image-metadata)
+   Compiling kaddr_layout v0.3.0-rc1 (/data3/ago/xkernel-dsh-npvm-20261208/kernel-src/mm/kaddr_layout)
+   Compiling anstyle-parse v1.0.0
+   Compiling env_filter v2.0.0
+   Compiling lock_api v0.4.14
+   Compiling itertools v0.13.0
+   Compiling itertools v0.12.1
+   Compiling generic-array v0.14.7
+   Compiling anstream v1.0.0
+   Compiling hashbrown v0.15.5
+   Compiling toml_parser v1.1.2+spec-1.1.0
+   Compiling aho-corasick v1.1.4
+   Compiling clap_builder v4.6.2
+   Compiling quick-xml v0.39.4
+   Compiling env_logger v0.11.11
+   Compiling lru v0.12.5
+   Compiling syn v2.0.119
+   Compiling syn v3.0.2
+   Compiling castaway v0.2.4
+   Compiling compact_str v0.7.1
+   Compiling time v0.3.54
+   Compiling unicode-truncate v1.1.0
+   Compiling crypto-common v0.1.7
+   Compiling block-buffer v0.10.4
+   Compiling errno v0.3.14
+   Compiling mio v0.8.11
+   Compiling digest v0.10.7
+   Compiling jobserver v0.1.35
+   Compiling signal-hook-registry v1.4.8
+   Compiling parking_lot v0.12.5
+   Compiling sha2 v0.10.9
+   Compiling cc v1.10.0
+   Compiling signal-hook-mio v0.2.5
+   Compiling crossterm v0.27.0
+   Compiling regex-automata v0.4.16
+   Compiling toml_datetime v1.1.1+spec-1.1.0
+   Compiling serde_spanned v1.1.1
+   Compiling toml v1.1.2+spec-1.1.0
+   Compiling serde_derive v1.0.229
+   Compiling zstd-sys v2.1.2+zstd.1.5.7
+   Compiling regex v1.13.1
+   Compiling lcov2cobertura v1.0.9
+   Compiling strum_macros v0.26.4
+   Compiling stability v0.2.1
+   Compiling scroll_derive v0.13.1
+   Compiling clap_derive v4.6.1
+   Compiling thiserror-impl v1.0.69
+   Compiling scroll v0.13.0
+   Compiling goblin v0.10.7
+   Compiling zstd v0.13.3
+   Compiling clap v4.6.2
+   Compiling strum v0.26.3
+   Compiling ratatui v0.26.3
+   Compiling xconfig v0.1.0 (/data3/ago/xkernel-dsh-npvm-20261208/kernel-src/xtask/xconfig)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 17.27s
+     Running `target/tools/xkmake/x86_64-unknown-linux-gnu/debug/xkmake build --target-dir /data3/ago/xkernel-dsh-npvm-20261208/kernel-src/target`
+📝 Generating Rust const definitions from resolved Kconfig...
+Output: /data3/ago/xkernel-dsh-npvm-20261208/kernel-src/target/kbuild/kplat-aarch64
+📝 Generated config.rs at: /data3/ago/xkernel-dsh-npvm-20261208/kernel-src/target/kbuild/kplat-aarch64/config.rs
+✅ Generated config.rs successfully
+✅ Updated .vscode/settings.json
+✅ Generated .cargo/.xconfig.toml
+    Updating crates.io index
+ Downloading crates ...
+  Downloaded block-padding v0.4.2
+  Downloaded arm_pl031 v0.2.1
+  Downloaded riscv_goldfish v0.1.1
+  Downloaded crc v3.4.0
+  Downloaded scroll_derive v0.12.1
+  Downloaded rasn-derive v0.28.15
+  Downloaded tap v1.0.1
+  Downloaded funty v2.0.0
+  Downloaded flagset v0.4.7
+  Downloaded scroll v0.12.0
+  Downloaded salsa20 v0.11.0
+  Downloaded rasn-cms v0.28.15
+  Downloaded cbc v0.2.1
+  Downloaded der_derive v0.8.0
+  Downloaded wyz v0.5.1
+  Downloaded x86_rtc v0.1.1
+  Downloaded radium v0.7.0
+  Downloaded scrypt v0.12.0
+  Downloaded rasn-pkix v0.28.15
+  Downloaded rasn-derive-impl v0.28.15
+  Downloaded snafu-derive v0.8.9
+  Downloaded crc-catalog v2.5.0
+  Downloaded pkcs5 v0.8.1
+  Downloaded uuid v1.28.0
+  Downloaded xml-no-std v0.8.26
+  Downloaded bytes v1.12.1
+  Downloaded tasign v0.2.4
+  Downloaded snafu v0.8.9
+  Downloaded x509-cert v0.3.0
+  Downloaded goblin v0.9.3
+  Downloaded aes-gcm v0.11.1
+  Downloaded bitvec v1.1.1
+  Downloaded rasn v0.28.15
+   Compiling proc-macro2 v1.0.107
+   Compiling quote v1.0.47
+   Compiling unicode-ident v1.0.27
+   Compiling cfg-if v1.0.5
+   Compiling hashbrown v0.17.1
+   Compiling winnow v1.0.4
+   Compiling equivalent v1.0.3
+   Compiling toml_datetime v1.1.2+spec-1.1.0
+   Compiling autocfg v1.5.1
+   Compiling log v0.4.34
+   Compiling heck v0.5.0
+   Compiling paste v1.0.15
+   Compiling linux_sysno v0.3.0-rc1 (/data3/ago/xkernel-dsh-npvm-20261208/kernel-src/api/linux_sysno)
+   Compiling fwnode v0.3.0-rc1 (/data3/ago/xkernel-dsh-npvm-20261208/kernel-src/drivers/firmware/fwnode)
+   Compiling lazyinit v0.2.2
+   Compiling kbuild_config v0.3.0-rc1 (/data3/ago/xkernel-dsh-npvm-20261208/kernel-src/util/kbuild_config)
+   Compiling kaddr_layout v0.3.0-rc1 (/data3/ago/xkernel-dsh-npvm-20261208/kernel-src/mm/kaddr_layout)
+   Compiling bitmaps v3.2.1
+   Compiling tock-registers v0.9.0
+   Compiling bitflags v2.13.2
+   Compiling typenum v1.20.1
+   Compiling subtle v2.6.1
+   Compiling rustversion v1.0.23
+   Compiling const-default v1.0.0
+   Compiling rand_core v0.10.1
+   Compiling scopeguard v1.2.0
+   Compiling byteorder v1.5.0
+   Compiling heapless v0.9.3
+   Compiling stable_deref_trait v1.2.1
+   Compiling irq-types v0.3.0-rc1 (/data3/ago/xkernel-dsh-npvm-20261208/kernel-src/arch/irq-types)
+   Compiling linkme-impl v0.3.37
+   Compiling arrayvec v0.7.8
+   Compiling linkme v0.3.37
+   Compiling backtrace v0.3.0-rc1 (/data3/ago/xkernel-dsh-npvm-20261208/kernel-src/util/backtrace)
+   Compiling bit_field v0.10.3
+   Compiling static_assertions v1.1.0
+   Compiling cmov v0.5.4
+   Compiling linux-raw-sys v0.11.0
+   Compiling const-str v0.6.4
+   Compiling crossbeam-utils v0.8.23
+   Compiling firmware-handoff v0.3.0-rc1 (/data3/ago/xkernel-dsh-npvm-20261208/kernel-src/boot/firmware-handoff)
+   Compiling pin-project-lite v0.2.17
+   Compiling smallvec v1.16.3
+   Compiling futures-core v0.3.34
+   Compiling const-oid v0.10.2
+   Compiling futures-task v0.3.34
+   Compiling slab v0.4.12
+   Compiling cpubits v0.1.1
+   Compiling cpufeatures v0.3.1
+   Compiling base64ct v1.8.3
+   Compiling driver_base v0.3.0-rc1 (/data3/ago/xkernel-dsh-npvm-20261208/kernel-src/drivers/contracts/driver_base)
+   Compiling flagset v0.4.7
+   Compiling version_check v0.9.5
+   Compiling memchr v2.8.3
+   Compiling block v0.3.0-rc1 (/data3/ago/xkernel-dsh-npvm-20261208/kernel-src/drivers/contracts/block)
+   Compiling base16ct v1.0.0
+   Compiling zerocopy v0.8.63
+   Compiling thiserror v2.0.21
+   Compiling libc v0.2.191
+   Compiling syn v1.0.109
+   Compiling unicode-segmentation v1.13.3
+   Compiling ident_case v1.0.1
+   Compiling unicode-xid v0.2.6
+   Compiling fnv v1.0.7
+   Compiling strsim v0.10.0
+   Compiling ksignal v0.3.0-rc1 (/data3/ago/xkernel-dsh-npvm-20261208/kernel-src/process/ksignal)
+   Compiling allocator-api2 v0.2.21
+   Compiling either v1.19.0
+   Compiling semver v1.0.28
+   Compiling getrandom v0.4.3
+   Compiling foldhash v0.1.5
+   Compiling serde_core v1.0.229
+   Compiling glob v0.3.4
+   Compiling rand_core v0.6.4
+   Compiling prettyplease v0.2.37
+   Compiling zmij v1.0.23
+   Compiling radium v0.7.0
+   Compiling sponge-cursor v0.1.0
+   Compiling regex-syntax v0.8.11
+   Compiling cpufeatures v0.2.17
+   Compiling tap v1.0.1
+   Compiling serde_json v1.0.154
+   Compiling minimal-lexical v0.2.1
+   Compiling funty v2.0.0
+   Compiling itoa v1.0.18
+   Compiling fiat-crypto v0.3.0
+   Compiling bindgen v0.72.1
+   Compiling xml-no-std v0.8.26
+   Compiling rustc-hash v2.1.3
+   Compiling once_cell v1.21.4
+   Compiling shlex v1.3.0
+   Compiling bytes v1.12.1
+   Compiling plain v0.2.3
+   Compiling rs_fdtree v0.3.0-rc1 (/data3/ago/xkernel-dsh-npvm-20261208/kernel-src/drivers/firmware/rs-fdtree)
+   Compiling zero v0.1.3
+   Compiling aarch64-cpu v10.0.0
+   Compiling foldhash v0.2.0
+   Compiling base64 v0.22.1
+   Compiling wyz v0.5.1
+   Compiling uuid v0.8.2
+   Compiling weak-map v0.1.2
+   Compiling char_driver v0.3.0-rc1 (/data3/ago/xkernel-dsh-npvm-20261208/kernel-src/drivers/contracts/char)
+   Compiling tock-registers v0.10.1
+   Compiling int_ratio v0.1.2
+   Compiling lock_api v0.4.14
+   Compiling pci_types v0.10.1
+   Compiling pci-base v0.3.0-rc1 (/data3/ago/xkernel-dsh-npvm-20261208/kernel-src/drivers/base/pci)
+   Compiling pem-rfc7468 v1.0.0
+   Compiling smoltcp v0.13.0
+   Compiling managed v0.8.0
+   Compiling bitflags v1.3.2
+   Compiling yansi v1.0.1
+   Compiling heck v0.4.1
+   Compiling aliasable v0.1.3
+   Compiling memoffset v0.9.1
+   Compiling hash32 v0.3.1
+   Compiling ctutils v0.4.3
+   Compiling num-traits v0.2.19
+   Compiling ff v0.14.0
+   Compiling kio v0.3.0-rc1 (/data3/ago/xkernel-dsh-npvm-20261208/kernel-src/io/kio)
+   Compiling generic-array v0.14.7
+   Compiling itertools v0.13.0
+   Compiling rustc_version v0.4.1
+   Compiling keccak v0.2.2
+   Compiling clang-sys v1.9.1
+   Compiling libloading v0.8.9
+   Compiling xmas-elf v0.9.1
+   Compiling proc-macro2-diagnostics v0.10.1
+   Compiling serde v1.0.229
+   Compiling kbpf v0.3.0-rc1 (/data3/ago/xkernel-dsh-npvm-20261208/kernel-src/core/kbpf)
+   Compiling static-keys v0.8.2
+   Compiling tp-lexer v0.5.5
+   Compiling hex v0.4.3
+   Compiling cty v0.2.2
+   Compiling portable-atomic v1.15.0
+   Compiling crc-catalog v2.5.0
+   Compiling kernel-image-metadata v0.3.0-rc1 (/data3/ago/xkernel-dsh-npvm-20261208/kernel-src/boot/kernel-image-metadata)
+   Compiling indexmap v2.14.2
+   Compiling cpumask v0.1.0
+   Compiling spinning_top v0.3.1
+   Compiling group v0.14.0
+   Compiling hashbrown v0.15.5
+   Compiling nom v7.1.3
+   Compiling hashbrown v0.16.1
+   Compiling aarch64-cpu v11.2.0
+   Compiling etherparse v0.20.3
+   Compiling convert_case v0.10.0
+   Compiling crc v3.4.0
+   Compiling curve25519-dalek v4.1.3
+   Compiling acpi v6.1.1 (/data3/ago/xkernel-dsh-npvm-20261208/kernel-src/vendor/acpi)
+   Compiling intrusive-collections v0.10.2
+   Compiling ktracepoint v0.5.5
+   Compiling bitvec v1.1.1
+   Compiling toml_parser v1.1.5+spec-1.1.0
+   Compiling concurrent-queue v2.5.0
+   Compiling ringbuf v0.4.8
+   Compiling rlsf v0.2.3
+   Compiling event-listener v5.4.1
+   Compiling syn v2.0.119
+   Compiling syn v3.0.9
+   Compiling event-listener-strategy v0.5.4
+   Compiling regex-automata v0.4.18
+   Compiling async-channel v2.5.0
+   Compiling toml_edit v0.25.17+spec-1.1.0
+   Compiling xcover v0.1.3 (/data3/ago/xkernel-dsh-npvm-20261208/kernel-src/util/xcover)
+   Compiling chrono v0.4.45
+   Compiling num-integer v0.1.47
+   Compiling crypto-common v0.1.7
+   Compiling block-buffer v0.10.4
+   Compiling digest v0.10.7
+   Compiling num-bigint v0.4.8
+   Compiling signature v2.2.0
+   Compiling sha2 v0.10.9
+   Compiling ed25519 v2.2.3
+   Compiling uuid v1.28.0
+   Compiling proc-macro-crate v3.5.0
+   Compiling cexpr v0.6.0
+   Compiling arm_pl031 v0.2.1
+   Compiling aarch64-pmuv3 v0.1.0 (/data3/ago/xkernel-dsh-npvm-20261208/kernel-src/drivers/platform/aarch64-pmuv3)
+   Compiling regex v1.13.1
+   Compiling futures-macro v0.3.34
+   Compiling bytemuck_derive v1.12.1
+   Compiling thiserror-impl v2.0.21
+   Compiling serde_derive v1.0.229
+   Compiling darling_core v0.13.4
+   Compiling rasn-derive-impl v0.28.15
+   Compiling futures-util v0.3.34
+   Compiling bytemuck v1.25.2
+   Compiling cobs v0.3.0
+   Compiling smccc v0.2.3
+   Compiling macros v0.3.0-rc1 (/data3/ago/xkernel-dsh-npvm-20261208/kernel-src/util/macros)
+   Compiling strum_macros v0.27.2
+   Compiling kiface v0.3.0-rc1 (/data3/ago/xkernel-dsh-npvm-20261208/kernel-src/util/kiface)
+   Compiling zeroize_derive v1.5.0
+   Compiling kplat-macros v0.3.0-rc1 (/data3/ago/xkernel-dsh-npvm-20261208/kernel-src/platforms/kplat-macros)
+   Compiling der_derive v0.8.0
+   Compiling zerocopy-derive v0.8.63
+   Compiling extern-trait v0.3.0
+   Compiling derive_more-impl v2.1.1
+   Compiling snafu-derive v0.8.9
+   Compiling scroll_derive v0.12.1
+   Compiling enum_dispatch v0.3.13
+   Compiling ouroboros_macro v0.18.5
+   Compiling enumn v0.1.14
+   Compiling num_enum_derive v0.7.6
+   Compiling crate_interface v0.3.0
+   Compiling darling_macro v0.13.4
+   Compiling kiface-irq-context-api v0.3.0-rc1 (/data3/ago/xkernel-dsh-npvm-20261208/kernel-src/util/kiface/crates/irq-context-api)
+   Compiling kiface-console-api v0.3.0-rc1 (/data3/ago/xkernel-dsh-npvm-20261208/kernel-src/util/kiface/crates/console-api)
+   Compiling unittest v0.3.0-rc1 (/data3/ago/xkernel-dsh-npvm-20261208/kernel-src/util/unittest)
+   Compiling klazy v0.3.0-rc1 (/data3/ago/xkernel-dsh-npvm-20261208/kernel-src/util/klazy)
+   Compiling memaddr v0.3.0-rc1 (/data3/ago/xkernel-dsh-npvm-20261208/kernel-src/mm/memaddr)
+   Compiling ktask-types v0.3.0-rc1 (/data3/ago/xkernel-dsh-npvm-20261208/kernel-src/task/ktask-types)
+   Compiling alloc-engine v0.3.0-rc1 (/data3/ago/xkernel-dsh-npvm-20261208/kernel-src/mm/alloc-engine)
+   Compiling ktime_types v0.3.0-rc1 (/data3/ago/xkernel-dsh-npvm-20261208/kernel-src/util/ktime_types)
+   Compiling acpi v0.3.0-rc1 (/data3/ago/xkernel-dsh-npvm-20261208/kernel-src/drivers/firmware/acpi)
+   Compiling krlimit v0.3.0-rc1 (/data3/ago/xkernel-dsh-npvm-20261208/kernel-src/process/krlimit)
+   Compiling kseccomp v0.3.0-rc1 (/data3/ago/xkernel-dsh-npvm-20261208/kernel-src/core/kseccomp)
+   Compiling arm-gic-driver v0.17.13 (/data3/ago/xkernel-dsh-npvm-20261208/kernel-src/vendor/arm-gic-driver)
+   Compiling scroll v0.12.0
+   Compiling zeroize v1.9.1
+   Compiling kcpu_id_map v0.3.0-rc1 (/data3/ago/xkernel-dsh-npvm-20261208/kernel-src/arch/kcpu_id_map)
+   Compiling kiface-logging-api v0.3.0-rc1 (/data3/ago/xkernel-dsh-npvm-20261208/kernel-src/util/kiface/crates/logging-api)
+   Compiling display v0.3.0-rc1 (/data3/ago/xkernel-dsh-npvm-20261208/kernel-src/drivers/contracts/display)
+   Compiling num_enum v0.7.6
+   Compiling hybrid-array v0.4.15
+   Compiling goblin v0.9.3
+   Compiling darling v0.13.4
+   Compiling der v0.8.2
+   Compiling kiface-task-api v0.3.0-rc1 (/data3/ago/xkernel-dsh-npvm-20261208/kernel-src/util/kiface/crates/task-api)
+   Compiling boot-info v0.3.0-rc1 (/data3/ago/xkernel-dsh-npvm-20261208/kernel-src/boot/boot-info)
+   Compiling inherit-methods-macro v0.1.0
+   Compiling rasn-derive v0.28.15
+   Compiling ouroboros v0.18.5
+   Compiling crypto-common v0.2.2
+   Compiling block-buffer v0.12.1
+   Compiling block-padding v0.4.2
+   Compiling crypto-bigint v0.7.5
+   Compiling dbl v0.5.0
+   Compiling ed25519-dalek v2.2.0
+   Compiling inout v0.2.5
+   Compiling snafu v0.8.9
+   Compiling strum v0.27.2
+   Compiling kerrno v0.3.0-rc1 (/data3/ago/xkernel-dsh-npvm-20261208/kernel-src/util/kerrno)
+   Compiling page-meta v0.3.0-rc1 (/data3/ago/xkernel-dsh-npvm-20261208/kernel-src/mm/page-meta)
+   Compiling input v0.3.0-rc1 (/data3/ago/xkernel-dsh-npvm-20261208/kernel-src/drivers/contracts/input)
+   Compiling rasn v0.28.15
+   Compiling kiface-cpu-api v0.3.0-rc1 (/data3/ago/xkernel-dsh-npvm-20261208/kernel-src/util/kiface/crates/cpu-api)
+   Compiling kiface-time-api v0.3.0-rc1 (/data3/ago/xkernel-dsh-npvm-20261208/kernel-src/util/kiface/crates/time-api)
+   Compiling vmobj v0.3.0-rc1 (/data3/ago/xkernel-dsh-npvm-20261208/kernel-src/mm/vmobj)
+   Compiling kiface-mm-api v0.3.0-rc1 (/data3/ago/xkernel-dsh-npvm-20261208/kernel-src/util/kiface/crates/mm-api)
+   Compiling iov_iter v0.3.0-rc1 (/data3/ago/xkernel-dsh-npvm-20261208/kernel-src/io/iov_iter)
+   Compiling kcpu_slot v0.3.0-rc1 (/data3/ago/xkernel-dsh-npvm-20261208/kernel-src/arch/kcpu_slot)
+   Compiling karch v0.3.0-rc1 (/data3/ago/xkernel-dsh-npvm-20261208/kernel-src/arch/karch)
+   Compiling kplat v0.3.0-rc1 (/data3/ago/xkernel-dsh-npvm-20261208/kernel-src/platforms/kplat)
+   Compiling postcard v1.1.3
+   Compiling kspin v0.3.0-rc1 (/data3/ago/xkernel-dsh-npvm-20261208/kernel-src/task/kspin)
+   Compiling page_table v0.3.0-rc1 (/data3/ago/xkernel-dsh-npvm-20261208/kernel-src/mm/page_table)
+   Compiling memacct v0.3.0-rc1 (/data3/ago/xkernel-dsh-npvm-20261208/kernel-src/mm/memacct)
+   Compiling kcompletion v0.3.0-rc1 (/data3/ago/xkernel-dsh-npvm-20261208/kernel-src/sync/kcompletion)
+   Compiling kmutex v0.3.0-rc1 (/data3/ago/xkernel-dsh-npvm-20261208/kernel-src/sync/kmutex)
+   Compiling kpoll v0.3.0-rc1 (/data3/ago/xkernel-dsh-npvm-20261208/kernel-src/task/kpoll)
+   Compiling kcred v0.3.0-rc1 (/data3/ago/xkernel-dsh-npvm-20261208/kernel-src/process/kcred)
+   Compiling kbandwidth v0.3.0-rc1 (/data3/ago/xkernel-dsh-npvm-20261208/kernel-src/task/kbandwidth)
+   Compiling krtmutex v0.3.0-rc1 (/data3/ago/xkernel-dsh-npvm-20261208/kernel-src/sync/krtmutex)
+   Compiling ktimer-core v0.3.0-rc1 (/data3/ago/xkernel-dsh-npvm-20261208/kernel-src/task/ktimer-core)
+   Compiling klogger v0.3.0-rc1 (/data3/ago/xkernel-dsh-npvm-20261208/kernel-src/util/klogger)
+   Compiling hwrng v0.3.0-rc1 (/data3/ago/xkernel-dsh-npvm-20261208/kernel-src/drivers/contracts/hwrng)
+   Compiling vsock v0.3.0-rc1 (/data3/ago/xkernel-dsh-npvm-20261208/kernel-src/drivers/contracts/vsock)
+   Compiling kiface-task-wait-api v0.3.0-rc1 (/data3/ago/xkernel-dsh-npvm-20261208/kernel-src/util/kiface/crates/task-wait-api)
+   Compiling driver-os-api v0.3.0-rc1 (/data3/ago/xkernel-dsh-npvm-20261208/kernel-src/drivers/base/os-api)
+   Compiling digest v0.11.3
+   Compiling cipher v0.5.2
+   Compiling universal-hash v0.6.1
+   Compiling aead v0.6.1
+   Compiling kalloc v0.3.0-rc1 (/data3/ago/xkernel-dsh-npvm-20261208/kernel-src/mm/kalloc)
+   Compiling polyval v0.7.3
+   Compiling tipc_handle v0.3.0-rc1 (/data3/ago/xkernel-dsh-npvm-20261208/kernel-src/tee/tipc_handle)
+   Compiling spki v0.8.1
+   Compiling sec1 v0.8.1
+   Compiling ghash v0.6.0
+   Compiling hmac v0.13.0
+   Compiling sha2 v0.11.1
+   Compiling signature v3.0.0
+   Compiling shake v0.1.0
+   Compiling sm3 v0.5.0
+   Compiling md-5 v0.11.0
+   Compiling sha1 v0.11.0
+   Compiling kernel-boot v0.3.0-rc1 (/data3/ago/xkernel-dsh-npvm-20261208/kernel-src/boot/kernel-boot)
+   Compiling kcpu v0.3.0-rc1 (/data3/ago/xkernel-dsh-npvm-20261208/kernel-src/arch/kcpu)
+   Compiling kidentity v0.3.0-rc1 (/data3/ago/xkernel-dsh-npvm-20261208/kernel-src/process/kidentity)
+   Compiling pkcs1 v0.8.0-rc.5
+   Compiling x509-cert v0.3.0
+warning: unused variable: `property_table_phys`
+   --> vendor/arm-gic-driver/src/version/v3/mod.rs:539:9
+    |
+539 |         property_table_phys: u64,
+    |         ^^^^^^^^^^^^^^^^^^^ help: if this is intentional, prefix it with an underscore: `_property_table_phys`
+    |
+    = note: `#[warn(unused_variables)]` (part of `#[warn(unused)]`) on by default
+
+warning: unused variable: `property_id_bits`
+   --> vendor/arm-gic-driver/src/version/v3/mod.rs:540:9
+    |
+540 |         property_id_bits: u8,
+    |         ^^^^^^^^^^^^^^^^ help: if this is intentional, prefix it with an underscore: `_property_id_bits`
+
+   Compiling pbkdf2 v0.13.0
+   Compiling hkdf v0.13.0
+   Compiling kalloc-types v0.3.0-rc1 (/data3/ago/xkernel-dsh-npvm-20261208/kernel-src/mm/kalloc-types)
+   Compiling ctr v0.10.1
+   Compiling salsa20 v0.11.0
+   Compiling aes v0.9.3
+   Compiling cbc v0.2.1
+   Compiling sm4 v0.6.0
+   Compiling des v0.9.0
+   Compiling cmac v0.8.0
+   Compiling krcu-core v0.3.0-rc1 (/data3/ago/xkernel-dsh-npvm-20261208/kernel-src/sync/krcu/crates/krcu-core)
+   Compiling kfinalize v0.3.0-rc1 (/data3/ago/xkernel-dsh-npvm-20261208/kernel-src/util/kfinalize)
+   Compiling kdevice v0.3.0-rc1 (/data3/ago/xkernel-dsh-npvm-20261208/kernel-src/drivers/base/kdevice)
+   Compiling ccm v0.6.1
+   Compiling ksched v0.3.0-rc1 (/data3/ago/xkernel-dsh-npvm-20261208/kernel-src/task/ksched)
+   Compiling aes-gcm v0.11.1
+   Compiling krcu v0.3.0-rc1 (/data3/ago/xkernel-dsh-npvm-20261208/kernel-src/sync/krcu)
+   Compiling osvm v0.3.0-rc1 (/data3/ago/xkernel-dsh-npvm-20261208/kernel-src/process/osvm)
+   Compiling kxarray v0.3.0-rc1 (/data3/ago/xkernel-dsh-npvm-20261208/kernel-src/util/kxarray)
+warning: `arm-gic-driver` (lib) generated 2 warnings (run `cargo fix --lib -p arm-gic-driver` to apply 2 suggestions)
+   Compiling posix-types v0.3.0-rc1 (/data3/ago/xkernel-dsh-npvm-20261208/kernel-src/posix/types)
+   Compiling kirq v0.3.0-rc1 (/data3/ago/xkernel-dsh-npvm-20261208/kernel-src/arch/kirq)
+   Compiling scrypt v0.12.0
+   Compiling pkcs5 v0.8.1
+   Compiling tee_raw_sys v0.3.0-rc1 (/data3/ago/xkernel-dsh-npvm-20261208/kernel-src/tee/tee_raw_sys)
+   Compiling pkcs8 v0.11.0
+   Compiling derive_more v2.1.1
+   Compiling khal v0.3.0-rc1 (/data3/ago/xkernel-dsh-npvm-20261208/kernel-src/arch/khal)
+   Compiling tasign v0.2.4
+   Compiling elliptic-curve v0.14.1
+   Compiling primefield v0.14.0
+   Compiling rfc6979 v0.6.0
+   Compiling crypto-primes v0.7.2
+   Compiling kipi v0.3.0-rc1 (/data3/ago/xkernel-dsh-npvm-20261208/kernel-src/arch/kipi)
+   Compiling ktime v0.3.0-rc1 (/data3/ago/xkernel-dsh-npvm-20261208/kernel-src/core/ktime)
+   Compiling timer-driver v0.3.0-rc1 (/data3/ago/xkernel-dsh-npvm-20261208/kernel-src/drivers/platform/timer)
+   Compiling kdma v0.3.0-rc1 (/data3/ago/xkernel-dsh-npvm-20261208/kernel-src/io/kdma)
+   Compiling wnaf v0.14.1
+   Compiling ktask v0.3.0-rc1 (/data3/ago/xkernel-dsh-npvm-20261208/kernel-src/task/ktask)
+   Compiling primeorder v0.14.0
+   Compiling ecdsa v0.17.0
+   Compiling hash2curve v0.14.0
+   Compiling ed448-goldilocks v0.14.0-pre.15
+   Compiling rsa v0.10.0-rc.19
+   Compiling p384 v0.14.0
+   Compiling p521 v0.14.0
+   Compiling p256 v0.14.0
+   Compiling p224 v0.14.0-rc.15
+   Compiling p192 v0.14.0-rc.15
+   Compiling ppv-lite86 v0.2.21
+   Compiling kernel-elf-parser v0.3.0-rc1 (/data3/ago/xkernel-dsh-npvm-20261208/kernel-src/boot/kernel_elf_parser)
+   Compiling safe-mmio v0.3.2
+   Compiling kvirtiodrivers v0.13.5 (/data3/ago/xkernel-dsh-npvm-20261208/kernel-src/vendor/kvirtiodrivers)
+   Compiling rand_chacha v0.10.0
+   Compiling rand_chacha v0.3.1
+   Compiling x448 v0.14.0-pre.12
+   Compiling ksync v0.3.0-rc1 (/data3/ago/xkernel-dsh-npvm-20261208/kernel-src/task/ksync)
+   Compiling kworkerpool_ng v0.3.0-rc1 (/data3/ago/xkernel-dsh-npvm-20261208/kernel-src/task/kworkng/crates/kworkerpool_ng)
+   Compiling anon v0.3.0-rc1 (/data3/ago/xkernel-dsh-npvm-20261208/kernel-src/mm/anon)
+   Compiling kquota v0.3.0-rc1 (/data3/ago/xkernel-dsh-npvm-20261208/kernel-src/fs/quota)
+   Compiling kcgroup v0.3.0-rc1 (/data3/ago/xkernel-dsh-npvm-20261208/kernel-src/process/kcgroup)
+   Compiling net v0.3.0-rc1 (/data3/ago/xkernel-dsh-npvm-20261208/kernel-src/drivers/contracts/net)
+   Compiling kworkqueue_ng v0.3.0-rc1 (/data3/ago/xkernel-dsh-npvm-20261208/kernel-src/task/kworkng/crates/kworkqueue_ng)
+   Compiling memspace v0.3.0-rc1 (/data3/ago/xkernel-dsh-npvm-20261208/kernel-src/mm/memspace)
+   Compiling pagecache v0.3.0-rc1 (/data3/ago/xkernel-dsh-npvm-20261208/kernel-src/mm/pagecache)
+   Compiling kclass v0.3.0-rc1 (/data3/ago/xkernel-dsh-npvm-20261208/kernel-src/drivers/base/kclass)
+   Compiling kworkng v0.3.0-rc1 (/data3/ago/xkernel-dsh-npvm-20261208/kernel-src/task/kworkng)
+   Compiling kpm v0.3.0-rc1 (/data3/ago/xkernel-dsh-npvm-20261208/kernel-src/core/kpm)
+   Compiling inputdev v0.3.0-rc1 (/data3/ago/xkernel-dsh-npvm-20261208/kernel-src/io/inputdev)
+   Compiling console-driver v0.3.0-rc1 (/data3/ago/xkernel-dsh-npvm-20261208/kernel-src/drivers/platform/console)
+   Compiling irq-driver v0.3.0-rc1 (/data3/ago/xkernel-dsh-npvm-20261208/kernel-src/drivers/platform/irq)
+   Compiling rtc-driver v0.3.0-rc1 (/data3/ago/xkernel-dsh-npvm-20261208/kernel-src/drivers/platform/rtc)
+   Compiling ktracing v0.3.0-rc1 (/data3/ago/xkernel-dsh-npvm-20261208/kernel-src/core/ktracing)
+   Compiling driver-os-api-xkernel v0.3.0-rc1 (/data3/ago/xkernel-dsh-npvm-20261208/kernel-src/drivers/adapters/xkernel/provider)
+   Compiling rasn-pkix v0.28.15
+   Compiling kplat-aarch64 v0.3.0-rc1 (/data3/ago/xkernel-dsh-npvm-20261208/kernel-src/platforms/kplat-aarch64)
+   Compiling kvfs v0.3.0-rc1 (/data3/ago/xkernel-dsh-npvm-20261208/kernel-src/fs/kvfs)
+   Compiling ktimer v0.3.0-rc1 (/data3/ago/xkernel-dsh-npvm-20261208/kernel-src/process/ktimer)
+   Compiling entropy v0.3.0-rc1 (/data3/ago/xkernel-dsh-npvm-20261208/kernel-src/util/entropy)
+   Compiling sm2 v0.14.0
+   Compiling pci v0.3.0-rc1 (/data3/ago/xkernel-dsh-npvm-20261208/kernel-src/drivers/platform/pci)
+   Compiling rasn-cms v0.28.15
+   Compiling virtio v0.3.0-rc1 (/data3/ago/xkernel-dsh-npvm-20261208/kernel-src/drivers/devices/virtio)
+   Compiling kdriver v0.3.0-rc1 (/data3/ago/xkernel-dsh-npvm-20261208/kernel-src/drivers/integration/kdriver)
+   Compiling tee_crypto v0.1.5
+   Compiling anon_inodefs v0.3.0-rc1 (/data3/ago/xkernel-dsh-npvm-20261208/kernel-src/fs/filesystems/anon_inodefs)
+   Compiling fs_context v0.3.0-rc1 (/data3/ago/xkernel-dsh-npvm-20261208/kernel-src/process/fs_context)
+   Compiling fbdevice v0.3.0-rc1 (/data3/ago/xkernel-dsh-npvm-20261208/kernel-src/io/fbdevice)
+   Compiling kfd v0.3.0-rc1 (/data3/ago/xkernel-dsh-npvm-20261208/kernel-src/process/kfd)
+   Compiling dmabuf v0.3.0-rc1 (/data3/ago/xkernel-dsh-npvm-20261208/kernel-src/io/dmabuf)
+   Compiling kns v0.3.0-rc1 (/data3/ago/xkernel-dsh-npvm-20261208/kernel-src/process/kns)
+   Compiling kresources v0.3.0-rc1 (/data3/ago/xkernel-dsh-npvm-20261208/kernel-src/process/kresources)
+   Compiling xdice v0.1.0 (/data3/ago/xkernel-dsh-npvm-20261208/kernel-src/tee/xdice)
+   Compiling dice-driver v0.3.0-rc1 (/data3/ago/xkernel-dsh-npvm-20261208/kernel-src/drivers/platform/dice)
+   Compiling tee_task_iface v0.3.0-rc1 (/data3/ago/xkernel-dsh-npvm-20261208/kernel-src/tee/tee_task_iface)
+   Compiling kprocess v0.3.0-rc1 (/data3/ago/xkernel-dsh-npvm-20261208/kernel-src/process/kprocess)
+   Compiling unittest_support v0.3.0-rc1 (/data3/ago/xkernel-dsh-npvm-20261208/kernel-src/util/unittest_support)
+   Compiling tipc v0.3.0-rc1 (/data3/ago/xkernel-dsh-npvm-20261208/kernel-src/tee/tipc)
+   Compiling memfs v0.3.0-rc1 (/data3/ago/xkernel-dsh-npvm-20261208/kernel-src/fs/filesystems/memfs)
+   Compiling ktty v0.3.0-rc1 (/data3/ago/xkernel-dsh-npvm-20261208/kernel-src/io/ktty)
+   Compiling kfd_objects v0.3.0-rc1 (/data3/ago/xkernel-dsh-npvm-20261208/kernel-src/process/kfd_objects)
+   Compiling bpffs v0.3.0-rc1 (/data3/ago/xkernel-dsh-npvm-20261208/kernel-src/fs/filesystems/bpffs)
+   Compiling cgroup2fs v0.3.0-rc1 (/data3/ago/xkernel-dsh-npvm-20261208/kernel-src/fs/filesystems/cgroup2fs)
+   Compiling kext4 v0.3.0-rc1 (/data3/ago/xkernel-dsh-npvm-20261208/kernel-src/fs/filesystems/kext4)
+   Compiling kuaccess v0.3.0-rc1 (/data3/ago/xkernel-dsh-npvm-20261208/kernel-src/core/kuaccess)
+   Compiling kfutex v0.3.0-rc1 (/data3/ago/xkernel-dsh-npvm-20261208/kernel-src/process/kfutex)
+   Compiling knet v0.3.0-rc1 (/data3/ago/xkernel-dsh-npvm-20261208/kernel-src/net/knet)
+   Compiling posix-bpf v0.3.0-rc1 (/data3/ago/xkernel-dsh-npvm-20261208/kernel-src/posix/bpf)
+   Compiling drmdevice v0.3.0-rc1 (/data3/ago/xkernel-dsh-npvm-20261208/kernel-src/io/drmdevice)
+   Compiling filemap v0.3.0-rc1 (/data3/ago/xkernel-dsh-npvm-20261208/kernel-src/mm/filemap)
+   Compiling posix-fs v0.3.0-rc1 (/data3/ago/xkernel-dsh-npvm-20261208/kernel-src/posix/fs)
+   Compiling pipefs v0.3.0-rc1 (/data3/ago/xkernel-dsh-npvm-20261208/kernel-src/fs/filesystems/pipefs)
+   Compiling devpts v0.3.0-rc1 (/data3/ago/xkernel-dsh-npvm-20261208/kernel-src/fs/filesystems/devpts)
+   Compiling kexec v0.3.0-rc1 (/data3/ago/xkernel-dsh-npvm-20261208/kernel-src/process/kexec)
+   Compiling posix-ipc v0.3.0-rc1 (/data3/ago/xkernel-dsh-npvm-20261208/kernel-src/posix/ipc)
+   Compiling posix-mm v0.3.0-rc1 (/data3/ago/xkernel-dsh-npvm-20261208/kernel-src/posix/mm)
+   Compiling apploader_service v0.3.0-rc1 (/data3/ago/xkernel-dsh-npvm-20261208/kernel-src/tee/apploader_service)
+   Compiling kdevice-uevent v0.3.0-rc1 (/data3/ago/xkernel-dsh-npvm-20261208/kernel-src/drivers/integration/kdevice-uevent)
+   Compiling tee_kernel v0.3.0-rc1 (/data3/ago/xkernel-dsh-npvm-20261208/kernel-src/tee/tee_kernel)
+   Compiling procfs v0.3.0-rc1 (/data3/ago/xkernel-dsh-npvm-20261208/kernel-src/fs/filesystems/procfs)
+   Compiling posix-net v0.3.0-rc1 (/data3/ago/xkernel-dsh-npvm-20261208/kernel-src/posix/net)
+   Compiling devfs v0.3.0-rc1 (/data3/ago/xkernel-dsh-npvm-20261208/kernel-src/fs/filesystems/devfs)
+   Compiling sysfs v0.3.0-rc1 (/data3/ago/xkernel-dsh-npvm-20261208/kernel-src/fs/filesystems/sysfs)
+   Compiling fs_boot v0.3.0-rc1 (/data3/ago/xkernel-dsh-npvm-20261208/kernel-src/fs/boot)
+   Compiling kruntime v0.3.0-rc1 (/data3/ago/xkernel-dsh-npvm-20261208/kernel-src/core/kruntime)
+   Compiling posix-process v0.3.0-rc1 (/data3/ago/xkernel-dsh-npvm-20261208/kernel-src/posix/process)
+   Compiling kasyncio v0.3.0-rc1 (/data3/ago/xkernel-dsh-npvm-20261208/kernel-src/process/kasyncio)
+   Compiling ksyscall v0.3.0-rc1 (/data3/ago/xkernel-dsh-npvm-20261208/kernel-src/core/ksyscall)
+   Compiling kfeat v0.3.0-rc1 (/data3/ago/xkernel-dsh-npvm-20261208/kernel-src/api/kfeat)
+   Compiling entry v0.3.0-rc1 (/data3/ago/xkernel-dsh-npvm-20261208/kernel-src/entry)
+    Finished `release` profile [optimized] target(s) in 50.37s
+warning: the following packages contain code that will be rejected by a future version of Rust: aes v0.9.3, memchr v2.8.3, polyval v0.7.3, sha1 v0.11.0, sha2 v0.11.1
+note: to see what the problems were, use the option `--future-incompat-report`, or run `cargo report future-incompatibilities --id 1`
+Built /data3/ago/xkernel-dsh-npvm-20261208/kernel-src/target/xkmake/kplat-aarch64/release
+target/xkmake/kplat-aarch64/release/kernel.elf
+target/xkmake/kplat-aarch64/release/kernel.bin
+target/xkmake/kplat-aarch64/release/bundle.toml
+build end 2026-12-08T08:29:43Z

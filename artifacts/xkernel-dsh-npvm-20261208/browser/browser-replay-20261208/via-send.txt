@@ -1,0 +1,14 @@
+2026-12-08T09:51:49.819Z Via clicked Send once, on the existing UnixBench session
+Via sent a DSH API POST
+Via DSH API POST HTTP 200
+{"bodyChars":567,"historyLoading":false,"reconnecting":false,"submitting":false,"running":true,"assistantVisible":false,"draftChars":0,"textWebSocketFrames":18}
+{"bodyChars":1547,"historyLoading":false,"reconnecting":false,"submitting":false,"running":true,"assistantVisible":true,"draftChars":0,"textWebSocketFrames":175}
+{"bodyChars":2023,"historyLoading":false,"reconnecting":false,"submitting":false,"running":true,"assistantVisible":true,"draftChars":0,"textWebSocketFrames":319}
+{"bodyChars":2243,"historyLoading":false,"reconnecting":false,"submitting":false,"running":true,"assistantVisible":true,"draftChars":0,"textWebSocketFrames":501}
+{"bodyChars":2767,"historyLoading":false,"reconnecting":false,"submitting":false,"running":true,"assistantVisible":true,"draftChars":0,"textWebSocketFrames":701}
+{"bodyChars":3011,"historyLoading":false,"reconnecting":false,"submitting":false,"running":true,"assistantVisible":true,"draftChars":0,"textWebSocketFrames":831}
+{"bodyChars":3177,"historyLoading":false,"reconnecting":false,"submitting":false,"running":true,"assistantVisible":true,"draftChars":0,"textWebSocketFrames":960}
+{"bodyChars":3400,"historyLoading":false,"reconnecting":false,"submitting":false,"running":true,"assistantVisible":true,"draftChars":0,"textWebSocketFrames":1101}
+{"bodyChars":3658,"historyLoading":false,"reconnecting":false,"submitting":false,"running":true,"assistantVisible":true,"draftChars":0,"textWebSocketFrames":1285}
+{"bodyChars":4103,"historyLoading":false,"reconnecting":false,"submitting":false,"running":true,"assistantVisible":true,"draftChars":0,"textWebSocketFrames":1584}
+{"bodyChars":4312,"historyLoading":false,"reconnecting":false,"submitting":false,"running":false,"assistantVisible":true,"draftChars":0,"textWebSocketFrames":1607}

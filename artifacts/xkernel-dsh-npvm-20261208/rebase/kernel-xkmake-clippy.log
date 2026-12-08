@@ -1,0 +1,376 @@
+📝 Generating Rust const definitions from resolved Kconfig...
+Output: /data3/ago/xkernel-dsh-npvm-20261208/kernel-src/target/kbuild/kplat-aarch64
+📝 Generated config.rs at: /data3/ago/xkernel-dsh-npvm-20261208/kernel-src/target/kbuild/kplat-aarch64/config.rs
+✅ Generated config.rs successfully
+    Checking cfg-if v1.0.5
+    Checking log v0.4.34
+   Compiling linux_sysno v0.3.0-rc1 (/data3/ago/xkernel-dsh-npvm-20261208/kernel-src/api/linux_sysno)
+   Compiling kiface v0.3.0-rc1 (/data3/ago/xkernel-dsh-npvm-20261208/kernel-src/util/kiface)
+    Checking fwnode v0.3.0-rc1 (/data3/ago/xkernel-dsh-npvm-20261208/kernel-src/drivers/firmware/fwnode)
+    Checking lazyinit v0.2.2
+   Compiling kbuild_config v0.3.0-rc1 (/data3/ago/xkernel-dsh-npvm-20261208/kernel-src/util/kbuild_config)
+    Checking bitmaps v3.2.1
+    Checking kaddr_layout v0.3.0-rc1 (/data3/ago/xkernel-dsh-npvm-20261208/kernel-src/mm/kaddr_layout)
+    Checking tock-registers v0.9.0
+    Checking typenum v1.20.1
+    Checking bitflags v2.13.2
+    Checking subtle v2.6.1
+    Checking const-default v1.0.0
+    Checking rand_core v0.10.1
+    Checking scopeguard v1.2.0
+    Checking byteorder v1.5.0
+    Checking stable_deref_trait v1.2.1
+    Checking irq-types v0.3.0-rc1 (/data3/ago/xkernel-dsh-npvm-20261208/kernel-src/arch/irq-types)
+    Checking arrayvec v0.7.8
+   Compiling backtrace v0.3.0-rc1 (/data3/ago/xkernel-dsh-npvm-20261208/kernel-src/util/backtrace)
+    Checking bit_field v0.10.3
+    Checking static_assertions v1.1.0
+    Checking cmov v0.5.4
+   Compiling kplat-macros v0.3.0-rc1 (/data3/ago/xkernel-dsh-npvm-20261208/kernel-src/platforms/kplat-macros)
+    Checking const-str v0.6.4
+    Checking linux-raw-sys v0.11.0
+    Checking firmware-handoff v0.3.0-rc1 (/data3/ago/xkernel-dsh-npvm-20261208/kernel-src/boot/firmware-handoff)
+    Checking pin-project-lite v0.2.17
+    Checking smallvec v1.16.3
+    Checking const-oid v0.10.2
+    Checking futures-core v0.3.34
+    Checking slab v0.4.12
+    Checking futures-task v0.3.34
+    Checking cpubits v0.1.1
+    Checking cpufeatures v0.3.1
+    Checking base64ct v1.8.3
+    Checking driver_base v0.3.0-rc1 (/data3/ago/xkernel-dsh-npvm-20261208/kernel-src/drivers/contracts/driver_base)
+    Checking flagset v0.4.7
+    Checking memchr v2.8.3
+   Compiling block v0.3.0-rc1 (/data3/ago/xkernel-dsh-npvm-20261208/kernel-src/drivers/contracts/block)
+    Checking base16ct v1.0.0
+   Compiling ksignal v0.3.0-rc1 (/data3/ago/xkernel-dsh-npvm-20261208/kernel-src/process/ksignal)
+    Checking allocator-api2 v0.2.21
+    Checking equivalent v1.0.3
+    Checking foldhash v0.1.5
+    Checking rand_core v0.6.4
+    Checking sponge-cursor v0.1.0
+    Checking tap v1.0.1
+    Checking cpufeatures v0.2.17
+    Checking funty v2.0.0
+    Checking minimal-lexical v0.2.1
+    Checking itoa v1.0.18
+    Checking fiat-crypto v0.3.0
+    Checking rs_fdtree v0.3.0-rc1 (/data3/ago/xkernel-dsh-npvm-20261208/kernel-src/drivers/firmware/rs-fdtree)
+    Checking aarch64-cpu v10.0.0
+    Checking zeroize v1.9.1
+    Checking lock_api v0.4.14
+    Checking pci_types v0.10.1
+    Checking pci-base v0.3.0-rc1 (/data3/ago/xkernel-dsh-npvm-20261208/kernel-src/drivers/base/pci)
+    Checking ff v0.14.0
+   Compiling kio v0.3.0-rc1 (/data3/ago/xkernel-dsh-npvm-20261208/kernel-src/io/kio)
+    Checking keccak v0.2.2
+    Checking xml-no-std v0.8.26
+    Checking bytes v1.12.1
+    Checking either v1.19.0
+    Checking once_cell v1.21.4
+    Checking plain v0.2.3
+    Checking zero v0.1.3
+    Checking foldhash v0.2.0
+    Checking base64 v0.22.1
+    Checking uuid v0.8.2
+    Checking weak-map v0.1.2
+    Checking tock-registers v0.10.1
+    Checking int_ratio v0.1.2
+    Checking managed v0.8.0
+    Checking bitflags v1.3.2
+    Checking strum v0.27.2
+    Checking hash32 v0.3.1
+    Checking ctutils v0.4.3
+    Checking crossbeam-utils v0.8.23
+    Checking futures-util v0.3.34
+    Checking zerocopy v0.8.63
+    Checking bytemuck v1.25.2
+    Checking thiserror v2.0.21
+    Checking serde_core v1.0.229
+    Checking zmij v1.0.23
+    Checking radium v0.7.0
+    Checking wyz v0.5.1
+    Checking snafu v0.8.9
+    Checking scroll v0.12.0
+    Checking char_driver v0.3.0-rc1 (/data3/ago/xkernel-dsh-npvm-20261208/kernel-src/drivers/contracts/char)
+    Checking etherparse v0.20.3
+    Checking aliasable v0.1.3
+    Checking kbpf v0.3.0-rc1 (/data3/ago/xkernel-dsh-npvm-20261208/kernel-src/core/kbpf)
+    Checking tp-lexer v0.5.5
+    Checking static-keys v0.8.2
+    Checking cty v0.2.2
+    Checking hex v0.4.3
+    Checking crc-catalog v2.5.0
+    Checking kernel-image-metadata v0.3.0-rc1 (/data3/ago/xkernel-dsh-npvm-20261208/kernel-src/boot/kernel-image-metadata)
+    Checking memoffset v0.9.1
+    Checking rlsf v0.2.3
+    Checking heapless v0.9.3
+    Checking spinning_top v0.3.1
+    Checking linkme v0.3.37
+    Checking num-traits v0.2.19
+    Checking pem-rfc7468 v1.0.0
+    Checking group v0.14.0
+    Checking derive_more v2.1.1
+    Checking xmas-elf v0.9.1
+    Checking input v0.3.0-rc1 (/data3/ago/xkernel-dsh-npvm-20261208/kernel-src/drivers/contracts/input)
+    Checking aarch64-cpu v11.2.0
+    Checking cobs v0.3.0
+    Checking smccc v0.2.3
+    Checking num_enum v0.7.6
+   Compiling macros v0.3.0-rc1 (/data3/ago/xkernel-dsh-npvm-20261208/kernel-src/util/macros)
+    Checking intrusive-collections v0.10.2
+    Checking hashbrown v0.15.5
+    Checking hashbrown v0.16.1
+    Checking portable-atomic v1.15.0
+    Checking acpi v6.1.1 (/data3/ago/xkernel-dsh-npvm-20261208/kernel-src/vendor/acpi)
+    Checking nom v7.1.3
+    Checking crc v3.4.0
+    Checking cpumask v0.1.0
+    Checking ouroboros v0.18.5
+    Checking goblin v0.9.3
+    Checking concurrent-queue v2.5.0
+    Checking ringbuf v0.4.8
+    Checking ktracepoint v0.5.5
+    Checking bitvec v1.1.1
+    Checking event-listener v5.4.1
+    Checking kiface-irq-context-api v0.3.0-rc1 (/data3/ago/xkernel-dsh-npvm-20261208/kernel-src/util/kiface/crates/irq-context-api)
+    Checking kiface-console-api v0.3.0-rc1 (/data3/ago/xkernel-dsh-npvm-20261208/kernel-src/util/kiface/crates/console-api)
+    Checking event-listener-strategy v0.5.4
+    Checking xcover v0.1.3 (/data3/ago/xkernel-dsh-npvm-20261208/kernel-src/util/xcover)
+    Checking async-channel v2.5.0
+    Checking smoltcp v0.13.0
+    Checking hybrid-array v0.4.15
+    Checking generic-array v0.14.7
+    Checking chrono v0.4.45
+    Checking num-integer v0.1.47
+    Checking unittest v0.3.0-rc1 (/data3/ago/xkernel-dsh-npvm-20261208/kernel-src/util/unittest)
+    Checking num-bigint v0.4.8
+    Checking klazy v0.3.0-rc1 (/data3/ago/xkernel-dsh-npvm-20261208/kernel-src/util/klazy)
+    Checking memaddr v0.3.0-rc1 (/data3/ago/xkernel-dsh-npvm-20261208/kernel-src/mm/memaddr)
+    Checking ktask-types v0.3.0-rc1 (/data3/ago/xkernel-dsh-npvm-20261208/kernel-src/task/ktask-types)
+    Checking alloc-engine v0.3.0-rc1 (/data3/ago/xkernel-dsh-npvm-20261208/kernel-src/mm/alloc-engine)
+    Checking ktime_types v0.3.0-rc1 (/data3/ago/xkernel-dsh-npvm-20261208/kernel-src/util/ktime_types)
+    Checking krlimit v0.3.0-rc1 (/data3/ago/xkernel-dsh-npvm-20261208/kernel-src/process/krlimit)
+    Checking kseccomp v0.3.0-rc1 (/data3/ago/xkernel-dsh-npvm-20261208/kernel-src/core/kseccomp)
+    Checking crypto-common v0.1.7
+    Checking block-buffer v0.10.4
+    Checking digest v0.10.7
+    Checking kiface-logging-api v0.3.0-rc1 (/data3/ago/xkernel-dsh-npvm-20261208/kernel-src/util/kiface/crates/logging-api)
+    Checking display v0.3.0-rc1 (/data3/ago/xkernel-dsh-npvm-20261208/kernel-src/drivers/contracts/display)
+    Checking kcpu_id_map v0.3.0-rc1 (/data3/ago/xkernel-dsh-npvm-20261208/kernel-src/arch/kcpu_id_map)
+    Checking page-meta v0.3.0-rc1 (/data3/ago/xkernel-dsh-npvm-20261208/kernel-src/mm/page-meta)
+    Checking crypto-common v0.2.2
+    Checking block-buffer v0.12.1
+    Checking block-padding v0.4.2
+    Checking crypto-bigint v0.7.5
+    Checking dbl v0.5.0
+    Checking inout v0.2.5
+    Checking signature v2.2.0
+    Checking sha2 v0.10.9
+    Checking curve25519-dalek v4.1.3
+    Checking ed25519 v2.2.3
+    Checking acpi v0.3.0-rc1 (/data3/ago/xkernel-dsh-npvm-20261208/kernel-src/drivers/firmware/acpi)
+    Checking arm_pl031 v0.2.1
+    Checking kiface-task-api v0.3.0-rc1 (/data3/ago/xkernel-dsh-npvm-20261208/kernel-src/util/kiface/crates/task-api)
+    Checking boot-info v0.3.0-rc1 (/data3/ago/xkernel-dsh-npvm-20261208/kernel-src/boot/boot-info)
+    Checking der v0.8.2
+    Checking serde_json v1.0.154
+    Checking serde v1.0.229
+    Checking ed25519-dalek v2.2.0
+    Checking digest v0.11.3
+    Checking cipher v0.5.2
+    Checking universal-hash v0.6.1
+    Checking aead v0.6.1
+    Checking polyval v0.7.3
+    Checking kerrno v0.3.0-rc1 (/data3/ago/xkernel-dsh-npvm-20261208/kernel-src/util/kerrno)
+    Checking hmac v0.13.0
+    Checking sha2 v0.11.1
+    Checking signature v3.0.0
+    Checking shake v0.1.0
+    Checking sm3 v0.5.0
+    Checking sha1 v0.11.0
+    Checking md-5 v0.11.0
+    Checking ghash v0.6.0
+    Checking pbkdf2 v0.13.0
+    Checking hkdf v0.13.0
+    Checking ctr v0.10.1
+    Checking aes v0.9.3
+    Checking salsa20 v0.11.0
+    Checking cbc v0.2.1
+    Checking sm4 v0.6.0
+    Checking des v0.9.0
+    Checking cmac v0.8.0
+    Checking kiface-cpu-api v0.3.0-rc1 (/data3/ago/xkernel-dsh-npvm-20261208/kernel-src/util/kiface/crates/cpu-api)
+    Checking kiface-time-api v0.3.0-rc1 (/data3/ago/xkernel-dsh-npvm-20261208/kernel-src/util/kiface/crates/time-api)
+    Checking kiface-mm-api v0.3.0-rc1 (/data3/ago/xkernel-dsh-npvm-20261208/kernel-src/util/kiface/crates/mm-api)
+    Checking vmobj v0.3.0-rc1 (/data3/ago/xkernel-dsh-npvm-20261208/kernel-src/mm/vmobj)
+    Checking iov_iter v0.3.0-rc1 (/data3/ago/xkernel-dsh-npvm-20261208/kernel-src/io/iov_iter)
+    Checking aarch64-pmuv3 v0.1.0 (/data3/ago/xkernel-dsh-npvm-20261208/kernel-src/drivers/platform/aarch64-pmuv3)
+    Checking postcard v1.1.3
+    Checking kcpu_slot v0.3.0-rc1 (/data3/ago/xkernel-dsh-npvm-20261208/kernel-src/arch/kcpu_slot)
+    Checking ccm v0.6.1
+    Checking karch v0.3.0-rc1 (/data3/ago/xkernel-dsh-npvm-20261208/kernel-src/arch/karch)
+    Checking kplat v0.3.0-rc1 (/data3/ago/xkernel-dsh-npvm-20261208/kernel-src/platforms/kplat)
+    Checking aes-gcm v0.11.1
+    Checking rasn v0.28.15
+    Checking kspin v0.3.0-rc1 (/data3/ago/xkernel-dsh-npvm-20261208/kernel-src/task/kspin)
+    Checking page_table v0.3.0-rc1 (/data3/ago/xkernel-dsh-npvm-20261208/kernel-src/mm/page_table)
+    Checking memacct v0.3.0-rc1 (/data3/ago/xkernel-dsh-npvm-20261208/kernel-src/mm/memacct)
+    Checking kcompletion v0.3.0-rc1 (/data3/ago/xkernel-dsh-npvm-20261208/kernel-src/sync/kcompletion)
+    Checking kmutex v0.3.0-rc1 (/data3/ago/xkernel-dsh-npvm-20261208/kernel-src/sync/kmutex)
+    Checking kpoll v0.3.0-rc1 (/data3/ago/xkernel-dsh-npvm-20261208/kernel-src/task/kpoll)
+    Checking kcred v0.3.0-rc1 (/data3/ago/xkernel-dsh-npvm-20261208/kernel-src/process/kcred)
+    Checking krtmutex v0.3.0-rc1 (/data3/ago/xkernel-dsh-npvm-20261208/kernel-src/sync/krtmutex)
+    Checking kbandwidth v0.3.0-rc1 (/data3/ago/xkernel-dsh-npvm-20261208/kernel-src/task/kbandwidth)
+    Checking ktimer-core v0.3.0-rc1 (/data3/ago/xkernel-dsh-npvm-20261208/kernel-src/task/ktimer-core)
+    Checking klogger v0.3.0-rc1 (/data3/ago/xkernel-dsh-npvm-20261208/kernel-src/util/klogger)
+    Checking hwrng v0.3.0-rc1 (/data3/ago/xkernel-dsh-npvm-20261208/kernel-src/drivers/contracts/hwrng)
+    Checking vsock v0.3.0-rc1 (/data3/ago/xkernel-dsh-npvm-20261208/kernel-src/drivers/contracts/vsock)
+    Checking spki v0.8.1
+    Checking sec1 v0.8.1
+    Checking kalloc v0.3.0-rc1 (/data3/ago/xkernel-dsh-npvm-20261208/kernel-src/mm/kalloc)
+    Checking scrypt v0.12.0
+    Checking kiface-task-wait-api v0.3.0-rc1 (/data3/ago/xkernel-dsh-npvm-20261208/kernel-src/util/kiface/crates/task-wait-api)
+    Checking driver-os-api v0.3.0-rc1 (/data3/ago/xkernel-dsh-npvm-20261208/kernel-src/drivers/base/os-api)
+    Checking pkcs1 v0.8.0-rc.5
+    Checking x509-cert v0.3.0
+    Checking pkcs5 v0.8.1
+    Checking tipc_handle v0.3.0-rc1 (/data3/ago/xkernel-dsh-npvm-20261208/kernel-src/tee/tipc_handle)
+    Checking pkcs8 v0.11.0
+    Checking kalloc-types v0.3.0-rc1 (/data3/ago/xkernel-dsh-npvm-20261208/kernel-src/mm/kalloc-types)
+    Checking kernel-boot v0.3.0-rc1 (/data3/ago/xkernel-dsh-npvm-20261208/kernel-src/boot/kernel-boot)
+    Checking kcpu v0.3.0-rc1 (/data3/ago/xkernel-dsh-npvm-20261208/kernel-src/arch/kcpu)
+    Checking kidentity v0.3.0-rc1 (/data3/ago/xkernel-dsh-npvm-20261208/kernel-src/process/kidentity)
+    Checking krcu-core v0.3.0-rc1 (/data3/ago/xkernel-dsh-npvm-20261208/kernel-src/sync/krcu/crates/krcu-core)
+    Checking kfinalize v0.3.0-rc1 (/data3/ago/xkernel-dsh-npvm-20261208/kernel-src/util/kfinalize)
+    Checking kdevice v0.3.0-rc1 (/data3/ago/xkernel-dsh-npvm-20261208/kernel-src/drivers/base/kdevice)
+    Checking arm-gic-driver v0.17.13 (/data3/ago/xkernel-dsh-npvm-20261208/kernel-src/vendor/arm-gic-driver)
+    Checking ppv-lite86 v0.2.21
+    Checking kernel-elf-parser v0.3.0-rc1 (/data3/ago/xkernel-dsh-npvm-20261208/kernel-src/boot/kernel_elf_parser)
+    Checking safe-mmio v0.3.2
+    Checking ksched v0.3.0-rc1 (/data3/ago/xkernel-dsh-npvm-20261208/kernel-src/task/ksched)
+    Checking elliptic-curve v0.14.1
+    Checking primefield v0.14.0
+    Checking rfc6979 v0.6.0
+    Checking crypto-primes v0.7.2
+    Checking kvirtiodrivers v0.13.5 (/data3/ago/xkernel-dsh-npvm-20261208/kernel-src/vendor/kvirtiodrivers)
+    Checking rand_chacha v0.10.0
+    Checking rand_chacha v0.3.1
+    Checking wnaf v0.14.1
+    Checking primeorder v0.14.0
+    Checking ecdsa v0.17.0
+    Checking hash2curve v0.14.0
+    Checking ed448-goldilocks v0.14.0-pre.15
+    Checking p256 v0.14.0
+    Checking p224 v0.14.0-rc.15
+    Checking p521 v0.14.0
+    Checking p192 v0.14.0-rc.15
+    Checking p384 v0.14.0
+    Checking osvm v0.3.0-rc1 (/data3/ago/xkernel-dsh-npvm-20261208/kernel-src/process/osvm)
+    Checking rsa v0.10.0-rc.19
+    Checking posix-types v0.3.0-rc1 (/data3/ago/xkernel-dsh-npvm-20261208/kernel-src/posix/types)
+    Checking x448 v0.14.0-pre.12
+    Checking krcu v0.3.0-rc1 (/data3/ago/xkernel-dsh-npvm-20261208/kernel-src/sync/krcu)
+    Checking tee_raw_sys v0.3.0-rc1 (/data3/ago/xkernel-dsh-npvm-20261208/kernel-src/tee/tee_raw_sys)
+warning: unused variable: `property_table_phys`
+   --> vendor/arm-gic-driver/src/version/v3/mod.rs:539:9
+    |
+539 |         property_table_phys: u64,
+    |         ^^^^^^^^^^^^^^^^^^^ help: if this is intentional, prefix it with an underscore: `_property_table_phys`
+    |
+    = note: `#[warn(unused_variables)]` (part of `#[warn(unused)]`) on by default
+
+warning: unused variable: `property_id_bits`
+   --> vendor/arm-gic-driver/src/version/v3/mod.rs:540:9
+    |
+540 |         property_id_bits: u8,
+    |         ^^^^^^^^^^^^^^^^ help: if this is intentional, prefix it with an underscore: `_property_id_bits`
+
+    Checking sm2 v0.14.0
+    Checking kxarray v0.3.0-rc1 (/data3/ago/xkernel-dsh-npvm-20261208/kernel-src/util/kxarray)
+warning: `arm-gic-driver` (lib) generated 2 warnings (run `cargo clippy --fix --lib -p arm-gic-driver -- -D warnings --cfg unittest` to apply 2 suggestions)
+    Checking rasn-pkix v0.28.15
+    Checking kirq v0.3.0-rc1 (/data3/ago/xkernel-dsh-npvm-20261208/kernel-src/arch/kirq)
+    Checking tee_crypto v0.1.5
+    Checking rasn-cms v0.28.15
+    Checking tasign v0.2.4
+    Checking xdice v0.1.0 (/data3/ago/xkernel-dsh-npvm-20261208/kernel-src/tee/xdice)
+    Checking khal v0.3.0-rc1 (/data3/ago/xkernel-dsh-npvm-20261208/kernel-src/arch/khal)
+    Checking ktime v0.3.0-rc1 (/data3/ago/xkernel-dsh-npvm-20261208/kernel-src/core/ktime)
+    Checking kipi v0.3.0-rc1 (/data3/ago/xkernel-dsh-npvm-20261208/kernel-src/arch/kipi)
+    Checking timer-driver v0.3.0-rc1 (/data3/ago/xkernel-dsh-npvm-20261208/kernel-src/drivers/platform/timer)
+    Checking dice-driver v0.3.0-rc1 (/data3/ago/xkernel-dsh-npvm-20261208/kernel-src/drivers/platform/dice)
+    Checking kdma v0.3.0-rc1 (/data3/ago/xkernel-dsh-npvm-20261208/kernel-src/io/kdma)
+    Checking ktask v0.3.0-rc1 (/data3/ago/xkernel-dsh-npvm-20261208/kernel-src/task/ktask)
+    Checking ksync v0.3.0-rc1 (/data3/ago/xkernel-dsh-npvm-20261208/kernel-src/task/ksync)
+    Checking kworkerpool_ng v0.3.0-rc1 (/data3/ago/xkernel-dsh-npvm-20261208/kernel-src/task/kworkng/crates/kworkerpool_ng)
+    Checking anon v0.3.0-rc1 (/data3/ago/xkernel-dsh-npvm-20261208/kernel-src/mm/anon)
+    Checking kquota v0.3.0-rc1 (/data3/ago/xkernel-dsh-npvm-20261208/kernel-src/fs/quota)
+    Checking kcgroup v0.3.0-rc1 (/data3/ago/xkernel-dsh-npvm-20261208/kernel-src/process/kcgroup)
+    Checking net v0.3.0-rc1 (/data3/ago/xkernel-dsh-npvm-20261208/kernel-src/drivers/contracts/net)
+    Checking memspace v0.3.0-rc1 (/data3/ago/xkernel-dsh-npvm-20261208/kernel-src/mm/memspace)
+    Checking kworkqueue_ng v0.3.0-rc1 (/data3/ago/xkernel-dsh-npvm-20261208/kernel-src/task/kworkng/crates/kworkqueue_ng)
+    Checking pagecache v0.3.0-rc1 (/data3/ago/xkernel-dsh-npvm-20261208/kernel-src/mm/pagecache)
+    Checking kclass v0.3.0-rc1 (/data3/ago/xkernel-dsh-npvm-20261208/kernel-src/drivers/base/kclass)
+    Checking irq-driver v0.3.0-rc1 (/data3/ago/xkernel-dsh-npvm-20261208/kernel-src/drivers/platform/irq)
+    Checking rtc-driver v0.3.0-rc1 (/data3/ago/xkernel-dsh-npvm-20261208/kernel-src/drivers/platform/rtc)
+    Checking ktracing v0.3.0-rc1 (/data3/ago/xkernel-dsh-npvm-20261208/kernel-src/core/ktracing)
+    Checking pci v0.3.0-rc1 (/data3/ago/xkernel-dsh-npvm-20261208/kernel-src/drivers/platform/pci)
+    Checking driver-os-api-xkernel v0.3.0-rc1 (/data3/ago/xkernel-dsh-npvm-20261208/kernel-src/drivers/adapters/xkernel/provider)
+    Checking virtio v0.3.0-rc1 (/data3/ago/xkernel-dsh-npvm-20261208/kernel-src/drivers/devices/virtio)
+    Checking console-driver v0.3.0-rc1 (/data3/ago/xkernel-dsh-npvm-20261208/kernel-src/drivers/platform/console)
+    Checking kworkng v0.3.0-rc1 (/data3/ago/xkernel-dsh-npvm-20261208/kernel-src/task/kworkng)
+    Checking inputdev v0.3.0-rc1 (/data3/ago/xkernel-dsh-npvm-20261208/kernel-src/io/inputdev)
+    Checking kpm v0.3.0-rc1 (/data3/ago/xkernel-dsh-npvm-20261208/kernel-src/core/kpm)
+    Checking kplat-aarch64 v0.3.0-rc1 (/data3/ago/xkernel-dsh-npvm-20261208/kernel-src/platforms/kplat-aarch64)
+    Checking kvfs v0.3.0-rc1 (/data3/ago/xkernel-dsh-npvm-20261208/kernel-src/fs/kvfs)
+    Checking ktimer v0.3.0-rc1 (/data3/ago/xkernel-dsh-npvm-20261208/kernel-src/process/ktimer)
+    Checking entropy v0.3.0-rc1 (/data3/ago/xkernel-dsh-npvm-20261208/kernel-src/util/entropy)
+    Checking kdriver v0.3.0-rc1 (/data3/ago/xkernel-dsh-npvm-20261208/kernel-src/drivers/integration/kdriver)
+    Checking anon_inodefs v0.3.0-rc1 (/data3/ago/xkernel-dsh-npvm-20261208/kernel-src/fs/filesystems/anon_inodefs)
+    Checking fs_context v0.3.0-rc1 (/data3/ago/xkernel-dsh-npvm-20261208/kernel-src/process/fs_context)
+    Checking fbdevice v0.3.0-rc1 (/data3/ago/xkernel-dsh-npvm-20261208/kernel-src/io/fbdevice)
+    Checking tee_task_iface v0.3.0-rc1 (/data3/ago/xkernel-dsh-npvm-20261208/kernel-src/tee/tee_task_iface)
+    Checking kfd v0.3.0-rc1 (/data3/ago/xkernel-dsh-npvm-20261208/kernel-src/process/kfd)
+    Checking kns v0.3.0-rc1 (/data3/ago/xkernel-dsh-npvm-20261208/kernel-src/process/kns)
+    Checking dmabuf v0.3.0-rc1 (/data3/ago/xkernel-dsh-npvm-20261208/kernel-src/io/dmabuf)
+    Checking kresources v0.3.0-rc1 (/data3/ago/xkernel-dsh-npvm-20261208/kernel-src/process/kresources)
+    Checking kprocess v0.3.0-rc1 (/data3/ago/xkernel-dsh-npvm-20261208/kernel-src/process/kprocess)
+    Checking unittest_support v0.3.0-rc1 (/data3/ago/xkernel-dsh-npvm-20261208/kernel-src/util/unittest_support)
+    Checking tipc v0.3.0-rc1 (/data3/ago/xkernel-dsh-npvm-20261208/kernel-src/tee/tipc)
+    Checking memfs v0.3.0-rc1 (/data3/ago/xkernel-dsh-npvm-20261208/kernel-src/fs/filesystems/memfs)
+    Checking ktty v0.3.0-rc1 (/data3/ago/xkernel-dsh-npvm-20261208/kernel-src/io/ktty)
+    Checking kfd_objects v0.3.0-rc1 (/data3/ago/xkernel-dsh-npvm-20261208/kernel-src/process/kfd_objects)
+    Checking bpffs v0.3.0-rc1 (/data3/ago/xkernel-dsh-npvm-20261208/kernel-src/fs/filesystems/bpffs)
+    Checking cgroup2fs v0.3.0-rc1 (/data3/ago/xkernel-dsh-npvm-20261208/kernel-src/fs/filesystems/cgroup2fs)
+    Checking kext4 v0.3.0-rc1 (/data3/ago/xkernel-dsh-npvm-20261208/kernel-src/fs/filesystems/kext4)
+    Checking kuaccess v0.3.0-rc1 (/data3/ago/xkernel-dsh-npvm-20261208/kernel-src/core/kuaccess)
+    Checking kfutex v0.3.0-rc1 (/data3/ago/xkernel-dsh-npvm-20261208/kernel-src/process/kfutex)
+    Checking posix-bpf v0.3.0-rc1 (/data3/ago/xkernel-dsh-npvm-20261208/kernel-src/posix/bpf)
+    Checking knet v0.3.0-rc1 (/data3/ago/xkernel-dsh-npvm-20261208/kernel-src/net/knet)
+    Checking filemap v0.3.0-rc1 (/data3/ago/xkernel-dsh-npvm-20261208/kernel-src/mm/filemap)
+    Checking pipefs v0.3.0-rc1 (/data3/ago/xkernel-dsh-npvm-20261208/kernel-src/fs/filesystems/pipefs)
+    Checking posix-fs v0.3.0-rc1 (/data3/ago/xkernel-dsh-npvm-20261208/kernel-src/posix/fs)
+    Checking devpts v0.3.0-rc1 (/data3/ago/xkernel-dsh-npvm-20261208/kernel-src/fs/filesystems/devpts)
+    Checking drmdevice v0.3.0-rc1 (/data3/ago/xkernel-dsh-npvm-20261208/kernel-src/io/drmdevice)
+    Checking kexec v0.3.0-rc1 (/data3/ago/xkernel-dsh-npvm-20261208/kernel-src/process/kexec)
+    Checking posix-ipc v0.3.0-rc1 (/data3/ago/xkernel-dsh-npvm-20261208/kernel-src/posix/ipc)
+    Checking posix-mm v0.3.0-rc1 (/data3/ago/xkernel-dsh-npvm-20261208/kernel-src/posix/mm)
+    Checking apploader_service v0.3.0-rc1 (/data3/ago/xkernel-dsh-npvm-20261208/kernel-src/tee/apploader_service)
+    Checking kdevice-uevent v0.3.0-rc1 (/data3/ago/xkernel-dsh-npvm-20261208/kernel-src/drivers/integration/kdevice-uevent)
+    Checking tee_kernel v0.3.0-rc1 (/data3/ago/xkernel-dsh-npvm-20261208/kernel-src/tee/tee_kernel)
+    Checking procfs v0.3.0-rc1 (/data3/ago/xkernel-dsh-npvm-20261208/kernel-src/fs/filesystems/procfs)
+    Checking posix-net v0.3.0-rc1 (/data3/ago/xkernel-dsh-npvm-20261208/kernel-src/posix/net)
+    Checking devfs v0.3.0-rc1 (/data3/ago/xkernel-dsh-npvm-20261208/kernel-src/fs/filesystems/devfs)
+    Checking sysfs v0.3.0-rc1 (/data3/ago/xkernel-dsh-npvm-20261208/kernel-src/fs/filesystems/sysfs)
+    Checking fs_boot v0.3.0-rc1 (/data3/ago/xkernel-dsh-npvm-20261208/kernel-src/fs/boot)
+    Checking kruntime v0.3.0-rc1 (/data3/ago/xkernel-dsh-npvm-20261208/kernel-src/core/kruntime)
+    Checking posix-process v0.3.0-rc1 (/data3/ago/xkernel-dsh-npvm-20261208/kernel-src/posix/process)
+    Checking kasyncio v0.3.0-rc1 (/data3/ago/xkernel-dsh-npvm-20261208/kernel-src/process/kasyncio)
+    Checking ksyscall v0.3.0-rc1 (/data3/ago/xkernel-dsh-npvm-20261208/kernel-src/core/ksyscall)
+    Checking kfeat v0.3.0-rc1 (/data3/ago/xkernel-dsh-npvm-20261208/kernel-src/api/kfeat)
+    Checking entry v0.3.0-rc1 (/data3/ago/xkernel-dsh-npvm-20261208/kernel-src/entry)
+    Finished `release` profile [optimized] target(s) in 50.41s
+warning: the following packages contain code that will be rejected by a future version of Rust: aes v0.9.3, memchr v2.8.3, polyval v0.7.3, sha1 v0.11.0, sha2 v0.11.1
+note: to see what the problems were, use the option `--future-incompat-report`, or run `cargo report future-incompatibilities --id 1`

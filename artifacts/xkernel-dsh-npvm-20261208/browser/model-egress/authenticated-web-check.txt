@@ -1,0 +1,3 @@
+Unauthenticated DSH Web: 401
+Local DSH session exchange: 303
+Authenticated DSH Web: HTTP 200; HTML True

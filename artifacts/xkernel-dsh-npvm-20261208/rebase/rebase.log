@@ -1,0 +1,40 @@
+Rebasing (1/2)Auto-merging Jenkinsfile
+CONFLICT (content): Merge conflict in Jenkinsfile
+Auto-merging Kconfig
+Auto-merging api/kfeat/Cargo.toml
+Auto-merging arch/khal/src/mem/mod.rs
+Auto-merging drivers/integration/kdriver/Cargo.toml
+CONFLICT (content): Merge conflict in drivers/integration/kdriver/Cargo.toml
+Auto-merging io/kdma/Cargo.toml
+Auto-merging io/kdma/src/dma.rs
+CONFLICT (content): Merge conflict in io/kdma/src/dma.rs
+Auto-merging io/kdma/src/lib.rs
+Auto-merging platforms/kplat-aarch64/src/dma.rs
+CONFLICT (content): Merge conflict in platforms/kplat-aarch64/src/dma.rs
+Auto-merging platforms/kplat-aarch64/src/mmio.rs
+CONFLICT (content): Merge conflict in platforms/kplat-aarch64/src/mmio.rs
+error: could not apply e8b9d9083... feat(gunyah): run as a protected VM under the Gunyah hypervisor
+hint: Resolve all conflicts manually, mark them as resolved with
+hint: "git add/rm <conflicted_files>", then run "git rebase --continue".
+hint: You can instead skip this commit: run "git rebase --skip".
+hint: To abort and get back to the state before "git rebase", run "git rebase --abort".
+hint: Disable this message with "git config set advice.mergeConflict false"
+Could not apply e8b9d9083... # feat(gunyah): run as a protected VM under the Gunyah hypervisor
+[detached HEAD fa9445c2e] feat(gunyah): run as a protected VM under the Gunyah hypervisor
+ Author: jose <tom-goh@outlook.com>
+ 12 files changed, 263 insertions(+), 10 deletions(-)
+ create mode 100644 io/kdma/src/shared_pool.rs
+ create mode 100644 platforms/kplat-aarch64/gunyah_crosvm_defconfig
+Rebasing (2/2)Auto-merging io/kdma/src/dma.rs
+CONFLICT (content): Merge conflict in io/kdma/src/dma.rs
+error: could not apply 78586b51f... fix(kdma): map coherent DMA as cached shared memory under Gunyah
+hint: Resolve all conflicts manually, mark them as resolved with
+hint: "git add/rm <conflicted_files>", then run "git rebase --continue".
+hint: You can instead skip this commit: run "git rebase --skip".
+hint: To abort and get back to the state before "git rebase", run "git rebase --abort".
+hint: Disable this message with "git config set advice.mergeConflict false"
+Could not apply 78586b51f... # fix(kdma): map coherent DMA as cached shared memory under Gunyah
+[detached HEAD 7745e7a57] fix(kdma): map coherent DMA as cached shared memory under Gunyah
+ Author: chenlongteng <chenlongteng@kylinos.cn>
+ 6 files changed, 31 insertions(+), 16 deletions(-)
+Successfully rebased and updated refs/heads/fix/gunyah-coherent-dma.

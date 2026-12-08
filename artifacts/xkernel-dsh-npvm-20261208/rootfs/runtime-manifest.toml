@@ -1,0 +1,24 @@
+format_version = 1
+architecture = "aarch64"
+libc = "glibc"
+filesystem = "ext4"
+init = "busybox"
+
+[harness]
+source_commit = "8edecd33"
+tag = "rootfs-v20261120"
+archive_sha256 = "fbcdc7da414b3544a5ee19435d6fae5aa0a4c4cde1aae28ee98b37078d59e726"
+excluded_test_suites = ["/usr/glibc-test", "/opt/ltp"]
+
+[node]
+version = "24.22.3"
+source = "https://nodejs.org/dist/v24.22.3/node-v24.22.3-linux-arm64.tar.xz"
+sha256 = "6e51a2ada00f0011cc266f65d98922b403d7ad88f809ca2aa615a5fe1ce6e86c"
+
+[dsh]
+fork = "https://github.com/TomGoh/deepseek-harness"
+fork_release_commit = "da0d9842537f4ce472691d53ad9467eaa5a0b0a8"
+distribution = "https://registry.npmjs.org/@deepseek-ai/dsh/-/dsh-0.2.3-alpha.4.tgz"
+version = "0.2.3-alpha.4"
+integrity = "sha512-3kGUvztI16kWRm0ThLscWnwH5fPRJeN2I0Ajue+hiTBZPNttctUuW64nP3NpHPELADD8OZG86e6qiyBvKkoIlA=="
+lock_sha256 = "9c06ea021916c5d2e75422d7f9e0b73aad8f2f26057e12fab83367f882024e2f"

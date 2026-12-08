@@ -1,0 +1,136 @@
+PASS: manifest_only_passes
+PASS: manifest_only_blocks
+PASS: rust_without_config
+PASS: layout_failure_without_config
+PASS: environment_failure_blocks
+PASS: rust_with_config
+PASS: layout_failure_via_clippy
+    Blocking waiting for file lock on package cache
+PASS: skip_clippy_still_checks_layout
+    Blocking waiting for file lock on package cache
+PASS: skip_clippy_success
+PASS: skip_fmt_still_checks_layout
+    Blocking waiting for file lock on package cache
+PASS: skip_fmt_success
+PASS: skip_both_still_checks_layout
+PASS: explicit_skip_all
+    Blocking waiting for file lock on package cache
+PASS: blocked_when_behind
+PASS: blocked_output_names_the_base
+    Blocking waiting for file lock on package cache
+    Blocking waiting for file lock on package cache
+PASS: pass_when_current
+    Blocking waiting for file lock on package cache
+    Blocking waiting for file lock on package cache
+PASS: skip_rebase_pushes_anyway
+PASS: skip_all_pushes_anyway
+PASS: offline_passes_with_warning
+    Blocking waiting for file lock on package cache
+PASS: failed_count_passes_with_warning
+PASS: deletion_passes_without_fetch
+PASS: deletion_passes_without_fetch (no fetch)
+PASS: tag_refs_pass
+PASS: tag_refs_pass (no fetch)
+    Blocking waiting for file lock on package cache
+PASS: multi_refspec_passes
+PASS: multi_refspec_passes (no fetch)
+PASS: other_branch_passes
+PASS: other_branch_passes (no fetch)
+PASS: detached_head_passes
+    Blocking waiting for file lock on artifact directory
+    Blocking waiting for file lock on artifact directory
+PASS: kit_branch_reports_recorded_time
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.25s
+     Running `target/tools/xkmake/x86_64-unknown-linux-gnu/debug/xkmake hygiene deps`
+error: required tool `cargo-shear` was not found in PATH
+
+Install the pinned repository tools with:
+  make install-tools
+
+XKMake requires cargo-shear 1.13.2. If it is already installed, ensure `~/.cargo/bin` is included in PATH.
+make[1]: *** [Makefile:424: check_deps] Error 1
+make[1]: *** Waiting for unfinished jobs....
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.26s
+PASS: kit_time_is_local
+     Running `target/tools/xkmake/x86_64-unknown-linux-gnu/debug/xkmake hygiene header`
+error: required tool `licensure` was not found in PATH
+
+Install the pinned repository tools with:
+  make install-tools
+
+XKMake requires licensure 0.8.1. If it is already installed, ensure `~/.cargo/bin` is included in PATH.
+make[1]: *** [Makefile:430: check_header] Error 1
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.27s
+     Running `target/tools/xkmake/x86_64-unknown-linux-gnu/debug/xkmake hygiene test-layout`
+PASS: kit_without_time_still_reports
+PASS: no_kit_branch_is_silent
+PASS: kit_hint_false_is_silent
+PASS: skip_kit_is_silent
+PASS: skip_all_hides_kit_line
+PASS: kit_line_with_stale_branch_still_blocks
+PASS: kit_line_with_skip_rebase_still_passes
+PASS: kit_line_with_skip_rebase_still_passes (no fetch)
+PASS: kit_line_for_other_pushed_branch
+PASS: kit_line_for_other_pushed_branch (no fetch)
+PASS: hook_does_not_reach_xreview
+PASS: unbound_first_commit_hints
+PASS: unbound_first_commit_hints (trailers)
+PASS: unbound_plain_message_passes
+PASS: unbound_plain_message_passes (trailers)
+PASS: unbound_valid_trailer_passes
+PASS: unbound_valid_trailer_passes (trailers)
+PASS: unbound_malformed_trailer_blocks
+PASS: unbound_empty_trailer_blocks
+PASS: unbound_ambiguous_letter_blocks
+PASS: unbound_trailer_text_in_body_is_ignored
+PASS: unbound_trailer_text_in_body_is_ignored (trailers)
+PASS: bound_adds_trailer
+PASS: bound_adds_trailer (trailers)
+PASS: bound_joins_signoff_block
+PASS: bound_joins_signoff_block (trailers)
+PASS: bound_matching_trailer_kept
+PASS: bound_matching_trailer_kept (trailers)
+PASS: bound_matching_trailer_any_case
+PASS: bound_matching_trailer_any_case (trailers)
+PASS: bound_none_opts_out
+PASS: bound_none_opts_out (trailers)
+PASS: bound_mismatch_blocks
+PASS: bound_malformed_blocks
+PASS: skip_kit_allows_mismatch
+PASS: skip_all_allows_mismatch
+PASS: skip_kit_adds_nothing
+PASS: skip_kit_adds_nothing (trailers)
+PASS: bound_empty_message_still_aborts
+PASS: bound_amend_adds_missing_trailer
+PASS: bound_amend_adds_missing_trailer (trailers)
+PASS: bound_amend_keeps_one_trailer
+PASS: bound_amend_keeps_one_trailer (trailers)
+PASS: bound_cleanup_strip_comment_only_aborts
+PASS: bound_editor_comment_only_aborts
+PASS: bound_comment_only_message_warns
+PASS: bound_comment_only_message_warns (trailers)
+PASS: main_is_not_hinted
+PASS: kit_hint_false_is_silent
+PASS: intent_none_is_silent
+PASS: broken_config_warns_and_passes
+PASS: broken_config_warns_and_passes (trailers)
+FAIL: rebase_reword_uses_branch_kit failed to rebase
+You asked to amend the most recent commit, but doing so would make
+it empty. You can repeat your command with --allow-empty, or you can
+remove the commit entirely with "git reset HEAD^".
+interactive rebase in progress; onto e982fe7
+Last command done (1 command done):
+   reword 1755662 feat: before the kit # empty
+No commands remaining.
+You are currently editing a commit while rebasing branch 'reworded' on 'e982fe7'.
+
+No changes
+You can amend the commit now, with
+
+  git commit --amend 
+
+Once you are satisfied with your changes, run
+
+  git rebase --continue
+make[1]: *** [Makefile:442: check_hooks] Error 1
+make: *** [Makefile:271: clippy] Error 2

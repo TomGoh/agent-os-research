@@ -1,0 +1,16 @@
+DSH_PROBE_START_748a2f40
+fdpath_ext4_link=/usr/bin/bash
+fdpath_ext4_match=1
+fdpath_devfs_link=/null
+fdpath_devfs_match=0
+fdpath_private_namespace=1
+fdpath_mount_outer=ok
+fdpath_mount_inner=ok
+fdpath_nested_openat_link=<scratch>/newroot/dev/null
+fdpath_nested_openat_match=1
+fdpath_file_bind=ok
+fdpath_opened_before_bind_link=<scratch>/newroot/dev/null
+fdpath_opened_before_bind_match=1
+fdpath_opened_after_bind_link=<scratch>/newroot/dev/null
+fdpath_opened_after_bind_match=1
+DSH_PROBE_END_748a2f40=0

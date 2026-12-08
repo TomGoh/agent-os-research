@@ -1,0 +1,2 @@
+Before reload {"status":200,"reload":false,"sameSession":true,"answer":true,"reconnecting":false}
+After reload {"status":200,"reload":true,"sameSession":true,"answer":true,"reconnecting":false}

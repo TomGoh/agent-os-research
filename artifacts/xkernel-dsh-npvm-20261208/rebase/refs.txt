@@ -1,0 +1,5 @@
+Upstream https://gitee.com/openkylin/x-kernel.git main 3652798b5c1d214c95163ac37d7e05ebf193e6b3
+Fork origin/fix/gunyah-coherent-dma 78586b51fd099383ac41c0e938b082983f53073d
+7745e7a57 fix(kdma): map coherent DMA as cached shared memory under Gunyah
+fa9445c2e feat(gunyah): run as a protected VM under the Gunyah hypervisor
+3652798b5 !1599 fix(ktask): publish Blocked under the run queue lock so a wake cannot be dropped

@@ -1,0 +1,16 @@
+DSH_PROBE_START_d13d9b26
+node=v24.22.3
+libuv=1.52.1
+node_alloc_mib=16
+node_rss_bytes=0
+node_cpus=0
+proc_self_stat_rss_pages=0
+path_/proc/self/task/self/syscall=0
+path_/proc/self/mem=0
+path_/proc/net/unix=0
+path_/proc/net/tcp=0
+bundled_rg=exit:0,found:1
+node_spawn_detached=exit:0,stdout:1
+node_fs_watch=1
+node_pty=exit:0,input:1,resize:1
+DSH_PROBE_END_d13d9b26=0

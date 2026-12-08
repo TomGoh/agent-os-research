@@ -1,0 +1,4 @@
+Bounded relay authenticated WebSocket upgrade: 101
+Four parallel authenticated GETs during WebSocket: 200,200,200,200
+Authenticated HTTP after the concurrent requests: 200, 48200 bytes
+2026-12-08T17:33:50+08:00 authenticated Android loopback HTTP 200, HTML 48200 bytes

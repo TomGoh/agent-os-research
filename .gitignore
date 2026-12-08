@@ -1,0 +1,14 @@
+/agents/.deepseek-harness-proxy.*/
+**/.npm-cache/
+**/__pycache__/
+*.partial
+*.pid
+/artifacts/xkernel-dsh-npvm-20261208/board/dummy.img
+/artifacts/xkernel-dsh-npvm-20261208/browser/model-egress/host-relay.log
+/artifacts/xkernel-dsh-npvm-20261208/dsh-abi-audit/*.deb
+/artifacts/xkernel-dsh-npvm-20261208/rebase/kernel.bin
+/artifacts/xkernel-dsh-npvm-20261208/rootfs/output/*.img
+/artifacts/xkernel-dsh-npvm-20261208/rootfs/output/*.img.zst
+/artifacts/xkernel-dsh-npvm-20261208/rootfs/upstream-release/*.img.xz*
+/artifacts/xkernel-dsh-npvm-20261208/source/transfer-scout/commit-tree.bin
+/artifacts/xkernel-dsh-npvm-20261208/source/transfer-scout/deepseek-harness-*.tar.gz

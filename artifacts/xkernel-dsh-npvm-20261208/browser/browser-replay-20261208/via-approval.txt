@@ -1,0 +1,16 @@
+2026-12-08T09:53:05.315Z Via declined the shell sandbox escalation, keeping native read tools available
+{"bodyChars":4205,"waitingApproval":false,"running":true,"reconnecting":false,"hasConclusion":false}
+{"bodyChars":4503,"waitingApproval":false,"running":true,"reconnecting":false,"hasConclusion":false}
+{"bodyChars":4635,"waitingApproval":false,"running":true,"reconnecting":false,"hasConclusion":false}
+{"bodyChars":4645,"waitingApproval":false,"running":true,"reconnecting":false,"hasConclusion":false}
+{"bodyChars":5124,"waitingApproval":false,"running":true,"reconnecting":false,"hasConclusion":false}
+{"bodyChars":4923,"waitingApproval":false,"running":true,"reconnecting":false,"hasConclusion":false}
+{"bodyChars":5044,"waitingApproval":false,"running":true,"reconnecting":false,"hasConclusion":false}
+{"bodyChars":5548,"waitingApproval":false,"running":true,"reconnecting":false,"hasConclusion":false}
+{"bodyChars":5008,"waitingApproval":false,"running":true,"reconnecting":false,"hasConclusion":false}
+{"bodyChars":5397,"waitingApproval":false,"running":true,"reconnecting":false,"hasConclusion":false}
+{"bodyChars":6549,"waitingApproval":false,"running":true,"reconnecting":false,"hasConclusion":false}
+{"bodyChars":7863,"waitingApproval":false,"running":true,"reconnecting":false,"hasConclusion":false}
+{"bodyChars":9115,"waitingApproval":false,"running":true,"reconnecting":false,"hasConclusion":false}
+{"bodyChars":10418,"waitingApproval":false,"running":true,"reconnecting":false,"hasConclusion":false}
+{"bodyChars":7401,"waitingApproval":false,"running":false,"reconnecting":false,"hasConclusion":true}

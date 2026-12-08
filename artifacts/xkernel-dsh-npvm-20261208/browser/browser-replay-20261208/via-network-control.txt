@@ -1,0 +1,4 @@
+Minimal Guest Node listener callback seen
+10.0.2.15:3092 HTTP 200
+127.0.0.1:13080 no HTTP response, exit 0
+10.0.2.15:3089 no HTTP response, exit 124
