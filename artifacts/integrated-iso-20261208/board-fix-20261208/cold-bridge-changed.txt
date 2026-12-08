@@ -1,0 +1,8 @@
+mode=changed initial_mac=d2:1e:21:15:4c:03 pinned_mac=d2:1e:21:15:4c:02
+PING 192.0.2.1 (192.0.2.1) 56(84) bytes of data.
+64 bytes from 192.0.2.1: icmp_seq=1 ttl=64 time=0.055 ms
+
+--- 192.0.2.1 ping statistics ---
+1 packets transmitted, 1 received, 0% packet loss, time 0ms
+rtt min/avg/max/mdev = 0.055/0.055/0.055/0.000 ms
+address_after_detach=d2:1e:21:15:4c:02

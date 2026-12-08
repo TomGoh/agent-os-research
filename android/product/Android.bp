@@ -2,6 +2,12 @@ package {
     default_applicable_licenses: ["Android-Apache-2.0"],
 }
 
+se_flags {
+    name: "agent_os_selinux_flags",
+    flags: ["RELEASE_AVF_ENABLE_VM_BRIDGE_NETWORK"],
+    export_to: ["all_selinux_flags"],
+}
+
 prebuilt_etc {
     name: "agent_os_vm_config",
     src: "xkernel_vm.json",

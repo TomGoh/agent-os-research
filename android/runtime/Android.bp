@@ -11,9 +11,5 @@ android_app {
     system_ext_specific: true,
     platform_apis: true,
     min_sdk_version: "34",
-    libs: [
-        "framework-connectivity.stubs.module_lib",
-        "framework-tethering.stubs.module_lib",
-    ],
     static_libs: ["agent-os-runtime-java", "com.kylinos.xkernelvm-java"],
 }

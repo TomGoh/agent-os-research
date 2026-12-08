@@ -1,0 +1,13 @@
+lr-xr-xr-x    1 0        0               0 Dec  8 14:52 '/images-xhyper/kylinos-desktop.tar.gz' -> '../images/kylinos-desktop.tar.gz'
+lr-xr-xr-x    1 0        0               0 Dec  8 14:52 '/images-xhyper/vm_config.json' -> '../images/vm_config.json'
+xorriso 1.5.6 : RockRidge filesystem manipulator, libburnia project.
+
+xorriso : NOTE : Loading ISO image tree from LBA 0
+xorriso : UPDATE :     337 nodes read in 1 seconds
+xorriso : NOTE : Detected El-Torito boot information which currently is set to be discarded
+Drive current: -indev '/home/haoze/Kylin/misc/ISO/.agent-os-r2-ihuzre2i/Kylin100-Dev-pd2508-Ordinary-XHyper-AgentOS-R2-20261208-ARM64.iso'
+Media current: stdio file, overwriteable
+Media status : is written , is appendable
+Boot record  : El Torito
+Media summary: 1 session, 9235647 data blocks, 17.6g data,  336g free
+Volume id    : 'Kylin100 pd2508 AB'

@@ -1,0 +1,17 @@
+virtmgr: 1 file pushed, 0 skipped. 153.7 MB/s (4054344 bytes in 0.025s)
+2026-12-08T21:09:43+08:00
+state=RUNNING_NOT_READY seq=4 op=1 instance=1 cid=2048 reclaim_confirmed=false protected=false without_firmware=false dice=false memory_mib=2048 cpus=2 readiness=true via_avf=true uptime=482s reason="the readiness handshake timed out" last_exit="" session=c145073e-612d-4609-8d4e-89bc78ba05b6/2306/51836
+Agent OS virtmgr SHA-256 ac9696a379261e69c63205d61c6aabf201be5e2e286a6bf5bc320a0f9d533d95
+Zygote virtmgr SHA-256 9bb5f9c987bb7cf81a822ee96426a583c23ea6b5e09d9bb707ed57703e9cc205
+V10 launcher virtmgr SHA-256 9bb5f9c987bb7cf81a822ee96426a583c23ea6b5e09d9bb707ed57703e9cc205
+state=RUNNING_NOT_READY seq=4 op=1 instance=1 cid=2048 reclaim_confirmed=false protected=false without_firmware=false dice=false memory_mib=2048 cpus=2 readiness=true via_avf=true uptime=482s reason="the readiness handshake timed out" last_exit="" session=c145073e-612d-4609-8d4e-89bc78ba05b6/2306/51836
+operation=2
+state=STOPPING seq=5 op=2 instance=1 cid=2048 reclaim_confirmed=false protected=false without_firmware=false dice=false memory_mib=2048 cpus=2 readiness=true via_avf=true uptime=482s reason="the readiness handshake timed out" last_exit="" session=c145073e-612d-4609-8d4e-89bc78ba05b6/2306/51836
+state=STOPPING seq=6 op=2 instance=1 cid=-1 reclaim_confirmed=false protected=false without_firmware=false dice=false memory_mib=2048 cpus=2 readiness=true via_avf=true reason="the readiness handshake timed out" last_exit="stopped on request" session=c145073e-612d-4609-8d4e-89bc78ba05b6/2306/51836
+state=STOPPING seq=7 op=2 instance=1 cid=-1 reclaim_confirmed=true protected=false without_firmware=false dice=false memory_mib=2048 cpus=2 readiness=true via_avf=true reason="the readiness handshake timed out" last_exit="stopped on request" session=c145073e-612d-4609-8d4e-89bc78ba05b6/2306/51836
+state=STOPPED seq=8 op=2 instance=1 cid=-1 reclaim_confirmed=true protected=false without_firmware=false dice=false memory_mib=2048 cpus=2 readiness=true via_avf=true reason="" last_exit="stopped on request" session=c145073e-612d-4609-8d4e-89bc78ba05b6/2306/51836
+state=STOPPED seq=8 op=2 instance=1 cid=-1 reclaim_confirmed=true protected=false without_firmware=false dice=false memory_mib=2048 cpus=2 readiness=true via_avf=true reason="" last_exit="stopped on request" session=c145073e-612d-4609-8d4e-89bc78ba05b6/2306/51836
+operation=3
+state=STARTING seq=9 op=3 instance=2 cid=-1 reclaim_confirmed=false protected=false without_firmware=false dice=false memory_mib=2048 cpus=2 readiness=true via_avf=true reason="" last_exit="stopped on request" session=c145073e-612d-4609-8d4e-89bc78ba05b6/2306/51836
+state=RUNNING_NOT_READY seq=10 op=3 instance=2 cid=2049 reclaim_confirmed=false protected=false without_firmware=false dice=false memory_mib=2048 cpus=2 readiness=true via_avf=true uptime=0s reason="" last_exit="stopped on request" session=c145073e-612d-4609-8d4e-89bc78ba05b6/2306/51836
+Running Agent OS virtmgr SHA-256 ac9696a379261e69c63205d61c6aabf201be5e2e286a6bf5bc320a0f9d533d95

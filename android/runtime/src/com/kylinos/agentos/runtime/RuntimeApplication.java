@@ -4,17 +4,17 @@ package com.kylinos.agentos.runtime;
 
 import android.app.Application;
 
-/** Keeps the Virtual tethering lease independent of the WebView activity. */
+/** Keeps the WebView's loopback endpoint independent of the activity. */
 public final class RuntimeApplication extends Application {
-    private VirtualNetwork network;
+    private WebRelay relay;
 
     @Override
     public void onCreate() {
         super.onCreate();
-        network = new VirtualNetwork(this);
+        relay = new WebRelay();
     }
 
-    VirtualNetwork network() {
-        return network;
+    WebRelay relay() {
+        return relay;
     }
 }

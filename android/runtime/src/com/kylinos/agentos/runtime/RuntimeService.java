@@ -34,7 +34,7 @@ public final class RuntimeService extends Service {
 
     private final GuestControl guest = new GuestControl();
     private final Object requests = new Object();
-    private VirtualNetwork network;
+    private WebRelay relay;
 
     private final IAgentOsRuntime.Stub binder = new IAgentOsRuntime.Stub() {
         @Override
@@ -71,7 +71,7 @@ public final class RuntimeService extends Service {
     @Override
     public void onCreate() {
         super.onCreate();
-        network = ((RuntimeApplication) getApplication()).network();
+        relay = ((RuntimeApplication) getApplication()).relay();
     }
 
     @Override
@@ -106,11 +106,11 @@ public final class RuntimeService extends Service {
     }
 
     private static boolean supportsAgentOs(VmStatus status) {
-        return status != null && !status.protectedVm && !status.viaAvf
+        return status != null && !status.protectedVm && status.viaAvf
                 && status.cpuCount == 2 && status.memoryMib == 2048;
     }
 
-    private static boolean running(VmStatus status) {
+    static boolean running(VmStatus status) {
         return supportsAgentOs(status)
                 && (status.state == VmState.READY || status.state == VmState.RUNNING_NOT_READY);
     }
@@ -126,25 +126,21 @@ public final class RuntimeService extends Service {
         if (!supportsAgentOs(status)) {
             return "UNAVAILABLE";
         }
-        String transition = network.transitionalState();
-        if (!transition.isEmpty()) {
-            return transition;
-        }
         return switch (status.state) {
-            case VmState.STOPPED -> network.available() && bridgeAvailable()
+            case VmState.STOPPED -> relay.listening()
                     ? "STOPPED" : "UNAVAILABLE";
             case VmState.STARTING -> "STARTING";
-            case VmState.READY, VmState.RUNNING_NOT_READY -> readWebState(status);
+            case VmState.READY, VmState.RUNNING_NOT_READY -> readWebState(control, status);
             case VmState.STOPPING -> "STOPPING";
             case VmState.FAILED, VmState.RECLAIM_UNKNOWN -> "FAILED";
             default -> "UNAVAILABLE";
         };
     }
 
-    private String readWebState(VmStatus status) {
-        if (network.ready()) {
+    private String readWebState(IXKernelVmControl control, VmStatus status) {
+        if (relay.listening()) {
             try {
-                String current = guest.getStatus().optString("status");
+                String current = guest.getStatus(control, status.instance).optString("status");
                 if ("READY".equals(current) || "FAILED".equals(current)) {
                     return current;
                 }
@@ -157,14 +153,6 @@ public final class RuntimeService extends Service {
                 ? "FAILED" : "STARTING";
     }
 
-    private boolean bridgeAvailable() {
-        try {
-            return guest.isAvailable();
-        } catch (IOException unavailable) {
-            return false;
-        }
-    }
-
     static IXKernelVmControl requireAgentOsController() throws RemoteException {
         IXKernelVmControl control = controller();
         if (control == null || !supportsAgentOs(control.getStatus())) {
@@ -175,22 +163,18 @@ public final class RuntimeService extends Service {
 
     private Void startVm() throws RemoteException {
         synchronized (requests) {
-            requireAgentOsController();
-            if (!network.available() || !bridgeAvailable()) {
-                throw new ServiceSpecificException(ERROR_UNAVAILABLE, "Guest network is unavailable");
+            if (!relay.listening()) {
+                throw new ServiceSpecificException(ERROR_UNAVAILABLE,
+                        "Android loopback endpoint is unavailable");
             }
-            if (network.busyWithV10()) {
-                throw new ServiceSpecificException(ERROR_BUSY, "Stop the V10 Linux VM first");
-            }
-            network.requestStart();
+            requireAgentOsController().requestStart();
         }
         return null;
     }
 
     private Void stopVm() throws RemoteException {
         synchronized (requests) {
-            requireAgentOsController();
-            network.requestStop();
+            requireAgentOsController().requestStop();
         }
         return null;
     }
@@ -198,12 +182,12 @@ public final class RuntimeService extends Service {
     private String readWebEntry() throws RemoteException {
         IXKernelVmControl control = controller();
         VmStatus status = control == null ? null : control.getStatus();
-        if (!network.ready() || !running(status)) {
+        if (!relay.listening() || !running(status)) {
             return "";
         }
         try {
-            String entry = guest.getWebEntry();
-            return network.ready() && sameInstance(status, control.getStatus()) ? entry : "";
+            String entry = guest.getWebEntry(control, status.instance);
+            return sameInstance(status, control.getStatus()) ? entry : "";
         } catch (IOException unavailable) {
             return "";
         }
@@ -216,11 +200,12 @@ public final class RuntimeService extends Service {
         }
         synchronized (requests) {
             IXKernelVmControl control = requireAgentOsController();
-            if (!network.ready() || !running(control.getStatus())) {
+            VmStatus status = control.getStatus();
+            if (!running(status)) {
                 throw new ServiceSpecificException(ERROR_UNAVAILABLE, "Guest is not running");
             }
             try {
-                JSONObject reply = guest.requestUpdate(repository, ref);
+                JSONObject reply = guest.requestUpdate(control, status.instance, repository, ref);
                 String error = reply.optString("error");
                 if ("BUSY".equals(error)) {
                     throw new ServiceSpecificException(ERROR_BUSY, "Another update is in progress");
@@ -239,11 +224,12 @@ public final class RuntimeService extends Service {
 
     private String readUpdateStatus() throws RemoteException {
         IXKernelVmControl control = controller();
-        if (!network.ready() || control == null || !running(control.getStatus())) {
+        VmStatus status = control == null ? null : control.getStatus();
+        if (!running(status)) {
             return "UNAVAILABLE";
         }
         try {
-            return guest.getUpdateStatus(guest.getStatus());
+            return guest.getUpdateStatus(guest.getStatus(control, status.instance));
         } catch (IOException unavailable) {
             return "UNAVAILABLE";
         }

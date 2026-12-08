@@ -1,0 +1,8 @@
+tcpdump: verbose output suppressed, use -v[v]... for full protocol decode
+listening on avf_tap_2050, link-type EN10MB (Ethernet), snapshot length 96 bytes
+21:20:07.571905 02:00:00:00:08:02 > 12:9e:5f:10:a5:90, IPv4, length 74: 10.181.99.12.61307 > 10.181.99.162.53: UDP, length 32
+21:20:12.572221 02:00:00:00:08:02 > 12:9e:5f:10:a5:90, IPv4, length 74: 10.181.99.12.61307 > 10.181.99.162.53: UDP, length 32
+
+2 packets captured
+2 packets received by filter
+0 packets dropped by kernel

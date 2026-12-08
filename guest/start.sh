@@ -10,6 +10,7 @@ mkdir -p "$state"
 chmod 700 "$state"
 
 dhcp_pid=
+relay_pid=
 dsh_pid=
 finish() {
     if [ -n "$dsh_pid" ]; then
@@ -19,6 +20,10 @@ finish() {
     if [ -n "$dhcp_pid" ]; then
         kill "$dhcp_pid" 2>/dev/null || :
         wait "$dhcp_pid" 2>/dev/null || :
+    fi
+    if [ -n "$relay_pid" ]; then
+        kill "$relay_pid" 2>/dev/null || :
+        wait "$relay_pid" 2>/dev/null || :
     fi
 }
 trap finish EXIT
@@ -36,6 +41,22 @@ if [ "${AGENTOS_PRECONFIGURED_NETWORK:-0}" != 1 ]; then
     done
     if [ ! -s "$state/dhcp-ready" ]; then
         echo 'AGENT_OS_GUEST_DHCP_FAILED' >&2
+        sleep 5
+        exit 1
+    fi
+fi
+
+if [ "${AGENTOS_LOCAL_ONLY:-0}" != 1 ]; then
+    rm -f "$state/vsock-ready"
+    "$runtime/vsock-relay" "$state/vsock-ready" &
+    relay_pid=$!
+    for tick in $(/bin/busybox seq 1 10); do
+        if [ -f "$state/vsock-ready" ]; then break; fi
+        if ! kill -0 "$relay_pid" 2>/dev/null; then break; fi
+        sleep 1
+    done
+    if [ ! -f "$state/vsock-ready" ]; then
+        echo 'AGENT_OS_GUEST_VSOCK_FAILED' >&2
         sleep 5
         exit 1
     fi

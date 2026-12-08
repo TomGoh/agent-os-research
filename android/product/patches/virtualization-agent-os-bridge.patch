@@ -1,0 +1,545 @@
+diff --git a/android/virtualizationservice/src/vm_network.rs b/android/virtualizationservice/src/vm_network.rs
+index 78fd2b5..23fcaf3 100644
+--- a/android/virtualizationservice/src/vm_network.rs
++++ b/android/virtualizationservice/src/vm_network.rs
+@@ -12,113 +12,173 @@
+ // See the License for the specific language governing permissions and
+ // limitations under the License.
+ 
+-//! Orchestration of the shared bridge interface used to give multiple VMs concurrent access
+-//! to the network.
+-//!
+-//! Every VM that requests network access gets its own TAP interface (see `vmnic`'s
+-//! `IVmnic::createTapInterface`), but all such TAP interfaces are joined to a single Linux
+-//! bridge (`BRIDGE_NAME`). Only the bridge itself is registered as a Tethering downstream, so
+-//! that:
+-//!   - VMs share one NAT/Tethering session instead of each trying to claim the (single) virtual
+-//!     downstream slot.
+-//!   - The bridge - and tethering on it - is only created when the first VM requests network
+-//!     access, and only torn down after the last VM using it has released it.
++//! Tracks the shared Android Tethering downstream for all AVF networked VMs.
+ 
+ use android_system_virtualizationservice_internal::aidl::android::system::virtualizationservice_internal::IVmnic::IVmnic;
+ use android_system_vmtethering::aidl::android::system::vmtethering::IVmTethering::IVmTethering;
+ use anyhow::{Context, Result};
+-use binder::{ParcelFileDescriptor, Strong};
++use binder::{LazyServiceGuard, ParcelFileDescriptor, Strong};
+ use log::{info, warn};
+-use std::sync::{LazyLock, Mutex};
++use std::fs;
++use std::io::ErrorKind;
++use std::sync::Mutex;
++use std::thread;
++use std::time::Duration;
+ 
+-/// Name of the Linux bridge aggregating all AVF VM TAP interfaces.
+ pub const BRIDGE_NAME: &str = "avf_br0";
++const BRIDGE_PORTS: &str = "/sys/class/net/avf_br0/brif";
+ 
+-/// Number of VMs currently attached to the bridge. While this is greater than zero, the bridge
+-/// exists and Tethering is enabled on it.
+-static BRIDGE_REF_COUNT: LazyLock<Mutex<u32>> = LazyLock::new(|| Mutex::new(0));
++struct Bridge {
++    generation: u64,
++    guard: Option<LazyServiceGuard>,
++    tethered: bool,
++}
++
++static BRIDGE: Mutex<Bridge> = Mutex::new(Bridge {
++    generation: 0,
++    guard: None,
++    tethered: false,
++});
+ 
+-/// Creates the shared bridge and enables Tethering on it if this is the first VM requesting
+-/// network access, creates a dedicated TAP interface for the caller, and joins it to the
+-/// bridge.
++/// Give this VM its own TAP. A mutex serializes TAP membership with bridge teardown.
+ pub fn create_tap_and_join_bridge(
+-    network_service: &Strong<dyn IVmnic>,
+-    tethering_service: &Strong<dyn IVmTethering>,
+-    iface_name_suffix: &str,
++    network: &Strong<dyn IVmnic>,
++    tethering: &Strong<dyn IVmTethering>,
++    suffix: &str,
+ ) -> Result<ParcelFileDescriptor> {
+-    let mut ref_count = BRIDGE_REF_COUNT.lock().unwrap();
+-
+-    if *ref_count == 0 {
+-        network_service.createBridge(BRIDGE_NAME).context("Failed to create bridge interface")?;
+-        if let Err(e) = tethering_service.enableVmTethering(BRIDGE_NAME) {
+-            let _ = network_service.deleteBridge(BRIDGE_NAME);
+-            return Err(e).context("Failed to enable tethering on bridge interface");
++    let mut bridge = BRIDGE.lock().unwrap();
++    if bridge.guard.is_none() {
++        let guard = LazyServiceGuard::new();
++        // If the global process was restarted while TAPs survived, keep their downstream.
++        bridge.tethered = bridge_has_ports()?;
++        if !bridge.tethered {
++            enable_bridge(&mut bridge, network, tethering)?;
+         }
+-        info!("Bridge {BRIDGE_NAME} created and tethering enabled (first VM)");
+-    }
+-
+-    let tap_fd = match network_service
+-        .createTapInterface(iface_name_suffix)
+-        .context("Failed to create TAP interface")
+-    {
+-        Ok(tap_fd) => tap_fd,
+-        Err(e) => {
+-            if *ref_count == 0 {
+-                teardown_bridge(network_service, tethering_service);
+-            }
+-            return Err(e);
++        bridge.generation += 1;
++        bridge.guard = Some(guard);
++        if let Err(error) =
++            start_cleanup_watch(bridge.generation, network.clone(), tethering.clone())
++        {
++            reap_empty_bridge(&mut bridge, network, tethering);
++            return Err(error);
+         }
+-    };
++        info!("Enabled shared AVF bridge");
++    } else if !bridge.tethered {
++        // A failed bridge deletion leaves the cleanup guard alive after stopping tethering.
++        enable_bridge(&mut bridge, network, tethering)?;
++    }
+ 
+-    if let Err(e) = network_service
+-        .addTapToBridge(BRIDGE_NAME, &tap_fd)
+-        .context("Failed to add TAP interface to bridge")
+-    {
+-        // Roll back so a failed VM doesn't leave a half-configured TAP/bridge/tethering
+-        // session behind for other VMs.
+-        let _ = network_service.deleteTapInterface(&tap_fd);
+-        if *ref_count == 0 {
+-            teardown_bridge(network_service, tethering_service);
++    let result = (|| {
++        let tap = network
++            .createTapInterface(suffix)
++            .context("Failed to create per-VM TAP")?;
++        if let Err(error) = network.addTapToBridge(BRIDGE_NAME, &tap) {
++            let _ = network.deleteTapInterface(&tap);
++            return Err(error).context("Failed to attach per-VM TAP to shared bridge");
+         }
+-        return Err(e);
++        Ok(tap)
++    })();
++    if result.is_err() {
++        reap_empty_bridge(&mut bridge, network, tethering);
+     }
+-
+-    *ref_count += 1;
+-    info!("VM network ready: suffix={iface_name_suffix}, bridge_ref_count={ref_count}");
+-    Ok(tap_fd)
++    result
+ }
+ 
+-/// Removes the caller's TAP interface from the bridge and deletes it. Once the last VM using
+-/// the bridge has released it, disables Tethering and tears the bridge down.
++/// Release only this VM's TAP. Other ports survive either removal failure or a duplicate cleanup.
+ pub fn delete_tap_and_leave_bridge(
+-    network_service: &Strong<dyn IVmnic>,
+-    tethering_service: &Strong<dyn IVmTethering>,
+-    tap_fd: &ParcelFileDescriptor,
++    network: &Strong<dyn IVmnic>,
++    tethering: &Strong<dyn IVmTethering>,
++    tap: &ParcelFileDescriptor,
+ ) -> Result<()> {
+-    let mut ref_count = BRIDGE_REF_COUNT.lock().unwrap();
+-
+-    if let Err(e) = network_service.removeTapFromBridge(BRIDGE_NAME, tap_fd) {
+-        warn!("Failed to remove TAP interface from bridge {BRIDGE_NAME}: {e:?}");
++    let mut bridge = BRIDGE.lock().unwrap();
++    if let Err(error) = network.removeTapFromBridge(BRIDGE_NAME, tap) {
++        warn!("Could not detach AVF TAP: {error:?}");
+     }
+-    network_service.deleteTapInterface(tap_fd).context("Failed to delete TAP interface")?;
++    let result = network
++        .deleteTapInterface(tap)
++        .context("Failed to remove per-VM TAP");
++    reap_empty_bridge(&mut bridge, network, tethering);
++    result
++}
+ 
+-    *ref_count = ref_count.saturating_sub(1);
+-    info!("VM network released: bridge_ref_count={ref_count}");
+-    if *ref_count == 0 {
+-        teardown_bridge(network_service, tethering_service);
++fn enable_bridge(
++    bridge: &mut Bridge,
++    network: &Strong<dyn IVmnic>,
++    tethering: &Strong<dyn IVmTethering>,
++) -> Result<()> {
++    network
++        .createBridge(BRIDGE_NAME)
++        .context("Failed to create AVF bridge")?;
++    if let Err(error) = tethering.enableVmTethering(BRIDGE_NAME) {
++        let _ = tethering.disableVmTethering(BRIDGE_NAME);
++        let _ = network.deleteBridge(BRIDGE_NAME);
++        return Err(error).context("Failed to enable AVF bridge tethering");
+     }
++    bridge.tethered = true;
+     Ok(())
+ }
+ 
+-fn teardown_bridge(
+-    network_service: &Strong<dyn IVmnic>,
+-    tethering_service: &Strong<dyn IVmTethering>,
++fn bridge_has_ports() -> Result<bool> {
++    match fs::read_dir(BRIDGE_PORTS) {
++        Ok(mut entries) => Ok(entries.next().transpose()?.is_some()),
++        Err(error) if error.kind() == ErrorKind::NotFound => Ok(false),
++        Err(error) => Err(error).context("Could not inspect AVF bridge members"),
++    }
++}
++
++fn reap_empty_bridge(
++    bridge: &mut Bridge,
++    network: &Strong<dyn IVmnic>,
++    tethering: &Strong<dyn IVmTethering>,
+ ) {
+-    if let Err(e) = tethering_service.disableVmTethering(BRIDGE_NAME) {
+-        warn!("Failed to disable tethering on bridge interface {BRIDGE_NAME}: {e:?}");
++    if bridge.guard.is_none() {
++        return;
++    }
++    match bridge_has_ports() {
++        Ok(true) => return,
++        Ok(false) => {}
++        Err(error) => {
++            // Without a positive no-port observation, leave other VMs' connectivity intact.
++            warn!("{error:#}");
++            return;
++        }
++    }
++    if bridge.tethered {
++        if let Err(error) = tethering.disableVmTethering(BRIDGE_NAME) {
++            warn!("Could not disable AVF bridge tethering: {error:?}");
++            return;
++        }
++        bridge.tethered = false;
+     }
+-    if let Err(e) = network_service.deleteBridge(BRIDGE_NAME) {
+-        warn!("Failed to delete bridge interface {BRIDGE_NAME}: {e:?}");
++    if let Err(error) = network.deleteBridge(BRIDGE_NAME) {
++        warn!("Could not delete empty AVF bridge: {error:?}");
++        return;
+     }
+-    info!("Bridge {BRIDGE_NAME} torn down (last VM left)");
++    bridge.guard = None;
++    info!("Released empty AVF bridge");
++}
++
++// The kernel drops a nonpersistent TAP when its last file descriptor closes. A killed
++// virtmgr cannot run its normal cleaner, so check actual bridge ports rather than a counter.
++// Keep the lazy service registered until this orphan-cleanup path has finished.
++fn start_cleanup_watch(
++    generation: u64,
++    network: Strong<dyn IVmnic>,
++    tethering: Strong<dyn IVmTethering>,
++) -> Result<()> {
++    thread::Builder::new()
++        .name("avf-bridge-cleanup".to_owned())
++        .spawn(move || loop {
++            thread::sleep(Duration::from_secs(3));
++            let mut bridge = BRIDGE.lock().unwrap();
++            if bridge.guard.is_none() || bridge.generation != generation {
++                return;
++            }
++            reap_empty_bridge(&mut bridge, &network, &tethering);
++            if bridge.guard.is_none() {
++                return;
++            }
++        })
++        .context("Could not monitor AVF bridge lifetime")?;
++    Ok(())
+ }
+diff --git a/android/virtualizationservice/vmnic/src/bridge.rs b/android/virtualizationservice/vmnic/src/bridge.rs
+index c9a052b..64a6a92 100644
+--- a/android/virtualizationservice/vmnic/src/bridge.rs
++++ b/android/virtualizationservice/vmnic/src/bridge.rs
+@@ -22,7 +22,7 @@ use nix::ioctl_write_ptr_bad;
+ use nix::sys::ioctl::ioctl_num_type;
+ use nix::sys::socket::{socket, AddressFamily, SockFlag, SockType};
+ use std::ffi::CString;
+-use std::os::fd::{IntoRawFd, RawFd};
++use std::os::fd::{AsRawFd, OwnedFd, RawFd};
+ 
+ // Bridge management ioctls. See linux/sockios.h.
+ const SIOCGIFINDEX: ioctl_num_type = 0x00008933;
+@@ -52,12 +52,15 @@ fn validate_ifname(ifname: &str) -> Result<CString> {
+     Ok(cstr)
+ }
+ 
+-/// Creates a new `AF_INET`/`SOCK_DGRAM` socket for issuing network ioctls, returning its raw
+-/// file descriptor. The caller is responsible for closing it (e.g. via `libc::close`).
+-fn new_inet_dgram_socket() -> Result<RawFd> {
+-    let sock = socket(AddressFamily::Inet, SockType::Datagram, SockFlag::empty(), None)
+-        .context("Failed to create socket")?;
+-    Ok(sock.into_raw_fd())
++/// Opens the control socket used by the bridge ioctls.
++fn new_inet_dgram_socket() -> Result<OwnedFd> {
++    socket(
++        AddressFamily::Inet,
++        SockType::Datagram,
++        SockFlag::SOCK_CLOEXEC,
++        None,
++    )
++    .context("Failed to create socket")
+ }
+ 
+ fn set_ifreq_name(ifr: &mut ifreq, name: &CString) {
+@@ -75,50 +78,42 @@ pub fn create_bridge(bridge_name: &str) -> Result<()> {
+     let name = validate_ifname(bridge_name)?;
+     // SAFETY: `sock` is a valid, open file descriptor for the duration of this function; it is
+     // closed at the end of the function.
+-    let sock = new_inet_dgram_socket()?;
+-    let result = {
+-        // SAFETY: name is a NUL-terminated buffer no longer than IFNAMSIZ, as required by
+-        // SIOCBRADDBR.
+-        let res = unsafe { ioctl_siocbraddbr(sock, name.as_ptr()) };
+-        match res {
+-            Ok(_) => {}
+-            Err(Errno::EEXIST) => {
+-                // Bridge already exists; treat as success for idempotency.
+-            }
+-            Err(e) => Err(e).context("Failed to ioctl SIOCBRADDBR")?,
++    let socket = new_inet_dgram_socket()?;
++    let sock = socket.as_raw_fd();
++    // SAFETY: name is a NUL-terminated buffer no longer than IFNAMSIZ, as required by
++    // SIOCBRADDBR.
++    let res = unsafe { ioctl_siocbraddbr(sock, name.as_ptr()) };
++    match res {
++        Ok(_) => {}
++        Err(Errno::EEXIST) => {
++            // Bridge already exists; treat as success for idempotency.
+         }
+-        set_link_up(sock, &name).context("Failed to bring bridge up")?;
+-        Ok(())
+-    };
+-    // SAFETY: `sock` was created by this function and is not used afterwards.
+-    unsafe { libc::close(sock) };
+-    result
++        Err(e) => Err(e).context("Failed to ioctl SIOCBRADDBR")?,
++    }
++    set_link_up(sock, &name).context("Failed to bring bridge up")?;
++    Ok(())
+ }
+ 
+ /// Deletes a Linux bridge device previously created by create_bridge(). The caller must ensure
+ /// no TAP interface is still attached to the bridge.
+ pub fn delete_bridge(bridge_name: &str) -> Result<()> {
+     let name = validate_ifname(bridge_name)?;
+-    let sock = new_inet_dgram_socket()?;
+-    let result = {
+-        // Bringing the bridge down first is not strictly required by the kernel, but it avoids
+-        // transiently advertising a half-torn-down interface.
+-        let _ = set_link_down(sock, &name);
+-        // SAFETY: name is a NUL-terminated buffer no longer than IFNAMSIZ, as required by
+-        // SIOCBRDELBR.
+-        let res = unsafe { ioctl_siocbrdelbr(sock, name.as_ptr()) };
+-        match res {
+-            Ok(_) => Ok(()),
+-            Err(Errno::ENXIO) | Err(Errno::ENODEV) => {
+-                // Bridge doesn't exist; nothing to do.
+-                Ok(())
+-            }
+-            Err(e) => Err(e).context("Failed to ioctl SIOCBRDELBR"),
++    let socket = new_inet_dgram_socket()?;
++    let sock = socket.as_raw_fd();
++    // Bringing the bridge down first is not strictly required by the kernel, but it avoids
++    // transiently advertising a half-torn-down interface.
++    let _ = set_link_down(sock, &name);
++    // SAFETY: name is a NUL-terminated buffer no longer than IFNAMSIZ, as required by
++    // SIOCBRDELBR.
++    let res = unsafe { ioctl_siocbrdelbr(sock, name.as_ptr()) };
++    match res {
++        Ok(_) => Ok(()),
++        Err(Errno::ENXIO) | Err(Errno::ENODEV) => {
++            // Bridge doesn't exist; nothing to do.
++            Ok(())
+         }
+-    };
+-    // SAFETY: `sock` was created by this function and is not used afterwards.
+-    unsafe { libc::close(sock) };
+-    result
++        Err(e) => Err(e).context("Failed to ioctl SIOCBRDELBR"),
++    }
+ }
+ 
+ fn get_ifindex(sock: RawFd, name: &CString) -> Result<c_int> {
+@@ -139,8 +134,11 @@ fn set_link_flags(sock: RawFd, name: &CString, up: bool) -> Result<()> {
+     unsafe { ioctl_siocgifflags(sock, &ifr) }.context("Failed to ioctl SIOCGIFFLAGS")?;
+     // SAFETY: ifr_ifru holds ifru_flags in its union field.
+     let flags = unsafe { ifr.ifr_ifru.ifru_flags };
+-    let new_flags =
+-        if up { flags | IFF_UP as c_short } else { flags & !(IFF_UP as c_short) };
++    let new_flags = if up {
++        flags | IFF_UP as c_short
++    } else {
++        flags & !(IFF_UP as c_short)
++    };
+     // SAFETY: ifr_ifru holds ifru_flags in its union field.
+     ifr.ifr_ifru.ifru_flags = new_flags;
+     // SAFETY: sock is a valid open socket fd; ifr is a valid, appropriately sized buffer.
+@@ -161,38 +159,35 @@ fn set_link_down(sock: RawFd, name: &CString) -> Result<()> {
+ pub fn add_interface_to_bridge(bridge_name: &str, if_name: &str) -> Result<()> {
+     let bridge_cname = validate_ifname(bridge_name)?;
+     let if_cname = validate_ifname(if_name)?;
+-    let sock = new_inet_dgram_socket()?;
+-    let result = {
+-        let ifindex = get_ifindex(sock, &if_cname)
+-            .with_context(|| format!("Failed to get ifindex of {if_name}"))?;
+-        // SAFETY: All-zero is a valid value for the ifreq type.
+-        let mut ifr: ifreq = unsafe { std::mem::zeroed() };
+-        set_ifreq_name(&mut ifr, &bridge_cname);
+-        // SAFETY: ifr_ifru holds ifru_ifindex in its union field; SIOCBRADDIF expects the
+-        // ifindex of the slave interface there while ifr_name carries the bridge's name.
+-        ifr.ifr_ifru.ifru_ifindex = ifindex;
+-        // SAFETY: sock is a valid open socket fd; ifr is fully initialized above.
+-        let res = unsafe { ioctl_siocbraddif(sock, &ifr) };
+-        match res {
+-            Ok(_) => Ok(()),
+-            Err(Errno::EEXIST) => {
+-                // Already attached; treat as success for idempotency.
+-                Ok(())
+-            }
+-            Err(e) => Err(e).context("Failed to ioctl SIOCBRADDIF"),
++    let socket = new_inet_dgram_socket()?;
++    let sock = socket.as_raw_fd();
++    let ifindex = get_ifindex(sock, &if_cname)
++        .with_context(|| format!("Failed to get ifindex of {if_name}"))?;
++    // SAFETY: All-zero is a valid value for the ifreq type.
++    let mut ifr: ifreq = unsafe { std::mem::zeroed() };
++    set_ifreq_name(&mut ifr, &bridge_cname);
++    // SAFETY: ifr_ifru holds ifru_ifindex in its union field; SIOCBRADDIF expects the
++    // ifindex of the slave interface there while ifr_name carries the bridge's name.
++    ifr.ifr_ifru.ifru_ifindex = ifindex;
++    // SAFETY: sock is a valid open socket fd; ifr is fully initialized above.
++    let res = unsafe { ioctl_siocbraddif(sock, &ifr) };
++    match res {
++        Ok(_) => Ok(()),
++        Err(Errno::EEXIST) => {
++            // Already attached; treat as success for idempotency.
++            Ok(())
+         }
+-    };
+-    // SAFETY: `sock` was created by this function and is not used afterwards.
+-    unsafe { libc::close(sock) };
+-    result
++        Err(e) => Err(e).context("Failed to ioctl SIOCBRADDIF"),
++    }
+ }
+ 
+ /// Detaches the network interface named `if_name` from the bridge named `bridge_name`.
+ pub fn remove_interface_from_bridge(bridge_name: &str, if_name: &str) -> Result<()> {
+     let bridge_cname = validate_ifname(bridge_name)?;
+     let if_cname = validate_ifname(if_name)?;
+-    let sock = new_inet_dgram_socket()?;
+-    let result = match get_ifindex(sock, &if_cname) {
++    let socket = new_inet_dgram_socket()?;
++    let sock = socket.as_raw_fd();
++    match get_ifindex(sock, &if_cname) {
+         // The TAP interface might already be gone (e.g. deleted before being removed from
+         // the bridge); nothing to do in that case.
+         Err(_) => Ok(()),
+@@ -213,10 +208,7 @@ pub fn remove_interface_from_bridge(bridge_name: &str, if_name: &str) -> Result<
+                 Err(e) => Err(e).context("Failed to ioctl SIOCBRDELIF"),
+             }
+         }
+-    };
+-    // SAFETY: `sock` was created by this function and is not used afterwards.
+-    unsafe { libc::close(sock) };
+-    result
++    }
+ }
+ 
+ /// Returns the interface name for a given TAP file descriptor, as previously set by
+diff --git a/libs/service-virtualization/src/com/android/system/virtualmachine/VirtualizationSystemService.java b/libs/service-virtualization/src/com/android/system/virtualmachine/VirtualizationSystemService.java
+index 60ba0d2..290b8f7 100644
+--- a/libs/service-virtualization/src/com/android/system/virtualmachine/VirtualizationSystemService.java
++++ b/libs/service-virtualization/src/com/android/system/virtualmachine/VirtualizationSystemService.java
+@@ -43,6 +43,10 @@ import java.net.NetworkInterface;
+ import java.nio.file.Files;
+ import java.nio.file.Paths;
+ import java.util.Collections;
++import java.util.concurrent.CompletableFuture;
++import java.util.concurrent.ExecutionException;
++import java.util.concurrent.TimeUnit;
++import java.util.concurrent.TimeoutException;
+ 
+ /**
+  * This class exists to notify virtualization service of relevant things happening in the Android
+@@ -174,36 +178,43 @@ public class VirtualizationSystemService extends SystemService {
+ 
+         @Override
+         public void enableVmTethering(String downstreamIface) {
+-            final LinkAddress[] staticIpv4Addresses = findAvailableStaticIpv4Addresses();
+-            final TetheringRequest tr =
++            final TetheringRequest.Builder request =
+                     new TetheringRequest.Builder(TetheringManager.TETHERING_VIRTUAL)
+                             .setInterfaceName(downstreamIface)
+-                            .setConnectivityScope(TetheringManager.CONNECTIVITY_SCOPE_GLOBAL)
+-                            .setStaticIpv4Addresses(
+-                                    staticIpv4Addresses[0], staticIpv4Addresses[1])
+-                            .build();
+-
+-            StartTetheringCallback startTetheringCallback =
+-                    new StartTetheringCallback() {
+-                        @Override
+-                        public void onTetheringStarted() {
+-                            Log.i(
+-                                    TAG,
+-                                    "VM tethering started successfully for "
+-                                            + downstreamIface);
+-                        }
++                            .setConnectivityScope(TetheringManager.CONNECTIVITY_SCOPE_GLOBAL);
++            if (!"avf_br0".equals(downstreamIface)) {
++                final LinkAddress[] addresses = findAvailableStaticIpv4Addresses();
++                request.setStaticIpv4Addresses(addresses[0], addresses[1]);
++            }
++            // A shared downstream must let Android pick a non-conflicting subnet and create a
++            // normal DHCP pool. The legacy fixed-address request creates only one client lease.
++            final CompletableFuture<Integer> status = new CompletableFuture<>();
++            tm.startTethering(request.build(), Runnable::run, new StartTetheringCallback() {
++                @Override
++                public void onTetheringStarted() {
++                    status.complete(TetheringManager.TETHER_ERROR_NO_ERROR);
++                }
+ 
+-                        @Override
+-                        public void onTetheringFailed(int resultCode) {
+-                            Log.e(
+-                                    TAG,
+-                                    "VM tethering failed for "
+-                                            + downstreamIface
+-                                            + ". Result Code: "
+-                                            + Integer.toString(resultCode));
+-                        }
+-                    };
+-            tm.startTethering(tr, c -> c.run() /* executor */, startTetheringCallback);
++                @Override
++                public void onTetheringFailed(int resultCode) {
++                    status.complete(resultCode);
++                }
++            });
++            if (!"avf_br0".equals(downstreamIface)) {
++                // Preserve the startup timing of the single-TAP fallback.
++                return;
++            }
++            try {
++                final int resultCode = status.get(8, TimeUnit.SECONDS);
++                if (resultCode != TetheringManager.TETHER_ERROR_NO_ERROR) {
++                    throw new IllegalStateException("Unable to enable AVF tethering: " + resultCode);
++                }
++            } catch (InterruptedException error) {
++                Thread.currentThread().interrupt();
++                throw new IllegalStateException("AVF tethering was interrupted", error);
++            } catch (ExecutionException | TimeoutException error) {
++                throw new IllegalStateException("AVF tethering did not report readiness", error);
++            }
+         }
+ 
+         @Override

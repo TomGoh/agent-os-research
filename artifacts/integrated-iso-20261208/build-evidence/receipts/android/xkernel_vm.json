@@ -1,0 +1,27 @@
+{
+  "name": "agent_os",
+  "kernel": "/system_ext/etc/agent_os/kernel.bin",
+  "params": "panic=-1 console=ttyS0 loglevel=4",
+  "memory_mib": 2048,
+  "cpus": 2,
+  "protection": "none",
+  "disks": [
+    {
+      "path": "/system_ext/etc/agent_os/dummy.img",
+      "writable": false
+    },
+    {
+      "path": "/data/misc/agent_os_vm/rootfs.img",
+      "writable": true,
+      "template": "/system_ext/etc/agent_os/rootfs.img"
+    }
+  ],
+  "state_dir": "/data/misc/agent_os_vm",
+  "console_input_device": "ttyS0",
+  "readiness": { "console_marker": "AGENT_OS_GUEST_READY", "timeout_seconds": 120 },
+  "stop_timeout_seconds": 30,
+  "reclaim_window_seconds": 10,
+  "backend": "avf",
+  "network_supported": true,
+  "huge_pages": true
+}

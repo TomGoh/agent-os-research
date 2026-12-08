@@ -3,6 +3,8 @@
 **/__pycache__/
 *.partial
 *.pid
+/artifacts/integrated-iso-20261208/**/*.lock
+/artifacts/integrated-iso-20261208/board-fix-20261208/virtmgr
 /artifacts/xkernel-dsh-npvm-20261208/board/dummy.img
 /artifacts/xkernel-dsh-npvm-20261208/browser/model-egress/host-relay.log
 /artifacts/xkernel-dsh-npvm-20261208/dsh-abi-audit/*.deb

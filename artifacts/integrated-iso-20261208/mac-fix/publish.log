@@ -1,0 +1,93 @@
+2026-12-08T21:27:10+08:00
+Receiving directory /home/haoze/Kylin/misc/ISO/.agent-os-r2-receive.cyLqvTBd
+** WARNING: connection is not using a post-quantum key exchange algorithm.
+** This session may be vulnerable to "store now, decrypt later" attacks.
+** The server may need to be upgraded. See https://openssh.com/pq.html
+** WARNING: connection is not using a post-quantum key exchange algorithm.
+** This session may be vulnerable to "store now, decrypt later" attacks.
+** The server may need to be upgraded. See https://openssh.com/pq.html
+xorriso 1.5.6 : RockRidge filesystem manipulator, libburnia project.
+
+Copying of file objects from ISO image to disk filesystem is: Enabled
+xorriso : NOTE : Loading ISO image tree from LBA 0
+xorriso : UPDATE :     334 nodes read in 1 seconds
+xorriso : NOTE : Detected El-Torito boot information which currently is set to be discarded
+Drive current: -indev '/home/haoze/Kylin/misc/ISO/Kylin100-Dev-pd2508-Ordinary-XHyper-AgentOS-Compact-20261208-ARM64.iso'
+Media current: stdio file, overwriteable
+Media status : is written , is appendable
+Boot record  : El Torito
+Media summary: 1 session, 7235197 data blocks, 13.8g data,  358g free
+Volume id    : 'Kylin100 pd2508 AB'
+xorriso : UPDATE :       0 files restored ( 181.4m) in 1 seconds , 137.2xD
+xorriso : UPDATE :       0 files restored ( 261.2m) in 2 seconds , 59.6xD
+xorriso : UPDATE :       0 files restored ( 315.2m) in 3 seconds , 40.9xD
+xorriso : UPDATE :       0 files restored ( 391.4m) in 4 seconds , 57.6xD
+xorriso : UPDATE :       0 files restored ( 497.2m) in 5 seconds , 78.5xD
+xorriso : UPDATE :       0 files restored ( 633.2m) in 6 seconds , 98.7xD
+xorriso : UPDATE :       0 files restored ( 753.2m) in 7 seconds , 90.7xD
+xorriso : UPDATE :       0 files restored ( 857.2m) in 8 seconds , 73.5xD
+xorriso : UPDATE :       0 files restored ( 961.2m) in 9 seconds , 78.5xD
+xorriso : UPDATE :       0 files restored (1041.2m) in 10 seconds , 56.9xD
+xorriso : UPDATE :       0 files restored (1178.6m) in 11 seconds , 104.0xD
+xorriso : UPDATE :       0 files restored (1311.2m) in 12 seconds , 100.4xD
+xorriso : UPDATE :       0 files restored (1362.8m) in 13 seconds , 38.4xD
+xorriso : UPDATE :       0 files restored (1404.5m) in 14 seconds , 31.3xD
+xorriso : UPDATE :       0 files restored (1508.8m) in 15 seconds , 78.8xD
+xorriso : UPDATE :       0 files restored (1601.2m) in 16 seconds , 69.3xD
+xorriso : UPDATE :       0 files restored (1726.1m) in 17 seconds , 94.5xD
+xorriso : UPDATE :       0 files restored (1807.2m) in 18 seconds , 61.3xD
+xorriso : UPDATE :       0 files restored (1876.0m) in 19 seconds , 52.0xD
+xorriso : UPDATE :       0 files restored (1946.2m) in 20 seconds , 53.0xD
+xorriso : UPDATE :       0 files restored (2033.2m) in 21 seconds , 65.8xD
+xorriso : UPDATE :       0 files restored (2147.4m) in 22 seconds , 86.4xD
+xorriso : UPDATE :       0 files restored (2237.1m) in 23 seconds , 67.9xD
+xorriso : UPDATE :       0 files restored (2308.0m) in 24 seconds , 53.6xD
+xorriso : UPDATE :       0 files restored (2416.5m) in 25 seconds , 82.0xD
+xorriso : UPDATE :       0 files restored (2537.4m) in 26 seconds , 91.2xD
+xorriso : UPDATE :       0 files restored (2616.2m) in 27 seconds , 59.7xD
+xorriso : UPDATE :       0 files restored (2690.9m) in 28 seconds , 56.5xD
+xorriso : UPDATE :       0 files restored (2777.4m) in 29 seconds , 65.5xD
+xorriso : UPDATE :       0 files restored (2865.2m) in 30 seconds , 65.6xD
+xorriso : UPDATE :       0 files restored (3059.9m) in 31 seconds , 147.3xD
+xorriso : UPDATE :       0 files restored (3184.8m) in 32 seconds , 94.5xD
+xorriso : UPDATE :       0 files restored (3409.2m) in 33 seconds , 169.8xD
+xorriso : UPDATE :       0 files restored (3542.1m) in 34 seconds , 100.5xD
+xorriso : UPDATE :       0 files restored (3597.8m) in 35 seconds , 41.9xD
+xorriso : UPDATE :       0 files restored (3654.6m) in 36 seconds , 43.0xD
+xorriso : UPDATE :       0 files restored (3708.5m) in 37 seconds , 38.9xD
+xorriso : UPDATE :       0 files restored (3796.5m) in 38 seconds , 66.6xD
+xorriso : UPDATE :       0 files restored (3902.0m) in 39 seconds , 79.8xD
+xorriso : UPDATE :       0 files restored (4085.1m) in 40 seconds , 138.6xD
+xorriso : UPDATE :       0 files restored (4289.2m) in 41 seconds , 151.9xD
+xorriso : UPDATE :       1 files restored (4476.5m) in 42 seconds = 80.1xD
+Extracted from ISO image: file '/images-xhyper/super.tar.gz'='/home/haoze/Kylin/misc/ISO/.agent-os-r2-receive.cyLqvTBd/basis/super.tar.gz'
+/home/haoze/Kylin/misc/ISO/.agent-os-r2-receive.cyLqvTBd/basis/super.tar.gz: OK
+** WARNING: connection is not using a post-quantum key exchange algorithm.
+** This session may be vulnerable to "store now, decrypt later" attacks.
+** The server may need to be upgraded. See https://openssh.com/pq.html
+              0B   0%       0B/s    0:00:00      219,545,599B   4%    220MB/s    0:00:20      475,987,975B  10%    219MB/s    0:00:19      714,145,743B  15%    225MB/s    0:00:17      946,798,793B  20%    223MB/s    0:00:16    1,146,552,521B  24%    218MB/s    0:00:16    1,493,958,833B  31%    249MB/s    0:00:12    1,708,392,626B  36%    244MB/s    0:00:12    1,923,875,002B  40%    244MB/s    0:00:11    2,191,786,172B  46%    261MB/s    0:00:09    2,477,785,266B  52%    246MB/s    0:00:09    2,776,629,434B  59%    267MB/s    0:00:07    2,985,099,444B  63%    260MB/s    0:00:06    3,290,038,466B  70%    269MB/s    0:00:05    3,443,163,305B  73%    237MB/s    0:00:05    3,475,243,177B  74%    171MB/s    0:00:07    3,700,424,884B  78%    179MB/s    0:00:05    3,961,848,004B  84%    163MB/s    0:00:04    4,171,759,812B  88%    177MB/s    0:00:02    4,382,982,337B  93%    216MB/s    0:00:01    4,666,425,542B  99%    230MB/s    0:00:00    4,693,987,753B 100%    227MB/s    0:00:20 (xfr#1, to-chk=0/1)  4,693,987,753B 100%    227MB/s    0:00:20 (xfr#1, to-chk=0/1)
+
+Number of files: 1 (reg: 1)
+Number of created files: 0
+Number of deleted files: 0
+Number of regular files transferred: 1
+Total file size: 4,693,987,753 bytes
+Total transferred file size: 4,693,987,753 bytes
+Literal data: 54,432,169 bytes
+Matched data: 4,639,555,584 bytes
+File list size: 45
+File list generation time: 0.001 seconds
+File list transfer time: 0.000 seconds
+Total bytes sent: 286,564
+Total bytes received: 54,587,341
+
+sent 286,564 bytes  received 54,587,341 bytes  1,860,132.37 bytes/sec
+total size is 4,693,987,753  speedup is 85.54
+/home/haoze/Kylin/misc/ISO/.agent-os-r2-receive.cyLqvTBd/inputs/super.tar.gz: OK
+Publishing dual edition
+/home/haoze/Kylin/misc/ISO/Kylin100-Dev-pd2508-Ordinary-XHyper-AgentOS-R2-20261208-ARM64.iso 18915000320 bytes
+fca76cc3547ebc7c0f432c89c039edf1b751c8e44b75d1c15887eb7d94ad507c
+Publishing compact edition
+/home/haoze/Kylin/misc/ISO/Kylin100-Dev-pd2508-Ordinary-XHyper-AgentOS-Compact-R2-20261208-ARM64.iso 14818082816 bytes
+aaaf434edb38ef641476bd1a3b2cc6f4da576be9cd5f6d9f29f34222ebbc5b4e
+2026-12-08T21:36:46+08:00

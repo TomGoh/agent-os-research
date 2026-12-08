@@ -1,0 +1,73 @@
+12-08 21:14:21.124  6650  6820 D AAudioStream: setState(s#24) from 0 to 2
+12-08 21:14:21.125  6650  6820 I AAudio  : AAudioStreamBuilder_openStream() got Legacy, devIds = [2], perf = NO, burst = 1924
+12-08 21:14:21.125  6650  6820 I AAudio  : AAudioStreamBuilder_openStream() returns 0 = AAUDIO_OK for s#24 ----------------
+12-08 21:14:21.125  6650  6820 D AAudio  : AAudioStream_requestStart(s#24) called --------------
+12-08 21:14:21.125  6650  6820 D AAudioStream: setState(s#24) from 2 to 3
+12-08 21:14:21.125  6650  6820 D AAudio  : AAudioStream_requestStart(s#24) returned 0 ---------
+12-08 21:14:21.127  6650  6820 D crosvm  : [Card 0] VIRTIO_SND_R_PCM_START for stream id=0
+12-08 21:14:21.129  6650  6685 D AudioStreamLegacy: onAudioDeviceUpdate() devices 2 => 2
+12-08 21:14:21.148  6650  6820 D AAudioStream: setState(s#24) from 3 to 4
+12-08 21:14:21.194  6650  6820 W crosvm  : Android Audio Stream:  Drop 560 frames
+12-08 21:14:21.217  6650  6820 W crosvm  : Android Audio Stream:  Drop 142 frames
+12-08 21:14:21.217  6650  6820 W crosvm  : AAudio stream read data not enough. frames read: 957, buffer size: 1102
+12-08 21:14:21.240  6650  6820 W crosvm  : Android Audio Stream:  Drop 142 frames
+12-08 21:14:21.241  6650  6682 W crosvm  : [vmcursor] CURSOR FLUSH SKIPPED res-mismatch incoming=Some(6) cursor_res=Some(7) surf=Some(5)
+12-08 21:14:21.263  6650  6820 W crosvm  : Android Audio Stream:  Drop 142 frames
+12-08 21:14:21.264  6650  6820 W crosvm  : AAudio stream read data not enough. frames read: 946, buffer size: 1102
+12-08 21:14:21.286  6650  6820 W crosvm  : Android Audio Stream:  Drop 142 frames
+12-08 21:14:21.462  6650  6682 W crosvm  : [vmcursor] CURSOR FLUSH SKIPPED res-mismatch incoming=Some(6) cursor_res=Some(7) surf=Some(5)
+12-08 21:14:21.480  6650  6682 W crosvm  : [vmcursor] CURSOR FLUSH SKIPPED res-mismatch incoming=Some(6) cursor_res=Some(7) surf=Some(5)
+12-08 21:14:21.653  6650  6820 W crosvm  : AAudio stream read data not enough. frames read: 800, buffer size: 1102
+12-08 21:14:21.695  6650  6682 W crosvm  : [vmcursor] CURSOR FLUSH SKIPPED res-mismatch incoming=Some(6) cursor_res=Some(7) surf=Some(5)
+12-08 21:14:21.826  6650  6682 W crosvm  : [vmcursor] UPDATE res=7 scanout=0 pos=(956, 600) surf=Some(5) parent=Some(1) force_hide=false donthide=false
+12-08 21:14:21.887  6650  6682 W crosvm  : [vmcursor] CURSOR FLUSH SKIPPED res-mismatch incoming=Some(6) cursor_res=Some(7) surf=Some(5)
+12-08 21:14:21.894  6650  6682 W crosvm  : [vmcursor] CURSOR FLUSH SKIPPED res-mismatch incoming=Some(6) cursor_res=Some(7) surf=Some(5)
+12-08 21:14:21.958  6650  6682 W crosvm  : [vmcursor] UPDATE res=7 scanout=0 pos=(956, 600) surf=Some(5) parent=Some(1) force_hide=false donthide=false
+12-08 21:14:22.067  6650  6682 W crosvm  : [vmcursor] UPDATE res=0 scanout=0 pos=(0, 0) surf=Some(5) parent=Some(1) force_hide=false donthide=false
+12-08 21:14:22.071  6650  6820 W crosvm  : Android Audio Stream:  Drop 28 frames
+12-08 21:14:22.077  6650  6682 W crosvm  : [vmcursor] CURSOR FLUSH SKIPPED res-mismatch incoming=Some(6) cursor_res=None surf=Some(5)
+12-08 21:14:22.085  6650  6682 W crosvm  : [vmcursor] CURSOR FLUSH SKIPPED res-mismatch incoming=Some(6) cursor_res=None surf=Some(5)
+12-08 21:14:22.108  6650  6682 W crosvm  : [vmcursor] CURSOR FLUSH SKIPPED res-mismatch incoming=Some(6) cursor_res=None surf=Some(5)
+12-08 21:14:22.110  6650  6682 W crosvm  : [vmcursor] surface RECREATE type=Scanout parent=None size=1680x1050 res=None
+12-08 21:14:22.114  6650  6682 W crosvm  : [vmcursor] CURSOR FLUSH SKIPPED res-mismatch incoming=Some(6) cursor_res=None surf=Some(5)
+12-08 21:14:22.136  6650  6682 W crosvm  : [vmcursor] CURSOR FLUSH SKIPPED res-mismatch incoming=Some(23) cursor_res=None surf=Some(5)
+12-08 21:14:22.145  6650  6682 W crosvm  : [vmcursor] CURSOR FLUSH SKIPPED res-mismatch incoming=Some(23) cursor_res=None surf=Some(5)
+12-08 21:14:22.148  6650  6682 W crosvm  : [vmcursor] CURSOR FLUSH SKIPPED res-mismatch incoming=Some(23) cursor_res=None surf=Some(5)
+12-08 21:14:22.151  6650  6682 W crosvm  : [vmcursor] CURSOR FLUSH SKIPPED res-mismatch incoming=Some(23) cursor_res=None surf=Some(5)
+12-08 21:14:22.157  6650  6682 W crosvm  : [vmcursor] CURSOR FLUSH SKIPPED res-mismatch incoming=Some(23) cursor_res=None surf=Some(5)
+12-08 21:14:22.160  6650  6682 W crosvm  : [vmcursor] CURSOR FLUSH SKIPPED res-mismatch incoming=Some(23) cursor_res=None surf=Some(5)
+12-08 21:14:22.170  6650  6682 W crosvm  : [vmcursor] CURSOR FLUSH SKIPPED res-mismatch incoming=Some(23) cursor_res=None surf=Some(5)
+12-08 21:14:22.174  6650  6682 W crosvm  : [vmcursor] CURSOR FLUSH SKIPPED res-mismatch incoming=Some(23) cursor_res=None surf=Some(5)
+12-08 21:14:22.193  6650  6682 W crosvm  : [vmcursor] CURSOR FLUSH SKIPPED res-mismatch incoming=Some(23) cursor_res=None surf=Some(5)
+12-08 21:14:22.195  6650  6682 W crosvm  : [vmcursor] CURSOR FLUSH SKIPPED res-mismatch incoming=Some(23) cursor_res=None surf=Some(5)
+12-08 21:14:22.197  6650  6682 W crosvm  : [vmcursor] CURSOR FLUSH SKIPPED res-mismatch incoming=Some(23) cursor_res=None surf=Some(5)
+12-08 21:14:22.201  6650  6682 W crosvm  : [vmcursor] CURSOR FLUSH SKIPPED res-mismatch incoming=Some(23) cursor_res=None surf=Some(5)
+12-08 21:14:22.213  6650  6682 W crosvm  : [vmcursor] CURSOR FLUSH SKIPPED res-mismatch incoming=Some(23) cursor_res=None surf=Some(5)
+12-08 21:14:22.220  6650  6682 W crosvm  : [vmcursor] CURSOR FLUSH SKIPPED res-mismatch incoming=Some(23) cursor_res=None surf=Some(5)
+12-08 21:14:22.296  6650  6820 W crosvm  : AAudio stream read data not enough. frames read: 966, buffer size: 1102
+12-08 21:14:22.388  6650  6820 W crosvm  : Android Audio Stream:  Drop 68 frames
+12-08 21:14:22.788  6650  6689 E crosvm  : guest memory fault: vcpu=0 gpa=0x00000001d6e00000 attempt=-12 errno=Some(Os { code: 12, kind: OutOfMemory, message: "Out of memory" }) resume_action=1
+12-08 21:14:22.790  6650  6650 I crosvm  : vcpu crashed
+12-08 21:14:22.790  6650  6650 E crosvm  : failed to send VcpuControl: sending on a closed channel
+12-08 21:14:22.792  6650  6808 W crosvm  : input event source for 'Crosvm Virtio Power Button 0' disconnected
+12-08 21:14:22.824  6650  6820 D AAudio  : AAudioStream_close(s#24) called ---------------
+12-08 21:14:22.824  6650  6820 D AAudioStream: setState(s#24) from 4 to 11
+12-08 21:14:22.824  6650  6820 D AudioTrack: stop(61): called with 81426 frames delivered
+12-08 21:14:22.867  6650  6820 D AAudioStream: setState(s#24) from 11 to 12
+12-08 21:14:22.867  6650  6820 D AAudioStream: ~AudioStream(s#24) mPlayerBase strongCount = 2
+12-08 21:14:22.867  6650  6820 D AAudio  : AAudioStream_close(s#24) returned 0 ---------
+12-08 21:14:22.867  6650  6820 D AAudio  : AAudioStream_close(s#22) called ---------------
+12-08 21:14:22.867  6650  6820 D AAudioStream: setState(s#22) from 4 to 11
+12-08 21:14:22.883  6650  6820 D AAudioStream: setState(s#22) from 11 to 12
+12-08 21:14:22.883  6650  6820 D AAudioStream: ~AudioStream(s#22) mPlayerBase strongCount = 1
+12-08 21:14:22.883  6650  6820 D crosvm_kylinos: PlayerBase::~PlayerBase()
+12-08 21:14:22.883  6650  6820 D AAudio  : AAudioStream_close(s#22) returned 0 ---------
+12-08 21:14:37.577  6650  6650 I crosvm  : exiting with crash
+--------- beginning of system
+12-08 21:14:37.597  6561  6651 W virtmgr : virtualizationmanager::crosvm: Failed to get guest RSS: can't find VmHWM in the status file
+12-08 21:14:37.605  6561  6651 I virtmgr : virtualizationmanager::crosvm: crosvm(6650) exited with status exit status: 33
+12-08 21:14:37.931  6561  6651 I virtmgr : virtualizationmanager::crosvm: Non-protected virtual machine "kylinos" (owner: system, cid: 2051) exited
+12-08 21:14:37.931  6561  6651 I virtmgr : virtualizationmanager::atom: Writing VmExited atom into statsd.
+12-08 21:14:37.956  6561  6561 I virtmgr : virtualizationmanager: Shutting down VirtualizationService RpcServer
+12-08 21:14:37.956  6561  6561 E virtmgr : virtualizationmanager: VM (cid: 2051) did not die when I tried to kill it: VM is not running
+12-08 21:14:37.956  6561  6561 I virtmgr : virtualizationmanager: All VMs halted.

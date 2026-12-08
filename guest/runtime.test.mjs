@@ -74,7 +74,7 @@ async function installation(root, t, incompatible) {
     webPort: await freePort(), trialPort: await freePort(), readyMs: 3500, remote: false,
     async stage() {
       await createFixture(target, incompatible);
-      return { id, tag, installation: target };
+      return { id, tag, installation: target, created: true };
     },
   });
   t.after(async () => {
@@ -82,7 +82,7 @@ async function installation(root, t, incompatible) {
     await rm(root, { recursive: true, force: true });
   });
   await supervisor.start();
-  return { home, supervisor, statePath: join(data, 'active.json') };
+  return { home, supervisor, target, statePath: join(data, 'active.json') };
 }
 
 test('accepts a pinned release and checks the archive digest', async t => {
@@ -148,8 +148,8 @@ test('promotes a release without mutating previous data', async t => {
   assert.equal(await readFile(join(supervisor.dataHome(state), marker), 'utf8'), 'migrated');
 });
 
-test('rolls back when candidate startup with persistent data fails', async t => {
-  const { home, supervisor, statePath } = await installation(await tmp(), t, true);
+test('rolls back and removes only the failed installation', async t => {
+  const { home, supervisor, target, statePath } = await installation(await tmp(), t, true);
   assert.equal(supervisor.control(`UPDATE ${repository} ${tag}`).updateStatus, 'CHECKING');
   await supervisor.updating;
   const status = supervisor.control('STATUS');
@@ -158,5 +158,6 @@ test('rolls back when candidate startup with persistent data fails', async t => 
   assert.equal(status.version, 'seed');
   assert.match(supervisor.control('ENTRY').entry, /\?token=/);
   await assert.rejects(readFile(statePath), { code: 'ENOENT' });
+  await assert.rejects(readFile(join(target, 'agentos-release.json')), { code: 'ENOENT' });
   assert.equal(await readFile(join(home, marker), 'utf8'), 'preserved');
 });

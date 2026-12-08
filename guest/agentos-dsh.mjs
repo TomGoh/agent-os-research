@@ -1,6 +1,6 @@
 #!/usr/local/bin/node
 import { spawn } from 'node:child_process';
-import { randomUUID, timingSafeEqual } from 'node:crypto';
+import { randomUUID } from 'node:crypto';
 import { chmod, cp, lstat, mkdir, mkdtemp, open, readFile, rename, rm } from 'node:fs/promises';
 import http from 'node:http';
 import net from 'node:net';
@@ -10,8 +10,6 @@ import { fileURLToPath, pathToFileURL } from 'node:url';
 import { cliPath, getTar, releaseSelection, stageRelease, UpdateError } from './releases.mjs';
 
 const installRoot = dirname(fileURLToPath(import.meta.url));
-const guestAddress = '10.0.2.15';
-const hostAddress = '10.0.2.2';
 const webEntry = 'http://127.0.0.1:13080/';
 const tokenPattern = /^dsh web: http:\/\/127\.0\.0\.1:13080\/\?token=([A-Za-z0-9_-]{24,128})$/;
 const hash = /^[0-9a-f]{64}$/;
@@ -56,24 +54,6 @@ async function atomicJson(path, data) {
   }
 }
 
-async function readKey(path) {
-  const keyFile = await open(path, 'r');
-  try {
-    const info = await keyFile.stat();
-    if (!info.isBlockDevice()
-        && (!info.isFile() || (info.mode & 0o077) || info.uid !== process.getuid())) {
-      throw new Error('INVALID_CONTROL_KEY');
-    }
-    const buffer = Buffer.alloc(512);
-    const { bytesRead } = await keyFile.read(buffer);
-    const key = buffer.subarray(0, 64).toString('ascii');
-    if (bytesRead < 65 || buffer[64] !== 10 || !hash.test(key)) throw new Error('INVALID_CONTROL_KEY');
-    return Buffer.from(key, 'hex');
-  } finally {
-    await keyFile.close();
-  }
-}
-
 function startServer(server, options) {
   return new Promise((resolve, reject) => {
     const fail = error => reject(error);
@@ -86,11 +66,10 @@ function startServer(server, options) {
   });
 }
 
-function controlServer(handle, key) {
+function controlServer(handle) {
   return net.createServer(socket => {
     socket.on('error', () => {});
     socket.setTimeout(2500, () => socket.destroy());
-    if (key && socket.remoteAddress !== hostAddress) return socket.destroy();
     let input = '';
     socket.setEncoding('utf8');
     socket.on('data', chunk => {
@@ -100,45 +79,17 @@ function controlServer(handle, key) {
       if (end === -1) return;
       if (end !== input.length - 1) return socket.destroy();
       socket.removeAllListeners('data');
-      let command = input.slice(0, end);
-      if (key) {
-        const provided = command.slice(0, 64);
-        if (command[64] !== ' ' || !hash.test(provided)
-            || !timingSafeEqual(key, Buffer.from(provided, 'hex'))) return socket.destroy();
-        command = command.slice(65);
-      }
-      socket.end(`${JSON.stringify(handle(command))}\n`);
+      socket.end(`${JSON.stringify(handle(input.slice(0, end)))}\n`);
     });
   });
 }
 
-function webServer(port) {
-  const server = net.createServer({ allowHalfOpen: true }, incoming => {
-    if (incoming.remoteAddress !== hostAddress) return incoming.destroy();
-    const upstream = net.createConnection({ host: '127.0.0.1', port, allowHalfOpen: true });
-    const destroy = () => {
-      upstream.destroy();
-      incoming.destroy();
-    };
-    incoming.on('error', destroy);
-    upstream.on('error', destroy);
-    incoming.on('close', destroy);
-    upstream.on('close', destroy);
-    incoming.setTimeout(90000, destroy);
-    upstream.setTimeout(90000, destroy);
-    incoming.pipe(upstream);
-    upstream.pipe(incoming);
-  });
-  server.maxConnections = 48;
-  return server;
-}
-
 export class DshSupervisor {
   constructor({
-    data, run, home, seed, workspace, npmPath, keyFile, webPort = 3090, trialPort = 3093,
+    data, run, home, seed, workspace, npmPath, webPort = 3090, trialPort = 3093,
     readyMs = 65000, remote = true, stage = stageRelease,
   }) {
-    Object.assign(this, { data, run, home, seed, workspace, npmPath, keyFile, webPort, trialPort, readyMs, remote, stage });
+    Object.assign(this, { data, run, home, seed, workspace, npmPath, webPort, trialPort, readyMs, remote, stage });
     this.controlPath = join(run, 'control.sock');
     this.activePath = join(data, 'active.json');
     this.versions = join(data, 'versions');
@@ -210,11 +161,9 @@ export class DshSupervisor {
     }
     this.servers.push(await startServer(controlServer(this.control.bind(this)), this.controlPath));
     if (this.remote) {
-      const key = await readKey(this.keyFile);
-      this.servers.push(await startServer(controlServer(this.control.bind(this), key), {
-        host: guestAddress, port: 3092,
+      this.servers.push(await startServer(controlServer(this.control.bind(this)), {
+        host: '127.0.0.1', port: 3092,
       }));
-      this.servers.push(await startServer(webServer(this.webPort), { host: guestAddress, port: 3091 }));
     }
     try {
       await mkdir(this.workspace, { recursive: true, mode: 0o700 });
@@ -297,7 +246,7 @@ export class DshSupervisor {
       await Promise.race([worker.ended, sleep(2000)]);
       if (worker.exited) return;
     }
-    throw new UpdateError('ACTIVATION_FAILED');
+    throw new UpdateError('WORKER_STILL_RUNNING');
   }
 
   async startActive(version) {
@@ -317,13 +266,15 @@ export class DshSupervisor {
   }
 
   async update(selection) {
+    let release;
     let trial;
     let next;
     let activation = false;
+    let preserveCandidate = false;
     const previous = this.active;
     try {
       const tar = getTar(this.npmPath);
-      const release = await this.stage(selection, this.versions, tar, fetch, this.cancellation.signal);
+      release = await this.stage(selection, this.versions, tar, fetch, this.cancellation.signal);
       if (release.id === this.active.id) {
         this.updateStatus = 'SUCCEEDED';
         return;
@@ -358,12 +309,15 @@ export class DshSupervisor {
       console.log('AGENT_OS_GUEST_READY');
     } catch (error) {
       this.updateStatus = 'FAILED';
-      this.updateError = error instanceof UpdateError ? error.code : 'INTERNAL';
+      preserveCandidate = error.code === 'WORKER_STILL_RUNNING';
+      this.updateError = preserveCandidate ? 'ACTIVATION_FAILED' :
+        (error instanceof UpdateError ? error.code : 'INTERNAL');
       if (activation) {
         try {
           await this.stopWorker(this.worker);
           if (next) await rm(this.dataHome(next), { recursive: true, force: true });
         } catch {
+          preserveCandidate = true;
           this.status = 'FAILED';
           this.updateError = 'ACTIVATION_FAILED';
           return;
@@ -373,7 +327,12 @@ export class DshSupervisor {
         }
       }
     } finally {
-      if (trial) await rm(trial, { recursive: true, force: true }).catch(() => {});
+      if (trial && !preserveCandidate) await rm(trial, { recursive: true, force: true }).catch(() => {});
+      // Drop only the newly staged package after a failed update. Pre-existing
+      // packages, the active version, and retained user homes remain intact.
+      if (release?.created && this.updateStatus === 'FAILED' && release.id !== this.active.id && !preserveCandidate) {
+        await rm(release.installation, { recursive: true, force: true }).catch(() => {});
+      }
     }
   }
 }
@@ -407,7 +366,6 @@ async function main() {
       seed: process.env.AGENTOS_SEED_DIR ?? '/opt/deepseek-harness',
       workspace: process.env.AGENTOS_WORKSPACE ?? '/root/dsh-workspace',
       npmPath: process.env.AGENTOS_NPM_DIR ?? '/usr/local/lib/node_modules/npm',
-      keyFile: process.env.AGENTOS_CONTROL_KEY_FILE ?? '/dev/vdc',
       remote: process.env.AGENTOS_LOCAL_ONLY !== '1',
     });
     for (const signal of ['SIGINT', 'SIGTERM']) {
@@ -437,7 +395,7 @@ if (process.argv[1] && pathToFileURL(process.argv[1]).href === import.meta.url) 
   main().catch(error => {
     // Report a fixed category so tokens, URLs and user data never appear in supervisor logs.
     const failures = new Set([
-      'INVALID_CONTROL_KEY', 'INVALID_CONTROL_SOCKET', 'CONTROL_ALREADY_RUNNING',
+      'INVALID_CONTROL_SOCKET', 'CONTROL_ALREADY_RUNNING',
       'INVALID_ACTIVE_VERSION', 'USAGE_START_STATUS_ENTRY_OR_UPDATE_REPOSITORY_REF',
     ]);
     const reason = failures.has(error.message) ? error.message : 'INTERNAL';

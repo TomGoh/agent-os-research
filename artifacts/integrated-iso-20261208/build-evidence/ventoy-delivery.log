@@ -1,0 +1,5 @@
+Writing 18915000320 bytes to Ventoy F:
+
+2026/12/08 20:39:24 ERROR 1006 (0x000003EE) Copying File \\wsl.localhost\Ubuntu-26.04\home\haoze\Kylin\misc\ISO\Kylin100-Dev-pd2508-Ordinary-XHyper-AgentOS-20261208-ARM64.iso
+The volume for a file has been externally altered so that the opened file is no longer valid.
+Waiting 2 seconds... Retrying...

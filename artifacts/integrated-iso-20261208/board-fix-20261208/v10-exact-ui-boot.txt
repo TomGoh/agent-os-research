@@ -1,0 +1,50 @@
+V10 crosvm PID 7826 and manager PID 7735; CID 2052
+ac9696a379261e69c63205d61c6aabf201be5e2e286a6bf5bc320a0f9d533d95  /proc/7735/exe
+--mem
+6144
+--
+--net
+tap-fd=67,mac=02:00:00:00:08:04
+2026-12-08T21:16:51+08:00
+MemFree:         3544276 kB
+MemAvailable:   10140724 kB
+Mlocked:            6148 kB
+ShmemHugePages:   520192 kB
+2026-12-08T21:16:54+08:00
+MemFree:         3406004 kB
+MemAvailable:   10028344 kB
+Mlocked:            6148 kB
+ShmemHugePages:   626688 kB
+2026-12-08T21:16:56+08:00
+MemFree:         3065240 kB
+MemAvailable:    9715556 kB
+Mlocked:            6148 kB
+ShmemHugePages:   937984 kB
+2026-12-08T21:16:58+08:00
+MemFree:         2724440 kB
+MemAvailable:    9438164 kB
+Mlocked:            6148 kB
+ShmemHugePages:  1144832 kB
+2026-12-08T21:17:00+08:00
+MemFree:         2447384 kB
+MemAvailable:    9221596 kB
+Mlocked:            6148 kB
+ShmemHugePages:  1361920 kB
+2026-12-08T21:17:02+08:00
+MemFree:          849508 kB
+MemAvailable:    7794056 kB
+Mlocked:            6148 kB
+ShmemHugePages:  2826240 kB
+{"status":"ok","stdout":"lo               UNKNOWN        127.0.0.1/8 \nHTTPS_STATUS=000","stderr":"curl: (6) Could not resolve host: api.deepseek.com\n","code":6}
+2026-12-08T21:17:04+08:00
+MemFree:          555620 kB
+MemAvailable:    7523520 kB
+Mlocked:            6148 kB
+ShmemHugePages:  3067904 kB
+{"status":"ok","stdout":"lo               UNKNOWN        127.0.0.1/8 \nenp0s13          UP             10.181.99.14/24 \ndefault via 10.181.99.162 dev enp0s13 proto dhcp metric 100 \n10.181.99.0/24 dev enp0s13 proto kernel scope link src 10.181.99.14 metric 100 \n169.254.0.0/16 dev enp0s13 scope link metric 1000 \nHTTPS_STATUS=401","stderr":"","code":0}
+avf_tap_2050
+avf_tap_2052
+    avf_br0 - TetheredState - lastError = 0
+    Current upstream interface(s): [eth0]
+      {android.net.ip.IpServer@3d1d700={/10.181.99.14=downstream: 22 (72:b2:21:e6:3b:f6), client: /10.181.99.14 (02:00:00:00:08:04)}}
+state=READY seq=4 op=1 instance=1 cid=2050 reclaim_confirmed=false protected=false without_firmware=false dice=false memory_mib=2048 cpus=2 readiness=true via_avf=true uptime=268s reason="" last_exit="" session=c145073e-612d-4609-8d4e-89bc78ba05b6/6084/774572

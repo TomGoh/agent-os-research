@@ -1,0 +1,20 @@
+2026-12-08T21:18:24+08:00
+Guest poweroff request sent
+2026-12-08T21:18:24+08:00
+{"status":"READY","updateStatus":"FAILED","version":"seed","error":"MISSING_RELEASE"}
+2026-12-08T21:19:08+08:00
+12-08 21:19:05.313  7735  7828 I virtmgr : virtualizationmanager::crosvm: crosvm(7826) exited with status exit status: 0
+12-08 21:19:05.543  4113  4113 I Vmnic   : vmnic::aidl: Removed TAP interface avf_tap_2052 from bridge avf_br0
+12-08 21:19:05.551  4113  4113 I Vmnic   : vmnic::aidl: Deleted TAP network interface: "avf_tap_2052"
+12-08 21:19:05.667  7735  7828 I virtmgr : virtualizationmanager::crosvm: Non-protected virtual machine "kylinos" (owner: system, cid: 2052) exited
+{"status":"READY","updateStatus":"CHECKING","version":"seed"}
+{"status":"READY","updateStatus":"CHECKING","version":"seed"}
+{"status":"READY","updateStatus":"CHECKING","version":"seed"}
+{"status":"READY","updateStatus":"CHECKING","version":"seed"}
+{"status":"READY","updateStatus":"CHECKING","version":"seed"}
+{"status":"READY","updateStatus":"CHECKING","version":"seed"}
+{"status":"READY","updateStatus":"CHECKING","version":"seed"}
+{"status":"READY","updateStatus":"CHECKING","version":"seed"}
+{"status":"READY","updateStatus":"CHECKING","version":"seed"}
+{"status":"READY","updateStatus":"CHECKING","version":"seed"}
+{"status":"READY","updateStatus":"CHECKING","version":"seed"}

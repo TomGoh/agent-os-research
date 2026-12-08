@@ -1,5 +1,5 @@
 import { createHash } from 'node:crypto';
-import { createReadStream, createWriteStream } from 'node:fs';
+import { createReadStream } from 'node:fs';
 import { mkdir, mkdtemp, readFile, rename, rm, stat } from 'node:fs/promises';
 import { createRequire } from 'node:module';
 import { join, posix } from 'node:path';
@@ -82,7 +82,7 @@ async function apiJson(fetcher, path, signal) {
   }
 }
 
-async function download(fetcher, url, target, length, expected, signal) {
+async function openAsset(fetcher, url, length, expected, signal) {
   const response = await getUrl(fetcher, url, assetHosts, signal);
   if (!response.ok || !response.body) {
     await response.body?.cancel().catch(() => {});
@@ -90,32 +90,26 @@ async function download(fetcher, url, target, length, expected, signal) {
   }
   const digest = createHash('sha256');
   let bytes = 0;
-  try {
-    await pipeline(
-      Readable.fromWeb(response.body),
-      new Transform({
-        transform(chunk, _encoding, next) {
-          bytes += chunk.length;
-          if (bytes > length) return next(new UpdateError('VERIFY_FAILED'));
-          digest.update(chunk);
-          return next(null, chunk);
-        },
-      }),
-      createWriteStream(target, { mode: 0o600, flags: 'wx' }),
-      { signal },
-    );
-  } catch (error) {
-    if (error instanceof UpdateError) throw error;
-    throw new UpdateError('DOWNLOAD_FAILED');
-  }
-  if (bytes !== length || digest.digest('hex') !== expected) throw new UpdateError('VERIFY_FAILED');
+  const verify = new Transform({
+    transform(chunk, _encoding, next) {
+      bytes += chunk.length;
+      if (bytes > length) return next(new UpdateError('VERIFY_FAILED'));
+      digest.update(chunk);
+      return next(null, chunk);
+    },
+    flush(next) {
+      if (bytes !== length || digest.digest('hex') !== expected) return next(new UpdateError('VERIFY_FAILED'));
+      return next();
+    },
+  });
+  return [Readable.fromWeb(response.body), verify];
 }
 
 export function getTar(npmPath) {
   return createRequire(join(npmPath, 'package.json'))('tar');
 }
 
-export async function unpackRelease(tar, archive, directory, commit, ref) {
+export async function unpackRelease(tar, archive, directory, commit, ref, signal) {
   let produced = 0;
   let expanded = 0;
   let rejected = false;
@@ -144,7 +138,8 @@ export async function unpackRelease(tar, archive, directory, commit, ref) {
         return true;
       },
     });
-    await pipeline(createReadStream(archive), createGunzip(), new Transform({
+    const input = typeof archive === 'string' ? [createReadStream(archive)] : archive;
+    await pipeline(...input, createGunzip(), new Transform({
       transform(chunk, _encoding, next) {
         expanded += chunk.length;
         if (expanded > maxExtractBytes + 128 * 1024 * 1024) {
@@ -152,7 +147,7 @@ export async function unpackRelease(tar, archive, directory, commit, ref) {
         }
         return next(null, chunk);
       },
-    }), extractor);
+    }), extractor, { signal });
     if (rejected) throw new UpdateError('VERIFY_FAILED');
     const manifestPath = join(directory, manifestName);
     if ((await stat(manifestPath)).size > 4096 || !(await stat(join(directory, cliPath))).isFile()) {
@@ -165,6 +160,8 @@ export async function unpackRelease(tar, archive, directory, commit, ref) {
     }
   } catch (error) {
     if (error instanceof UpdateError) throw error;
+    if (error.code === 'ENOSPC') throw new UpdateError('NO_SPACE');
+    if (signal?.aborted) throw new UpdateError('DOWNLOAD_FAILED');
     throw new UpdateError('VERIFY_FAILED');
   }
 }
@@ -201,19 +198,22 @@ export async function stageRelease(selection, store, tar, fetcher = fetch, cance
   await mkdir(store, { mode: 0o700, recursive: true });
   const staging = await mkdtemp(join(store, '.incoming-'));
   try {
-    const archive = join(staging, releaseAsset);
     const payload = join(staging, 'payload');
-    await download(fetcher, url, archive, asset.size, id, signal);
     await mkdir(payload, { mode: 0o700 });
-    await unpackRelease(tar, archive, payload, revision.sha, ref);
+    // Extract into a private staging directory while reading the release. The
+    // candidate is never used before the full compressed stream is verified.
+    const archive = await openAsset(fetcher, url, asset.size, id, signal);
+    await unpackRelease(tar, archive, payload, revision.sha, ref, signal);
     const installation = join(store, id);
+    let created = false;
     try {
       await rename(payload, installation);
+      created = true;
     } catch (error) {
       if (!['EEXIST', 'ENOTEMPTY'].includes(error.code)
           || (await stat(join(installation, cliPath)).catch(() => null))?.isFile() !== true) throw error;
     }
-    return { id, installation, tag: ref, commit: revision.sha };
+    return { id, installation, tag: ref, commit: revision.sha, created };
   } finally {
     await rm(staging, { recursive: true, force: true });
   }

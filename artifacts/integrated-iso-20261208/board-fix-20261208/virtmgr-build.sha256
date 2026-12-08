@@ -1,0 +1,3 @@
+e04135416f10e1b97d58f46bb19546678e437e7afeeddb00b655fa1a7d7588fd  inputs/virtualization-agent-os-bridge-mac.patch
+9caf838c8ae9495c93c810e4ea4175cdabf6bca0aac1e953d159081d0680b3e5  source/packages/modules/Virtualization/android/virtmgr/src/crosvm.rs
+ac9696a379261e69c63205d61c6aabf201be5e2e286a6bf5bc320a0f9d533d95  out/soong/.intermediates/packages/modules/Virtualization/android/virtmgr/virtmgr/android_arm64_armv8-a_apex10000_p/virtmgr

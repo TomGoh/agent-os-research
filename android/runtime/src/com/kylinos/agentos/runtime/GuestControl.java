@@ -2,8 +2,14 @@
 
 package com.kylinos.agentos.runtime;
 
-import android.net.LocalSocket;
-import android.net.LocalSocketAddress;
+import android.os.ParcelFileDescriptor;
+import android.os.RemoteException;
+import android.os.ServiceSpecificException;
+import android.os.SystemClock;
+import android.system.OsConstants;
+import android.system.StructPollfd;
+
+import com.kylinos.xkernelvm.IXKernelVmControl;
 
 import org.json.JSONException;
 import org.json.JSONObject;
@@ -11,14 +17,13 @@ import org.json.JSONObject;
 import java.io.ByteArrayOutputStream;
 import java.io.EOFException;
 import java.io.IOException;
-import java.io.InputStream;
+import java.io.FileDescriptor;
 import java.nio.charset.StandardCharsets;
 import java.util.Set;
 import java.util.regex.Pattern;
 
 final class GuestControl {
-    private static final LocalSocketAddress ADDRESS = new LocalSocketAddress(
-            "agent_os_guest_control", LocalSocketAddress.Namespace.RESERVED);
+    private static final int CONTROL_PORT = 3092;
     private static final int RESPONSE_TIMEOUT_MS = 2200;
     private static final int MAX_RESPONSE_BYTES = 4096;
     private static final Pattern WEB_ENTRY = Pattern.compile(
@@ -30,16 +35,12 @@ final class GuestControl {
     private static final Set<String> UPDATE_STATES = Set.of(
             "IDLE", "CHECKING", "TESTING", "ACTIVATING", "SUCCEEDED", "FAILED");
 
-    boolean isAvailable() throws IOException {
-        return "AVAILABLE".equals(exchange("PING").optString("status"));
+    JSONObject getStatus(IXKernelVmControl service, long instance) throws IOException {
+        return exchange(service, instance, "STATUS");
     }
 
-    JSONObject getStatus() throws IOException {
-        return exchange("STATUS");
-    }
-
-    String getWebEntry() throws IOException {
-        JSONObject reply = exchange("ENTRY");
+    String getWebEntry(IXKernelVmControl service, long instance) throws IOException {
+        JSONObject reply = exchange(service, instance, "ENTRY");
         String entry = reply.optString("entry");
         return "READY".equals(reply.optString("status")) && WEB_ENTRY.matcher(entry).matches()
                 ? entry : "";
@@ -50,8 +51,9 @@ final class GuestControl {
         return UPDATE_STATES.contains(reply) ? reply : "UNAVAILABLE";
     }
 
-    JSONObject requestUpdate(String repository, String tag) throws IOException {
-        return exchange("UPDATE " + repository + " " + tag);
+    JSONObject requestUpdate(IXKernelVmControl service, long instance, String repository,
+            String tag) throws IOException {
+        return exchange(service, instance, "UPDATE " + repository + " " + tag);
     }
 
     static boolean validRelease(String repository, String tag) {
@@ -63,33 +65,42 @@ final class GuestControl {
                 && !tag.endsWith(".") && !tag.endsWith("/");
     }
 
-    private JSONObject exchange(String command) throws IOException {
-        try (LocalSocket socket = new LocalSocket()) {
-            socket.connect(ADDRESS);
-            socket.setSoTimeout(RESPONSE_TIMEOUT_MS);
-            socket.getOutputStream().write((command + "\n").getBytes(StandardCharsets.US_ASCII));
-
-            String response = readLine(socket.getInputStream());
+    private JSONObject exchange(IXKernelVmControl service, long instance, String command)
+            throws IOException {
+        try (ParcelFileDescriptor stream = service.connectAgentOsPort(instance, CONTROL_PORT)) {
+            FileDescriptor fd = stream.getFileDescriptor();
+            VsockIo.nonblocking(fd);
+            long deadline = SystemClock.elapsedRealtime() + RESPONSE_TIMEOUT_MS;
+            byte[] request = (command + "\n").getBytes(StandardCharsets.US_ASCII);
+            VsockIo.write(fd, request, request.length, deadline);
+            String response = readLine(fd, deadline);
             try {
                 return new JSONObject(response);
             } catch (JSONException invalidResponse) {
                 // Never include the reply in an exception. ENTRY can carry a credential.
                 throw new IOException("Invalid Guest controller reply");
             }
+        } catch (RemoteException | ServiceSpecificException unavailable) {
+            throw new IOException("Guest control channel unavailable");
         }
     }
 
-    private static String readLine(InputStream input) throws IOException {
+    private static String readLine(FileDescriptor fd, long deadline) throws IOException {
         ByteArrayOutputStream response = new ByteArrayOutputStream();
-        for (int index = 0; index < MAX_RESPONSE_BYTES; ++index) {
-            int next = input.read();
-            if (next == '\n') {
-                return new String(response.toByteArray(), StandardCharsets.UTF_8);
-            }
-            if (next == -1) {
+        byte[] buffer = new byte[512];
+        StructPollfd[] readable = {VsockIo.pollDescriptor(fd, OsConstants.POLLIN)};
+        while (response.size() < MAX_RESPONSE_BYTES) {
+            VsockIo.waitUntil(readable, deadline);
+            int size = VsockIo.read(fd, buffer);
+            if (size == 0) {
                 throw new EOFException("Incomplete Guest controller reply");
             }
-            response.write(next);
+            for (int index = 0; index < size && response.size() < MAX_RESPONSE_BYTES; ++index) {
+                if (buffer[index] == '\n') {
+                    return new String(response.toByteArray(), StandardCharsets.UTF_8);
+                }
+                response.write(buffer[index]);
+            }
         }
         throw new IOException("Guest controller reply is too large");
     }

@@ -1,3 +1,24 @@
+diff --git a/aidl/com/kylinos/xkernelvm/IXKernelVmControl.aidl b/aidl/com/kylinos/xkernelvm/IXKernelVmControl.aidl
+index 46edcd9..40c6d17 100644
+--- a/aidl/com/kylinos/xkernelvm/IXKernelVmControl.aidl
++++ b/aidl/com/kylinos/xkernelvm/IXKernelVmControl.aidl
+@@ -5,6 +5,8 @@
+ 
+ package com.kylinos.xkernelvm;
+ 
++import android.os.ParcelFileDescriptor;
++
+ import com.kylinos.xkernelvm.ConsoleOutput;
+ import com.kylinos.xkernelvm.IXKernelVmCallback;
+ import com.kylinos.xkernelvm.IXKernelVmConsoleCallback;
+@@ -68,4 +70,7 @@ interface IXKernelVmControl {
+      * not read the earlier input (nothing of this input, or only a part, was taken).
+      */
+     void writeConsole(in byte[] data);
++
++    /** Connect to the active Agent OS VM's fixed Web or control vsock port. */
++    ParcelFileDescriptor connectAgentOsPort(long instance, int port);
+ }
 diff --git a/etc/init/xkernel_vm_service.rc b/etc/init/xkernel_vm_service.rc
 index 8e1e575..8ecf5f3 100644
 --- a/etc/init/xkernel_vm_service.rc
@@ -19,54 +40,182 @@ index 8e1e575..8ecf5f3 100644
  
  # Loads the hypervisor's host driver when the service asks: a start that finds /dev/xhyper
  # missing (the first one after boot) writes a new request number (src/driver.rs). The loader
+diff --git a/src/avf.rs b/src/avf.rs
+index 1505af0..4aae413 100644
+--- a/src/avf.rs
++++ b/src/avf.rs
+@@ -36,6 +36,7 @@ use anyhow::{Context, Result};
+ use log::{info, warn};
+ use std::fs::{self, File, OpenOptions};
+ use std::io::{Read, Write};
++use std::os::fd::OwnedFd;
+ use std::path::Path;
+ use std::sync::{Arc, Mutex};
+ use std::thread;
+@@ -63,6 +64,7 @@ pub struct AvfInstance {
+     vm: Arc<VmInstance>,
+     console: Arc<Console>,
+     generation: u64,
++    agent_os: bool,
+ }
+ 
+ impl AvfBackend {
+@@ -108,6 +110,8 @@ impl AvfBackend {
+             params: config.params.clone(),
+             disks,
+             protectedVm: config.protection.is_protected(),
++            networkSupported: config.network_supported,
++            hugePages: config.huge_pages,
+             memoryMib: config.memory_mib.try_into().context("memory_mib")?,
+             cpuOptions: CpuOptions {
+                 cpuTopology: CpuTopology::CpuCount(config.cpus.try_into().context("cpus")?),
+@@ -166,11 +170,23 @@ impl Backend for AvfBackend {
+                 on_death(exit_of(reason));
+             })
+             .map_err(|e| format!("can't spawn the death watcher: {e}"))?;
+-        Ok(AvfInstance { vm, console: self.console.clone(), generation })
++        Ok(AvfInstance {
++            vm,
++            console: self.console.clone(),
++            generation,
++            agent_os: self.config.name == "agent_os" && self.config.network_supported,
++        })
+     }
+ }
+ 
+ impl Instance for AvfInstance {
++    fn connect_agent_os_port(&self, port: u32) -> Result<OwnedFd, String> {
++        if !self.agent_os || !matches!(port, 3091 | 3092) {
++            return Err("Agent OS service port unavailable for this VM".into());
++        }
++        self.vm.connect_vsock(port).map(OwnedFd::from).map_err(|err| err.to_string())
++    }
++
+     fn cid(&self) -> i32 {
+         self.vm.cid()
+     }
 diff --git a/src/config.rs b/src/config.rs
-index 45f2c5e..3913b85 100644
+index 45f2c5e..ce735b7 100644
 --- a/src/config.rs
 +++ b/src/config.rs
-@@ -130,6 +130,12 @@ pub struct DirectConfig {
-     /// runs. Without one the VM has no vsock device and no readiness handshake.
+@@ -278,6 +278,12 @@ pub struct VmConfig {
+     pub memory_mib: u32,
+     pub cpus: u32,
+     pub protection: Protection,
++    /// Request AVF's shared virtual network for this instance.
++    #[serde(default)]
++    pub network_supported: bool,
++    /// Request transparent huge page advice for guest RAM.
++    #[serde(default)]
++    pub huge_pages: bool,
      #[serde(default)]
-     pub cid: Option<u32>,
-+    /// The persistent TAP prepared by the product's network bridge, if configured.
-+    #[serde(default)]
-+    pub tap_name: Option<String>,
-+    /// Enable crosvm's transparent huge page advice for guest RAM.
-+    #[serde(default)]
-+    pub hugepages: bool,
-     /// crosvm's `--log-level`.
-     #[serde(default = "default_log_level")]
-     pub log_level: String,
-@@ -428,6 +434,15 @@ impl VmConfig {
-                     self.protection != Protection::WithFirmware,
-                     "the direct backend runs no guest firmware"
-                 );
-+                if let Some(tap_name) = &direct.tap_name {
-+                    ensure!(
-+                        (1..=15).contains(&tap_name.len())
-+                            && tap_name
-+                                .bytes()
-+                                .all(|c| { c.is_ascii_alphanumeric() || b"_.-".contains(&c) }),
-+                        "direct.tap_name must be a single Linux interface name"
-+                    );
-+                }
-                 if let Some(cid) = direct.cid {
-                     ensure!(
-                         (3..AVF_FIRST_CID).contains(&cid),
-diff --git a/src/direct.rs b/src/direct.rs
-index e113af0..d380fe5 100644
---- a/src/direct.rs
-+++ b/src/direct.rs
-@@ -161,6 +161,13 @@ pub fn crosvm_args(config: &VmConfig, direct: &DirectConfig, socket: &Path) -> V
-         push(hypervisor);
+     pub disks: Vec<DiskConfig>,
+     /// Where the service keeps the instance ID and the record of running processes.
+@@ -415,6 +421,11 @@ impl VmConfig {
+             ensure!(driver.timeout_seconds > 0, "driver.timeout_seconds must be positive");
+         }
+         ensure!(self.reclaim_window_seconds > 0, "reclaim_window_seconds must be positive");
++        ensure!(
++            !self.network_supported
++                || (self.backend == BackendKind::Avf && self.protection == Protection::None),
++            "network_supported requires a non-protected AVF VM"
++        );
+         match (self.backend, &self.direct) {
+             (BackendKind::Avf, None) => {}
+             (BackendKind::Avf, Some(_)) => bail!("a direct section needs \"backend\": \"direct\""),
+diff --git a/src/controller.rs b/src/controller.rs
+index d98ca52..4d9f0d7 100644
+--- a/src/controller.rs
++++ b/src/controller.rs
+@@ -26,11 +26,12 @@
+ //! instance next to one an earlier run left behind. Startup and later reclaim scans add discovered
+ //! PID/start-time identities to this record; an empty cmdline during blocked exit cannot erase them.
+ 
+-use crate::machine::{Action, Event, Exit, Machine, Refused, Snapshot};
++use crate::machine::{Action, Event, Exit, Machine, Refused, Snapshot, VmState};
+ use crate::reclaim::{self, TrackedProcess};
+ use log::{error, info, warn};
+ use serde::{Deserialize, Serialize};
+ use std::fs;
++use std::os::fd::OwnedFd;
+ use std::path::PathBuf;
+ use std::sync::mpsc::{channel, Sender};
+ use std::sync::{Arc, Mutex, Weak};
+@@ -54,6 +55,9 @@ pub trait Instance: Send + Sync + 'static {
+     fn stop(&self) -> Result<(), String>;
+     /// One attempt of the readiness handshake.
+     fn probe_ready(&self, probe: &Probe) -> bool;
++    fn connect_agent_os_port(&self, _port: u32) -> Result<OwnedFd, String> {
++        Err("Agent OS ports require the AVF backend".into())
++    }
+ }
+ 
+ /// Creates instances.
+@@ -192,6 +196,26 @@ impl<B: Backend> Controller<B> {
+         self.inner.machine.lock().unwrap().snapshot()
      }
-     push("--disable-sandbox");
-+    if direct.hugepages {
-+        push("--hugepages");
+ 
++    /// Never hand a socket from a stopped or replaced instance to the caller.
++    pub fn connect_agent_os_port(&self, generation: u64, port: u32) -> Result<OwnedFd, String> {
++        let running = |snapshot: Snapshot| {
++            snapshot.generation == generation
++                && matches!(snapshot.state, VmState::RunningNotReady | VmState::Ready)
++        };
++        if !running(self.snapshot()) {
++            return Err("Agent OS instance is no longer running".into());
++        }
++        let instance = self
++            .inner
++            .current(generation)
++            .ok_or_else(|| "Agent OS instance no longer exists".to_owned())?;
++        let stream = instance.connect_agent_os_port(port)?;
++        if !running(self.snapshot()) {
++            return Err("Agent OS instance stopped while connecting".into());
++        }
++        Ok(stream)
 +    }
-+    if let Some(tap_name) = &direct.tap_name {
-+        push("--net");
-+        push(&format!("tap-name={tap_name},mac=02:00:00:00:02:15"));
++
+     /// Re-evaluates availability while no instance exists; publishes a change.
+     pub fn refresh(&self) {
+         let preflight = (self.inner.preflight)();
+diff --git a/src/service.rs b/src/service.rs
+index 98df2f4..dd00765 100644
+--- a/src/service.rs
++++ b/src/service.rs
+@@ -26,8 +26,8 @@ use crate::machine::{Refused, Snapshot, VmState};
+ use crate::monitor::{self, El2Monitor, El2Reading, VmProcesses};
+ use android_os_permissions_aidl::aidl::android::os::IPermissionController::IPermissionController;
+ use binder::{
+-    DeathRecipient, ExceptionCode, IBinder, Interface, Result as BinderResult, SpIBinder, Status,
+-    StatusCode, Strong, ThreadState,
++    DeathRecipient, ExceptionCode, IBinder, Interface, ParcelFileDescriptor,
++    Result as BinderResult, SpIBinder, Status, StatusCode, Strong, ThreadState,
+ };
+ use com_kylinos_xkernelvm::aidl::com::kylinos::xkernelvm::{
+     ConsoleOutput::ConsoleOutput,
+@@ -381,6 +381,25 @@ impl<B: Backend> IXKernelVmControl for ControlService<B> {
+         Ok(())
+     }
+ 
++    fn connectAgentOsPort(&self, instance: i64, port: i32) -> BinderResult<ParcelFileDescriptor> {
++        check_caller()?;
++        if instance <= 0 || !matches!(port, 3091 | 3092) {
++            return Err(Status::new_exception_str(
++                ExceptionCode::ILLEGAL_ARGUMENT,
++                Some("Invalid Agent OS instance or port"),
++            ));
++        }
++        self.controller
++            .connect_agent_os_port(instance as u64, port as u32)
++            .map(ParcelFileDescriptor::new)
++            .map_err(|_| {
++                Status::new_service_specific_error_str(
++                    ERROR_NOT_RUNNING,
++                    Some("Agent OS port is unavailable"),
++                )
++            })
 +    }
-     if let Some(cid) = direct.cid {
-         push("--cid");
-         push(&cid.to_string());
++
+     fn writeConsole(&self, data: &[u8]) -> BinderResult<()> {
+         check_caller()?;
+         self.console.write(data)

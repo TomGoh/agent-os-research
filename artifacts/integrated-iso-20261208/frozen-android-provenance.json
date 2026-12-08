@@ -1,0 +1,114 @@
+{
+  "schema_version": 1,
+  "manifest": {
+    "file": "/data3/ago/logs/aosp-upstream-manifest.xml",
+    "sha256": "fcbe3887a1e233c7b3c09c6b1836bd045949d498e99cc86c641f0bbfa382a73b",
+    "checked_out_branch": "pt-pd2508-starkylin2.0_dev",
+    "reused": true
+  },
+  "product": "pd2508-bp4a-userdebug",
+  "ordinary": true,
+  "common_host": {
+    "file": "/data3/ago/compare-v2/host/Image",
+    "sha256": "6e13b3984e2ebbcb234efa160dd9bdb52ad2b41dec2805064ed7f262c53b2fd5"
+  },
+  "xhyper_bundle": {
+    "file": "/data3/ago/compare-v2/xhyper/xhyper.img",
+    "sha256": "00e3e1e2de1fdc61bf139362b1dc5fb897e521e01400ff486a0d037ca6a4714b"
+  },
+  "android_host_memory": {
+    "transparent_hugepage_enabled": "madvise",
+    "shmem_enabled": "advise",
+    "shmem_2048kB": "inherit",
+    "boot_property": "ro.boot.hypervisor.memory_reclaim.supported",
+    "runtime_property": "hypervisor.memory_reclaim.supported",
+    "legacy_fallback_property": "ro.boot.hypervisor.vm.supported"
+  },
+  "variants": {
+    "pkvm": {
+      "images": {
+        "boot-fat.img": {
+          "path": "/data3/ago/compare-v2/android/pkvm/boot-fat.img",
+          "resolved_path": "/data3/ago/compare-v2/android/stage/boot-pkvm/boot-fat.img",
+          "bytes": 524288000,
+          "sha256": "43d037fdd530e2f795cfe26fb8b7408831afb7fe79bcea1172129022dfc91832"
+        },
+        "boot.img": {
+          "path": "/data3/ago/compare-v2/android/pkvm/boot.img",
+          "resolved_path": "/data3/ago/compare-v2/android/stage/boot-pkvm/boot.img",
+          "bytes": 268435456,
+          "sha256": "e6e3bcbd81b27a98a2605569df524d1f6de6cfa5cef2ca0c125a964d01972645"
+        },
+        "super.img": {
+          "path": "/data3/ago/compare-v2/android/pkvm/super.img",
+          "resolved_path": "/data3/ago/compare-v2/android/out-pkvm/target/product/pd2508/super.img",
+          "bytes": 12884901888,
+          "sha256": "c3232b766fe9667075646a79ca6713a6356058dbc75868a790b6374bbaf3b454"
+        }
+      },
+      "crosvm": {
+        "unmodified_dev_checkout": "510019c8e5302402defb7c06e66cf1c79fbc5131",
+        "unchanged_extracted_binary_sha256": "7dfc9973611be63bcba2dd4dd29abee76056549961fb78a55460ba223c273288",
+        "extracted_from_system_a_apex_sha256": "7dfc9973611be63bcba2dd4dd29abee76056549961fb78a55460ba223c273288"
+      },
+      "virt_apex_sha256": "a36ef65aaf9990d00fc3beeb3a946c17c7bd0a1916d3439abe78542feb5de458",
+      "boot_cmdline_capability": 1,
+      "grub_sha256": "793a882cc2b5512c5b884630407f2514ca84fb3bbf7a93edf241efc1266ff4fc",
+      "boot_img_second_sha256": "5a51381991b6d4f6414dc1b0142d0e37423e905443a623eeda3f76df42e0d7cb",
+      "avb_boot_hash_footer": "NONE sha256 boot; verified",
+      "vendor_and_props_sha256": {
+        "init.pd2508.rc": "2f3f98b6c67e0ac7c5e25f42db935ec8784b461d497a38ec5738c9314a5fdad5",
+        "ueventd.rc": "9ad749f643d543e9008331c9ff89fa3988b7077396650fbcc31eb0dfadc21694",
+        "system.prop": "2e20d43a4caef1437436a5e15a3b141917f83e36e689256028c46740c6032e57",
+        "product.prop": "ac54b380b0ddb1c7280457e20b37fd2be8f4acb416cabe207966dfe2ed2e158a",
+        "vendor.prop": "11da771aa7664fc0d332e7df132e3fd333a69727a971ce43fafd056dd93e875c"
+      },
+      "audits": "/data3/ago/compare-v2/android/receipt/super-pkvm",
+      "build": "XFS reflink, unchanged pinned manifest and retained Ninja graph; product runtime and boot readback"
+    },
+    "xhyper": {
+      "images": {
+        "boot-fat.img": {
+          "path": "/data3/ago/compare-v2/android/xhyper/boot-fat.img",
+          "resolved_path": "/data3/ago/compare-v2/android/stage/boot-xhyper/boot-fat.img",
+          "bytes": 524288000,
+          "sha256": "fc8b9f3939e960c786f83384cb898d8a3ebcacac7e01cf699250b768cb4dfea2"
+        },
+        "boot.img": {
+          "path": "/data3/ago/compare-v2/android/xhyper/boot.img",
+          "resolved_path": "/data3/ago/compare-v2/android/stage/boot-xhyper/boot.img",
+          "bytes": 268435456,
+          "sha256": "f26d2c0927834ff816f0c95e6818cc15f224ec149382e7caa11c88d713af8f91"
+        },
+        "super.img": {
+          "path": "/data3/ago/compare-v2/android/xhyper/super.img",
+          "resolved_path": "/data3/ago/compare-v2/android/out-xhyper/target/product/pd2508/super.img",
+          "bytes": 12884901888,
+          "sha256": "678ee85d39433aa9917b151201960bc8b8a7434d08be213f288348bc3510a73f"
+        }
+      },
+      "crosvm": {
+        "base_android_xhyper_overlay": "303e38514c3da99b55bfb7f592bb046a2edd88e6",
+        "gerrit_ref": "refs/changes/07/362407/1",
+        "gerrit_ps1": "2ef7baa323f69a97908bf1cf1090a5779c9703ae",
+        "stable_patch_id": "fff8dd4bb8731e1601b03ba474cd3727192e1ec3",
+        "ported_commit": "0c0fadc1e672bcb70c5f7cfcf0ee0888087ccd6a",
+        "extracted_from_system_a_apex_sha256": "beb813aa0fb37531c4bffdbf1d309d007b9b1300c011353b8e8f94c7106892ec"
+      },
+      "virt_apex_sha256": "8c81e07fec010fa1195e70401a5182a85b6a7afecaf3ea1114ee24d4e97c56fb",
+      "boot_cmdline_capability": 0,
+      "grub_sha256": "3c331a84410d1344d065ffb2d07deaa0c9f54f93e637abdf8155a6386bd7fbf6",
+      "boot_img_second_sha256": "71974a25b5b43bcae21bb14f74641c57a8c7619ddcfd9981d36d1dc202182365",
+      "avb_boot_hash_footer": "NONE sha256 boot; verified",
+      "vendor_and_props_sha256": {
+        "init.pd2508.rc": "2f3f98b6c67e0ac7c5e25f42db935ec8784b461d497a38ec5738c9314a5fdad5",
+        "ueventd.rc": "0711b52a60915ff8bfed0c78f39633703eb33bb193fa5434790b49fcbab35865",
+        "system.prop": "52ae38104d12ac9c172a5fbd20ebd948eb9bc0f3c8cee66e0f1084f2953bfba5",
+        "product.prop": "060e900575c0b8044657eb5985cb087f6e4c2d3d3dce513a456543149b24a9c8",
+        "vendor.prop": "11da771aa7664fc0d332e7df132e3fd333a69727a971ce43fafd056dd93e875c"
+      },
+      "audits": "/data3/ago/compare-v2/android/receipt/super-xhyper",
+      "build": "XFS reflink, unchanged pinned manifest and retained Ninja graph; product runtime and boot readback"
+    }
+  }
+}

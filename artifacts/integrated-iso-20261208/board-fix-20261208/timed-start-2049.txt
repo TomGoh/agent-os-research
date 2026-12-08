@@ -1,0 +1,3 @@
+2026-12-08T21:12:13+08:00
+state=RUNNING_NOT_READY seq=11 op=3 instance=2 cid=2049 reclaim_confirmed=false protected=false without_firmware=false dice=false memory_mib=2048 cpus=2 readiness=true via_avf=true uptime=149s reason="the readiness handshake timed out" last_exit="stopped on request" session=c145073e-612d-4609-8d4e-89bc78ba05b6/2306/51836
+12-08 21:11:44.308  2306  5405 I xkernel_vm_service: xkernel_vm_service::controller: event ReadyTimedOut { generation: 2 }

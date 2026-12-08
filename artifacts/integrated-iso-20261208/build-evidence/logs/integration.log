@@ -1,0 +1,367 @@
+2026-12-08T20:03:59+08:00
+12:04:01 Build sandboxing disabled due to nsjail error.
+
+============================================
+PLATFORM_VERSION_CODENAME=REL
+PLATFORM_VERSION=16
+TARGET_PRODUCT=pd2508
+TARGET_BUILD_VARIANT=userdebug
+TARGET_ARCH=arm64
+TARGET_ARCH_VARIANT=armv8-a
+TARGET_CPU_VARIANT=generic
+TARGET_2ND_ARCH=arm
+TARGET_2ND_ARCH_VARIANT=armv8-a
+TARGET_2ND_CPU_VARIANT=generic
+HOST_OS=linux
+HOST_OS_EXTRA=Linux-4.19.90-89.11.v2401.ky10.x86_64-x86_64-Ubuntu-22.04.5-LTS
+HOST_CROSS_OS=windows
+BUILD_ID=BP4A.251205.006
+OUT_DIR=out-iso-pkvm
+SOONG_ONLY=false
+============================================
+STARKYLIN_SECURITY_ENABLED=false
+12:04:04 Build sandboxing disabled due to nsjail error.
+Running product configuration...
+============================================
+PLATFORM_VERSION_CODENAME=REL
+PLATFORM_VERSION=16
+TARGET_PRODUCT=pd2508
+TARGET_BUILD_VARIANT=userdebug
+TARGET_ARCH=arm64
+TARGET_ARCH_VARIANT=armv8-a
+TARGET_CPU_VARIANT=generic
+TARGET_2ND_ARCH=arm
+TARGET_2ND_ARCH_VARIANT=armv8-a
+TARGET_2ND_CPU_VARIANT=generic
+HOST_OS=linux
+HOST_OS_EXTRA=Linux-4.19.90-89.11.v2401.ky10.x86_64-x86_64-Ubuntu-22.04.5-LTS
+HOST_CROSS_OS=windows
+BUILD_ID=BP4A.251205.006
+OUT_DIR=out-iso-pkvm
+SOONG_ONLY=false
+============================================
+[100% 1/1 3.071 elapsed] bootstrap blueprint
+Running globs...
+ninja: no work to do.
+No need to regenerate ninja file
+No need to regenerate ninja file
+No need to regenerate ninja file
+Starting ninja...
+[  0% 2/305 10.731 elapsed] Install: out-iso-pkvm/target/product/pd2508/apex/com.android.virt/priv-app/VmLauncherApp@BP4A.251205.006/VmLauncherApp.apk
+[  0% 3/305 10.731 elapsed] //vendor/agent-os-integration/vm-control:XKernelVmControl align [common]
+[  1% 4/305 10.732 elapsed] Install: out-iso-pkvm/target/product/pd2508/product/etc/selinux/product_sepolicy.cil
+[  1% 5/305 10.733 elapsed] Install: out-iso-pkvm/target/product/pd2508/system_ext/app/AgentOs/AgentOs.apk
+[  1% 6/305 10.736 elapsed] Install: out-iso-pkvm/target/product/pd2508/system_ext/priv-app/AgentOsRuntime/oat/arm64/AgentOsRuntime.vdex
+[  2% 7/305 10.736 elapsed] Install: out-iso-pkvm/target/product/pd2508/system_ext/app/AgentOs/oat/arm64/AgentOs.odex
+[  2% 8/305 10.736 elapsed] Install: out-iso-pkvm/target/product/pd2508/system_ext/app/AgentOs/oat/arm64/AgentOs.vdex
+[  2% 9/305 10.736 elapsed] Install: out-iso-pkvm/target/product/pd2508/system_ext/priv-app/AgentOsRuntime/AgentOsRuntime.apk
+[  3% 10/305 10.737 elapsed] out-iso-pkvm/host/linux-x86/bin/merge_zips out-iso-pkvm/soong/.intermediates/vendor/agent-os-integration/vm-control/XKernelVmControl/android_common/XKernelVmControl-unsigned.apk out-iso-pkvm/soong/.intermediates/vendor/agent-os-integration/vm-control/XKernelVmControl/android_common/aligned/XKernelVmControl.jar out-iso-pkvm/soong/.intermediates/vendor/agent-os-integration/vm-control/XKernelVmControl/android_common/package-res.apk
+[  3% 11/305 10.738 elapsed] Install: out-iso-pkvm/target/product/pd2508/system_ext/priv-app/AgentOsRuntime/oat/arm64/AgentOsRuntime.odex
+[  3% 12/305 10.739 elapsed] Install: out-iso-pkvm/target/product/pd2508/vendor/apex/com.android.hardware.cas.apex
+[  4% 13/305 10.740 elapsed] //system/sepolicy:product_sepolicy_and_mapping.sha256_gen generate product_sepolicy_and_mapping.sha256 [common]
+[  4% 14/305 10.743 elapsed] Install: out-iso-pkvm/target/product/pd2508/vendor/apex/com.android.hardware.gnss.apex
+[  4% 15/305 10.743 elapsed] cp out-iso-pkvm/soong/.intermediates/system/sepolicy/precompiled_sepolicy.product_sepolicy_and_mapping.sha256/android_vendor_arm64_armv8-a/precompiled_sepolicy.product_sepolicy_and_mapping.sha256
+[  5% 16/305 10.743 elapsed] Install: out-iso-pkvm/target/product/pd2508/vendor/apex/com.android.hardware.drm.clearkey.apex
+[  5% 17/305 10.744 elapsed] cp out-iso-pkvm/soong/.intermediates/system/sepolicy/product_sepolicy_and_mapping.sha256/android_arm64_armv8-a/product_sepolicy_and_mapping.sha256
+[  5% 18/305 10.748 elapsed] Install: out-iso-pkvm/target/product/pd2508/odm/etc/selinux/precompiled_sepolicy.product_sepolicy_and_mapping.sha256
+[  6% 19/305 10.748 elapsed] Install: out-iso-pkvm/target/product/pd2508/product/etc/selinux/product_sepolicy_and_mapping.sha256
+[  6% 20/305 10.768 elapsed] //system/memory/mmd:libmmd strip libmmd.dylib.so
+[  6% 21/305 10.773 elapsed] Install: out-iso-pkvm/target/product/pd2508/system/lib64/libmmd.dylib.so
+[  7% 22/305 10.781 elapsed] //packages/modules/Virtualization/android/virtualizationservice/vmnic:vmnic strip vmnic [apex10000_p]
+[  7% 23/305 10.784 elapsed] //packages/modules/Virtualization/android/virtualizationservice/virtroot:virtroot strip virtroot [apex10000_p]
+[  7% 24/305 10.787 elapsed] Install: out-iso-pkvm/target/product/pd2508/apex/com.android.virt/bin/vmnic
+[  8% 25/305 10.789 elapsed] Install: out-iso-pkvm/target/product/pd2508/apex/com.android.virt/bin/virtroot
+[  8% 26/305 10.838 elapsed] //packages/modules/Virtualization/android/composd_cmd:composd_cmd strip composd_cmd [apex10000_p]
+[  8% 27/305 10.838 elapsed] //packages/modules/Virtualization/guest/derive_microdroid_vendor_dice_node:derive_microdroid_vendor_dice_node strip derive_microdroid_vendor_dice_node
+[  9% 28/305 10.844 elapsed] Install: out-iso-pkvm/target/product/pd2508/apex/com.android.compos/bin/composd_cmd
+[  9% 29/305 10.894 elapsed] //build/soong:vendor_dlkm-build.prop generating build.prop [common]
+[  9% 30/305 10.894 elapsed] //build/soong:system_dlkm-build.prop generating build.prop [common]
+[ 10% 31/305 10.895 elapsed] //build/soong:system-build.prop generating build.prop [common]
+[ 10% 32/305 10.896 elapsed] //build/soong:product-build.prop generating build.prop [common]
+[ 10% 33/305 10.899 elapsed] Install: out-iso-pkvm/target/product/pd2508/system_dlkm/etc/build.prop
+[ 11% 34/305 10.900 elapsed] Install: out-iso-pkvm/target/product/pd2508/system/build.prop
+[ 11% 35/305 10.900 elapsed] Install: out-iso-pkvm/target/product/pd2508/vendor_dlkm/etc/build.prop
+[ 11% 36/305 10.901 elapsed] Install: out-iso-pkvm/target/product/pd2508/product/etc/build.prop
+[ 12% 37/305 10.909 elapsed] //packages/modules/Virtualization/android/compos_verify:compos_verify strip compos_verify [apex10000_p]
+[ 12% 38/305 10.912 elapsed] //build/soong:odm_dlkm-build.prop generating build.prop [common]
+[ 12% 39/305 10.913 elapsed] //build/soong:odm-build.prop generating build.prop [common]
+[ 13% 40/305 10.914 elapsed] Install: out-iso-pkvm/target/product/pd2508/apex/com.android.compos/bin/compos_verify
+[ 13% 41/305 10.916 elapsed] Install: out-iso-pkvm/target/product/pd2508/vendor/odm_dlkm/etc/build.prop
+[ 13% 42/305 10.917 elapsed] Install: out-iso-pkvm/target/product/pd2508/odm/etc/build.prop
+[ 14% 43/305 10.933 elapsed] //packages/modules/Virtualization/android/vm:vm strip vm [apex10000_p]
+[ 14% 44/305 10.933 elapsed] //packages/modules/Virtualization/build/microdroid:microdroid_build_prop_gen_arm64 generate build.prop.out [common]
+[ 14% 45/305 10.936 elapsed] cp out-iso-pkvm/soong/.intermediates/packages/modules/Virtualization/build/microdroid/microdroid_build_prop/android_arm64_armv8-a/build.prop
+[ 15% 46/305 10.937 elapsed] Install: out-iso-pkvm/target/product/pd2508/apex/com.android.virt/bin/vm
+[ 15% 47/305 10.939 elapsed] //vendor/agent-os-integration/vm-service:xkernel_vm_service strip xkernel_vm_service
+[ 15% 48/305 10.945 elapsed] //build/soong:system_ext-build.prop generating build.prop [common]
+[ 16% 49/305 10.946 elapsed] Install: out-iso-pkvm/target/product/pd2508/system_ext/bin/xkernel_vm_service
+[ 16% 50/305 10.949 elapsed] Install: out-iso-pkvm/target/product/pd2508/system_ext/etc/build.prop
+[ 16% 51/305 10.961 elapsed] Target recovery buildinfo: out-iso-pkvm/target/product/pd2508/recovery/root/prop.default
+[ 17% 52/305 11.041 elapsed] build out-iso-pkvm/target/product/pd2508/obj/PACKAGING/recovery_intermediates/ramdisk_files-timestamp
+[ 17% 53/305 11.101 elapsed] //vendor/agent-os-integration/vm-control:XKernelVmControl signapk [common]
+[ 17% 54/305 11.106 elapsed] Install: out-iso-pkvm/target/product/pd2508/system_ext/app/XKernelVmControl/XKernelVmControl.apk
+[ 18% 55/305 11.106 elapsed] //packages/modules/Virtualization/android/composd:composd clippy src/composd_main.rs [apex10000_p]
+[ 18% 56/305 11.156 elapsed] //system/memory/mmd:mm_daemon clippy src/main.rs
+[ 18% 57/305 11.183 elapsed] //vendor/agent-os-integration/vm-control:XKernelVmControl dexpreopt [common]
+[ 19% 58/305 11.188 elapsed] Install: out-iso-pkvm/target/product/pd2508/system_ext/app/XKernelVmControl/oat/arm64/XKernelVmControl.odex
+[ 19% 59/305 11.189 elapsed] Install: out-iso-pkvm/target/product/pd2508/system_ext/app/XKernelVmControl/oat/arm64/XKernelVmControl.vdex
+[ 19% 60/305 11.796 elapsed] //packages/modules/Virtualization/libs/service-virtualization:service-virtualization javac [common apex10000_p]
+[ 20% 61/303 12.000 elapsed] //packages/modules/Virtualization/guest/microdroid_manager:microdroid_manager clippy src/main.rs
+[ 20% 62/303 12.337 elapsed] //system/sepolicy:vendor_sepolicy.cil Versioning mapping file vendor_sepolicy.cil [common]
+[ 20% 63/303 12.342 elapsed] Install: out-iso-pkvm/target/product/pd2508/vendor/etc/selinux/vendor_sepolicy.cil
+[ 21% 64/303 12.494 elapsed] build out-iso-pkvm/target/product/pd2508/ramdisk-recovery.img
+[ 21% 65/303 12.871 elapsed] //system/sepolicy:odm_sepolicy.cil Versioning mapping file odm_sepolicy.cil [common]
+[ 21% 66/303 12.876 elapsed] Install: out-iso-pkvm/target/product/pd2508/odm/etc/selinux/odm_sepolicy.cil
+[ 22% 67/303 12.963 elapsed] //packages/modules/Virtualization/libs/service-virtualization:service-virtualization d8 [common apex10000_p]
+[ 22% 68/303 12.967 elapsed] //packages/modules/Virtualization/libs/service-virtualization:service-virtualization align [common apex10000_p]
+[ 22% 69/303 12.970 elapsed] //packages/modules/Virtualization/build/apex:com.android.virt copy service-virtualization.jar [common]
+[ 23% 70/303 12.973 elapsed] Install: out-iso-pkvm/target/product/pd2508/apex/com.android.virt/javalib/service-virtualization.jar
+[ 23% 71/303 13.233 elapsed] //packages/modules/Virtualization/libs/service-virtualization:service-virtualization dexpreopt [common apex10000_p]
+[ 23% 72/303 13.265 elapsed] //packages/modules/Scheduling/service:service-scheduling dexpreopt [common apex31]
+[ 24% 73/303 13.270 elapsed] Install: out-iso-pkvm/target/product/pd2508/system/framework/oat/arm64/apex@com.android.scheduling@javalib@service-scheduling.jar@classes.vdex
+[ 24% 74/303 13.270 elapsed] Install: out-iso-pkvm/target/product/pd2508/system/framework/oat/arm64/apex@com.android.scheduling@javalib@service-scheduling.jar@classes.odex
+[ 24% 75/303 13.299 elapsed] //packages/modules/StatsD/service:service-statsd dexpreopt [common apex31]
+[ 25% 76/303 13.306 elapsed] Install: out-iso-pkvm/target/product/pd2508/system/framework/oat/arm64/apex@com.android.os.statsd@javalib@service-statsd.jar@classes.odex
+[ 25% 77/303 13.311 elapsed] Install: out-iso-pkvm/target/product/pd2508/system/framework/oat/arm64/apex@com.android.os.statsd@javalib@service-statsd.jar@classes.vdex
+[ 25% 78/303 13.328 elapsed] //packages/modules/DeviceLock/service:service-devicelock dexpreopt [common apex34]
+[ 26% 79/303 13.334 elapsed] Install: out-iso-pkvm/target/product/pd2508/system/framework/oat/arm64/apex@com.android.devicelock@javalib@service-devicelock.jar@classes.vdex
+[ 26% 80/303 13.335 elapsed] Install: out-iso-pkvm/target/product/pd2508/system/framework/oat/arm64/apex@com.android.devicelock@javalib@service-devicelock.jar@classes.odex
+[ 26% 81/303 13.393 elapsed] build 'out-iso-pkvm/target/product/pd2508/system/framework/oat/arm64/apex@com.android.scheduling@javalib@service-scheduling.jar@classes.vdex.fsv_meta'
+[ 27% 82/303 13.395 elapsed] build 'out-iso-pkvm/target/product/pd2508/system/framework/oat/arm64/apex@com.android.scheduling@javalib@service-scheduling.jar@classes.odex.fsv_meta'
+[ 27% 83/303 13.423 elapsed] build 'out-iso-pkvm/target/product/pd2508/system/framework/oat/arm64/apex@com.android.os.statsd@javalib@service-statsd.jar@classes.vdex.fsv_meta'
+[ 27% 84/303 13.431 elapsed] build 'out-iso-pkvm/target/product/pd2508/system/framework/oat/arm64/apex@com.android.os.statsd@javalib@service-statsd.jar@classes.odex.fsv_meta'
+[ 28% 85/303 13.443 elapsed] build 'out-iso-pkvm/target/product/pd2508/system/framework/oat/arm64/apex@com.android.devicelock@javalib@service-devicelock.jar@classes.odex.fsv_meta'
+[ 28% 86/303 13.458 elapsed] build 'out-iso-pkvm/target/product/pd2508/system/framework/oat/arm64/apex@com.android.devicelock@javalib@service-devicelock.jar@classes.vdex.fsv_meta'
+[ 28% 87/303 13.592 elapsed] build out-iso-pkvm/target/product/pd2508/recovery.img
+[ 29% 88/303 13.607 elapsed] build out-iso-pkvm/target/product/pd2508/vendor/etc/recovery-resource.dat
+[ 29% 89/303 13.827 elapsed] //packages/modules/Bluetooth/service:service-bluetooth dexpreopt [common apex36]
+[ 29% 90/303 13.835 elapsed] Install: out-iso-pkvm/target/product/pd2508/system/framework/oat/arm64/apex@com.android.bt@javalib@service-bluetooth.jar@classes.vdex
+[ 30% 91/303 13.836 elapsed] Install: out-iso-pkvm/target/product/pd2508/system/framework/oat/arm64/apex@com.android.bt@javalib@service-bluetooth.jar@classes.odex
+[ 30% 92/303 13.870 elapsed] //packages/modules/Uwb/ranging/service:service-ranging dexpreopt [common apex33]
+[ 30% 93/303 13.878 elapsed] Install: out-iso-pkvm/target/product/pd2508/system/framework/oat/arm64/apex@com.android.uwb@javalib@service-ranging.jar@classes.vdex
+[ 31% 94/303 13.882 elapsed] Install: out-iso-pkvm/target/product/pd2508/system/framework/oat/arm64/apex@com.android.uwb@javalib@service-ranging.jar@classes.odex
+[ 31% 95/303 13.942 elapsed] build 'out-iso-pkvm/target/product/pd2508/system/framework/oat/arm64/apex@com.android.bt@javalib@service-bluetooth.jar@classes.vdex.fsv_meta'
+[ 31% 96/303 13.975 elapsed] build 'out-iso-pkvm/target/product/pd2508/system/framework/oat/arm64/apex@com.android.bt@javalib@service-bluetooth.jar@classes.odex.fsv_meta'
+[ 32% 97/303 13.997 elapsed] build 'out-iso-pkvm/target/product/pd2508/system/framework/oat/arm64/apex@com.android.uwb@javalib@service-ranging.jar@classes.odex.fsv_meta'
+[ 32% 98/303 14.002 elapsed] build 'out-iso-pkvm/target/product/pd2508/system/framework/oat/arm64/apex@com.android.uwb@javalib@service-ranging.jar@classes.vdex.fsv_meta'
+[ 32% 99/303 14.218 elapsed] //packages/modules/Profiling/service:service-profiling dexpreopt [common apex36]
+[ 33% 100/303 14.223 elapsed] Install: out-iso-pkvm/target/product/pd2508/system/framework/oat/arm64/apex@com.android.profiling@javalib@service-profiling.jar@classes.vdex
+[ 33% 101/303 14.223 elapsed] Install: out-iso-pkvm/target/product/pd2508/system/framework/oat/arm64/apex@com.android.profiling@javalib@service-profiling.jar@classes.odex
+[ 33% 102/303 14.305 elapsed] build 'out-iso-pkvm/target/product/pd2508/system/framework/oat/arm64/apex@com.android.profiling@javalib@service-profiling.jar@classes.vdex.fsv_meta'
+[ 33% 103/303 14.312 elapsed] build 'out-iso-pkvm/target/product/pd2508/system/framework/oat/arm64/apex@com.android.profiling@javalib@service-profiling.jar@classes.odex.fsv_meta'
+[ 34% 104/303 14.331 elapsed] //packages/modules/Uwb/service:service-uwb dexpreopt [common apex33]
+[ 34% 105/303 14.336 elapsed] Install: out-iso-pkvm/target/product/pd2508/system/framework/oat/arm64/apex@com.android.uwb@javalib@service-uwb.jar@classes.vdex
+[ 34% 106/303 14.338 elapsed] Install: out-iso-pkvm/target/product/pd2508/system/framework/oat/arm64/apex@com.android.uwb@javalib@service-uwb.jar@classes.odex
+[ 35% 107/303 14.416 elapsed] build 'out-iso-pkvm/target/product/pd2508/system/framework/oat/arm64/apex@com.android.uwb@javalib@service-uwb.jar@classes.vdex.fsv_meta'
+[ 35% 108/303 14.424 elapsed] build 'out-iso-pkvm/target/product/pd2508/system/framework/oat/arm64/apex@com.android.uwb@javalib@service-uwb.jar@classes.odex.fsv_meta'
+[ 35% 109/303 14.647 elapsed] //system/memory/mmd:mm_daemon rustc src/main.rs
+[ 36% 110/303 14.712 elapsed] //system/memory/mmd:mm_daemon strip mmd
+[ 36% 111/303 14.721 elapsed] Install: out-iso-pkvm/target/product/pd2508/system/bin/mmd
+[ 36% 112/303 15.397 elapsed] rm -rf out-iso-pkvm/soong/.intermediates/build/soong/compliance/notice_xml_odm/android_arm64_armv8-a/NOTICE.xml.gz && out-iso-pkvm/host/linux-x86/bin/gen_notice_xml --output_file out-iso-pkvm/soong/.intermediates/build/soong/compliance/notice_xml_odm/android_arm64_armv8-a/NOTICE.xml.gz --metadata out-iso-pkvm/soong/compliance-metadata/pd2508/compliance-metadata.db --partition odm --product_out out-iso-pkvm/target/product/pd2508 --soong_out out-iso-pkvm/soong
+[ 37% 113/303 15.402 elapsed] Install: out-iso-pkvm/target/product/pd2508/odm/etc/NOTICE.xml.gz
+[ 37% 114/303 15.404 elapsed] rm -rf out-iso-pkvm/soong/.intermediates/build/soong/compliance/notice_xml_vendor_dlkm/android_arm64_armv8-a/NOTICE.xml.gz && out-iso-pkvm/host/linux-x86/bin/gen_notice_xml --output_file out-iso-pkvm/soong/.intermediates/build/soong/compliance/notice_xml_vendor_dlkm/android_arm64_armv8-a/NOTICE.xml.gz --metadata out-iso-pkvm/soong/compliance-metadata/pd2508/compliance-metadata.db --partition vendor_dlkm --product_out out-iso-pkvm/target/product/pd2508 --soong_out out-iso-pkvm/soong
+[ 37% 115/303 15.408 elapsed] Install: out-iso-pkvm/target/product/pd2508/vendor_dlkm/etc/NOTICE.xml.gz
+[ 38% 116/303 15.427 elapsed] rm -rf out-iso-pkvm/soong/.intermediates/build/soong/compliance/notice_xml_system_dlkm/android_arm64_armv8-a/NOTICE.xml.gz && out-iso-pkvm/host/linux-x86/bin/gen_notice_xml --output_file out-iso-pkvm/soong/.intermediates/build/soong/compliance/notice_xml_system_dlkm/android_arm64_armv8-a/NOTICE.xml.gz --metadata out-iso-pkvm/soong/compliance-metadata/pd2508/compliance-metadata.db --partition system_dlkm --product_out out-iso-pkvm/target/product/pd2508 --soong_out out-iso-pkvm/soong
+[ 38% 117/303 15.430 elapsed] Install: out-iso-pkvm/target/product/pd2508/system_dlkm/etc/NOTICE.xml.gz
+[ 38% 118/303 15.484 elapsed] Installed file list: out-iso-pkvm/target/product/pd2508/installed-files-vendor_dlkm.txt
+[ 39% 119/303 15.486 elapsed] Installed file list: out-iso-pkvm/target/product/pd2508/installed-files-system_dlkm.txt
+[ 39% 120/303 15.549 elapsed] rm -rf out-iso-pkvm/soong/.intermediates/build/soong/compliance/notice_xml_product/android_arm64_armv8-a/NOTICE.xml.gz && out-iso-pkvm/host/linux-x86/bin/gen_notice_xml --output_file out-iso-pkvm/soong/.intermediates/build/soong/compliance/notice_xml_product/android_arm64_armv8-a/NOTICE.xml.gz --metadata out-iso-pkvm/soong/compliance-metadata/pd2508/compliance-metadata.db --partition product --product_out out-iso-pkvm/target/product/pd2508 --soong_out out-iso-pkvm/soong
+[ 39% 121/303 15.552 elapsed] Install: out-iso-pkvm/target/product/pd2508/product/etc/NOTICE.xml.gz
+[ 40% 122/303 15.793 elapsed] //packages/modules/Connectivity/service:service-connectivity dexpreopt [common apex31]
+[ 40% 123/303 15.798 elapsed] Install: out-iso-pkvm/target/product/pd2508/system/framework/oat/arm64/apex@com.android.tethering@javalib@service-connectivity.jar@classes.vdex
+[ 40% 124/303 15.801 elapsed] Install: out-iso-pkvm/target/product/pd2508/system/framework/oat/arm64/apex@com.android.tethering@javalib@service-connectivity.jar@classes.odex
+[ 41% 125/303 15.877 elapsed] build 'out-iso-pkvm/target/product/pd2508/system/framework/oat/arm64/apex@com.android.tethering@javalib@service-connectivity.jar@classes.vdex.fsv_meta'
+[ 41% 126/303 15.895 elapsed] build 'out-iso-pkvm/target/product/pd2508/system/framework/oat/arm64/apex@com.android.tethering@javalib@service-connectivity.jar@classes.odex.fsv_meta'
+[ 41% 127/303 16.440 elapsed] rm -rf out-iso-pkvm/soong/.intermediates/build/soong/compliance/notice_xml_vendor/android_arm64_armv8-a/NOTICE.xml.gz && out-iso-pkvm/host/linux-x86/bin/gen_notice_xml --output_file out-iso-pkvm/soong/.intermediates/build/soong/compliance/notice_xml_vendor/android_arm64_armv8-a/NOTICE.xml.gz --metadata out-iso-pkvm/soong/compliance-metadata/pd2508/compliance-metadata.db --partition vendor --product_out out-iso-pkvm/target/product/pd2508 --soong_out out-iso-pkvm/soong
+[ 42% 128/303 16.445 elapsed] Install: out-iso-pkvm/target/product/pd2508/vendor/etc/NOTICE.xml.gz
+[ 42% 129/303 16.619 elapsed] rm -rf out-iso-pkvm/soong/.intermediates/build/soong/compliance/notice_xml_system/android_arm64_armv8-a/NOTICE.xml.gz && out-iso-pkvm/host/linux-x86/bin/gen_notice_xml --output_file out-iso-pkvm/soong/.intermediates/build/soong/compliance/notice_xml_system/android_arm64_armv8-a/NOTICE.xml.gz --metadata out-iso-pkvm/soong/compliance-metadata/pd2508/compliance-metadata.db --partition system --product_out out-iso-pkvm/target/product/pd2508 --soong_out out-iso-pkvm/soong
+[ 42% 130/303 16.624 elapsed] Install: out-iso-pkvm/target/product/pd2508/system/etc/NOTICE.xml.gz
+[ 43% 131/303 16.640 elapsed] //packages/modules/Wifi/service:service-wifi dexpreopt [common apex31]
+[ 43% 132/303 16.644 elapsed] Install: out-iso-pkvm/target/product/pd2508/system/framework/oat/arm64/apex@com.android.wifi@javalib@service-wifi.jar@classes.vdex
+[ 43% 133/303 16.651 elapsed] Install: out-iso-pkvm/target/product/pd2508/system/framework/oat/arm64/apex@com.android.wifi@javalib@service-wifi.jar@classes.odex
+[ 44% 134/303 16.721 elapsed] build 'out-iso-pkvm/target/product/pd2508/system/framework/oat/arm64/apex@com.android.wifi@javalib@service-wifi.jar@classes.vdex.fsv_meta'
+[ 44% 135/303 16.766 elapsed] build 'out-iso-pkvm/target/product/pd2508/system/framework/oat/arm64/apex@com.android.wifi@javalib@service-wifi.jar@classes.odex.fsv_meta'
+[ 44% 136/303 16.907 elapsed] rm -rf out-iso-pkvm/soong/.intermediates/build/soong/compliance/notice_xml_system_ext/android_arm64_armv8-a/NOTICE.xml.gz && out-iso-pkvm/host/linux-x86/bin/gen_notice_xml --output_file out-iso-pkvm/soong/.intermediates/build/soong/compliance/notice_xml_system_ext/android_arm64_armv8-a/NOTICE.xml.gz --metadata out-iso-pkvm/soong/compliance-metadata/pd2508/compliance-metadata.db --partition system_ext --product_out out-iso-pkvm/target/product/pd2508 --soong_out out-iso-pkvm/soong
+[ 45% 137/303 16.911 elapsed] Install: out-iso-pkvm/target/product/pd2508/system_ext/etc/NOTICE.xml.gz
+[ 45% 138/303 21.795 elapsed] //packages/modules/Virtualization/android/composd:composd rustc src/composd_main.rs [apex10000_p]
+[ 45% 139/303 21.916 elapsed] //packages/modules/Virtualization/android/composd:composd strip composd [apex10000_p]
+[ 46% 140/303 21.920 elapsed] Install: out-iso-pkvm/target/product/pd2508/apex/com.android.compos/bin/composd
+[ 46% 141/303 22.178 elapsed] //external/crosvm/arch:libarch rustc src/lib.rs [apex10000_p]
+[ 46% 142/303 26.463 elapsed] //external/crosvm/aarch64:libaarch64 rustc src/lib.rs [apex10000_p]
+[ 47% 143/303 29.475 elapsed] //system/sepolicy:precompiled_sepolicy Compiling cil files for precompiled_sepolicy [common]
+[ 47% 144/303 29.481 elapsed] Install: out-iso-pkvm/target/product/pd2508/odm/etc/selinux/precompiled_sepolicy
+[ 47% 145/303 29.497 elapsed] //system/sepolicy/contexts:system_ext_seapp_contexts Building seapp_contexts: system_ext_seapp_contexts [common]
+[ 48% 146/303 29.497 elapsed] //system/sepolicy/contexts:odm_seapp_contexts Building seapp_contexts: odm_seapp_contexts [common]
+[ 48% 147/303 29.498 elapsed] //system/sepolicy/contexts:product_seapp_contexts Building seapp_contexts: product_seapp_contexts [common]
+[ 48% 148/303 29.498 elapsed] //system/sepolicy/contexts:vendor_seapp_contexts Building seapp_contexts: vendor_seapp_contexts [common]
+[ 49% 149/303 29.500 elapsed] //system/sepolicy/contexts:system_ext_seapp_contexts copy system_ext_seapp_contexts [common]
+[ 49% 150/303 29.500 elapsed] //system/sepolicy/contexts:odm_seapp_contexts copy odm_seapp_contexts [common]
+[ 49% 151/303 29.501 elapsed] //system/sepolicy/contexts:product_seapp_contexts copy product_seapp_contexts [common]
+[ 50% 152/303 29.501 elapsed] //system/sepolicy/contexts:vendor_seapp_contexts copy vendor_seapp_contexts [common]
+[ 50% 153/303 29.504 elapsed] Install: out-iso-pkvm/target/product/pd2508/odm/etc/selinux/odm_seapp_contexts
+[ 50% 154/303 29.504 elapsed] Install: out-iso-pkvm/target/product/pd2508/product/etc/selinux/product_seapp_contexts
+[ 51% 155/303 29.505 elapsed] Install: out-iso-pkvm/target/product/pd2508/system_ext/etc/selinux/system_ext_seapp_contexts
+[ 51% 156/303 29.505 elapsed] Install: out-iso-pkvm/target/product/pd2508/vendor/etc/selinux/vendor_seapp_contexts
+[ 51% 157/303 29.539 elapsed] //system/sepolicy/tests:apex_sepolicy_tests python library archive [linux_glibc]
+[ 52% 158/303 29.571 elapsed] Installed file list: out-iso-pkvm/target/product/pd2508/installed-files-odm.txt
+[ 52% 159/303 29.634 elapsed] Creating linker config: out-iso-pkvm/target/product/pd2508/product/etc/linker.config.pb
+[ 52% 160/303 29.650 elapsed] //system/sepolicy:file_contexts.device.sorted.tmp generate file_contexts.device.sorted.tmp [common]
+[ 53% 161/303 29.668 elapsed] //system/sepolicy:file_contexts.concat.tmp generate file_contexts.concat.tmp [common]
+[ 53% 162/303 29.710 elapsed] //system/sepolicy:file_contexts_bin_gen generate file_contexts.bin [common]
+[ 53% 163/303 29.713 elapsed] cp out-iso-pkvm/soong/.intermediates/system/sepolicy/file_contexts.bin/android_arm64_armv8-a/file_contexts.bin
+[ 54% 164/303 29.719 elapsed] target Prebuilt: file_contexts.bin (out-iso-pkvm/target/product/pd2508/obj/ETC/file_contexts.bin_intermediates/file_contexts.bin)
+[ 54% 165/303 29.758 elapsed] //system/sepolicy/tests:apex_sepolicy_tests Precompile the python sources of apex_sepolicy_tests [linux_glibc]
+[ 54% 166/303 29.763 elapsed] Creating linker config: out-iso-pkvm/target/product/pd2508/vendor/etc/linker.config.pb
+[ 55% 167/303 29.806 elapsed] //system/sepolicy/tests:apex_sepolicy_tests embedded python archive [linux_glibc]
+[ 55% 168/303 29.821 elapsed] Install: out-iso-pkvm/host/linux-x86/bin/apex_sepolicy_tests
+[ 55% 169/303 30.034 elapsed] Installed file list: out-iso-pkvm/target/product/pd2508/installed-files-vendor.txt
+[ 56% 170/303 30.409 elapsed] Installed file list: out-iso-pkvm/target/product/pd2508/installed-files-product.txt
+[ 56% 171/303 30.694 elapsed] run apex_sepolicy_tests
+[ 56% 172/303 30.733 elapsed] run apex_sepolicy_tests
+[ 57% 173/303 30.754 elapsed] run apex_sepolicy_tests
+[ 57% 174/303 30.826 elapsed] run apex_sepolicy_tests
+[ 57% 175/303 30.846 elapsed] run apex_sepolicy_tests
+[ 58% 176/303 30.863 elapsed] run apex_sepolicy_tests
+[ 58% 177/303 30.863 elapsed] run apex_sepolicy_tests
+[ 58% 178/303 30.880 elapsed] run apex_sepolicy_tests
+[ 59% 179/303 30.885 elapsed] run apex_sepolicy_tests
+[ 59% 180/303 30.902 elapsed] run apex_sepolicy_tests
+[ 59% 181/303 30.912 elapsed] run apex_sepolicy_tests
+[ 60% 182/303 30.965 elapsed] run apex_sepolicy_tests
+[ 60% 183/303 30.982 elapsed] run apex_sepolicy_tests
+[ 60% 184/303 30.992 elapsed] run apex_sepolicy_tests
+[ 61% 185/303 31.002 elapsed] run apex_sepolicy_tests
+[ 61% 186/303 31.021 elapsed] run apex_sepolicy_tests
+[ 61% 187/303 31.028 elapsed] run apex_sepolicy_tests
+[ 62% 188/303 31.045 elapsed] run apex_sepolicy_tests
+[ 62% 189/303 31.060 elapsed] run apex_sepolicy_tests
+[ 62% 190/303 31.112 elapsed] run apex_sepolicy_tests
+[ 63% 191/303 31.125 elapsed] run apex_sepolicy_tests
+[ 63% 192/303 31.136 elapsed] run apex_sepolicy_tests
+[ 63% 193/303 31.142 elapsed] run apex_sepolicy_tests
+[ 64% 194/303 31.143 elapsed] run apex_sepolicy_tests
+[ 64% 195/303 31.187 elapsed] run apex_sepolicy_tests
+[ 64% 196/303 31.191 elapsed] Target odm fs image: out-iso-pkvm/target/product/pd2508/odm.img
+[ 65% 197/303 31.200 elapsed] run apex_sepolicy_tests
+[ 65% 198/303 31.206 elapsed] run apex_sepolicy_tests
+[ 65% 199/303 31.212 elapsed] run apex_sepolicy_tests
+[ 66% 200/303 31.227 elapsed] run apex_sepolicy_tests
+[ 66% 201/303 31.236 elapsed] run apex_sepolicy_tests
+[ 66% 202/303 31.243 elapsed] run apex_sepolicy_tests
+[ 66% 203/303 31.293 elapsed] run apex_sepolicy_tests
+[ 67% 204/303 31.328 elapsed] run apex_sepolicy_tests
+[ 67% 205/303 31.387 elapsed] run apex_sepolicy_tests
+[ 67% 206/303 31.431 elapsed] Target vendor_dlkm fs image: out-iso-pkvm/target/product/pd2508/vendor_dlkm.img
+[ 68% 207/303 31.459 elapsed] Target system_dlkm fs image: out-iso-pkvm/target/product/pd2508/system_dlkm.img
+[ 68% 208/303 31.737 elapsed] run apex_sepolicy_tests
+[ 68% 209/303 31.845 elapsed] run apex_sepolicy_tests
+[ 69% 210/303 31.973 elapsed] run apex_sepolicy_tests
+[ 69% 211/303 32.076 elapsed] //packages/modules/Virtualization/guest/compsvc:compsvc rustc src/compsvc_main.rs [apex10000_p]
+[ 69% 212/303 32.087 elapsed] run apex_sepolicy_tests
+[ 70% 213/303 32.250 elapsed] //packages/modules/Virtualization/guest/compsvc:compsvc strip compsvc [apex10000_p]
+[ 70% 214/303 32.255 elapsed] Install: out-iso-pkvm/target/product/pd2508/apex/com.android.compos/bin/compsvc
+[ 70% 215/303 32.922 elapsed] //packages/modules/Virtualization/build/compos:com.android.compos apex [common]
+[ 71% 216/303 33.053 elapsed] run apex_linkerconfig_validation
+[ 71% 217/303 33.318 elapsed] run host_apex_verifier
+[ 71% 218/303 33.347 elapsed] //packages/modules/Virtualization/build/compos:com.android.compos signapk [common]
+[ 72% 219/303 33.356 elapsed] Install: out-iso-pkvm/target/product/pd2508/system_ext/apex/com.android.compos.apex
+[ 72% 220/303 33.957 elapsed] Target product fs image: out-iso-pkvm/target/product/pd2508/product.img
+[ 72% 221/303 34.072 elapsed] run apex_sepolicy_tests
+[ 73% 222/303 37.031 elapsed] //packages/modules/Virtualization/android/virtualizationservice:virtualizationservice rustc src/main.rs [apex10000_p]
+[ 73% 223/303 37.333 elapsed] //packages/modules/Virtualization/android/virtualizationservice:virtualizationservice strip virtualizationservice [apex10000_p]
+[ 73% 224/303 37.338 elapsed] Install: out-iso-pkvm/target/product/pd2508/apex/com.android.virt/bin/virtualizationservice
+[ 74% 225/303 38.826 elapsed] //packages/modules/Virtualization/guest/microdroid_manager:microdroid_manager rustc src/main.rs
+[ 74% 226/303 39.053 elapsed] //packages/modules/Virtualization/guest/microdroid_manager:microdroid_manager strip microdroid_manager
+[ 74% 227/303 39.474 elapsed] //packages/modules/Virtualization/build/microdroid:microdroid Assemble filesystem staging dir microdroid [common]
+[ 75% 228/303 40.955 elapsed] //packages/modules/Virtualization/build/microdroid:microdroid Creating filesystem microdroid [common]
+[ 75% 229/303 41.080 elapsed] //packages/modules/Virtualization/build/microdroid:microdroid_vbmeta vbmeta microdroid_vbmeta [common]
+[ 75% 230/303 41.084 elapsed] Install: out-iso-pkvm/target/product/pd2508/apex/com.android.virt/etc/fs/microdroid_vbmeta.img
+[ 76% 231/303 41.340 elapsed] //packages/modules/Virtualization/build/microdroid:microdroid_super Creating microdroid_super
+[ 76% 232/303 41.372 elapsed] Install: out-iso-pkvm/target/product/pd2508/apex/com.android.virt/etc/fs/microdroid_super.img
+[ 76% 233/303 41.538 elapsed] //packages/modules/Virtualization/build/microdroid/initrd:microdroid_vbmeta_bootconfig_gen generate bootconfig_microdroid_vbmeta [common]
+[ 77% 234/303 41.562 elapsed] //packages/modules/Virtualization/build/microdroid/initrd:microdroid_initrd_normal_arm64 generate microdroid_initrd_normal_arm64 [common]
+[ 77% 235/303 41.568 elapsed] //packages/modules/Virtualization/build/microdroid/initrd:microdroid_gki-android15-6.6_initrd_debuggable_arm64 generate microdroid_gki-android15-6.6_initrd_debuggable_arm64 [common]
+[ 77% 236/303 41.568 elapsed] //packages/modules/Virtualization/build/microdroid/initrd:microdroid_gki-android16-6.12_initrd_normal_arm64 generate microdroid_gki-android16-6.12_initrd_normal_arm64 [common]
+[ 78% 237/303 41.568 elapsed] //packages/modules/Virtualization/build/microdroid/initrd:microdroid_gki-android16-6.12_initrd_debuggable_arm64 generate microdroid_gki-android16-6.12_initrd_debuggable_arm64 [common]
+[ 78% 238/303 41.568 elapsed] //packages/modules/Virtualization/build/microdroid/initrd:microdroid_gki-android15-6.6_initrd_normal_arm64 generate microdroid_gki-android15-6.6_initrd_normal_arm64 [common]
+[ 78% 239/303 41.569 elapsed] //packages/modules/Virtualization/build/microdroid/initrd:microdroid_initrd_debuggable_arm64 generate microdroid_initrd_debuggable_arm64 [common]
+[ 79% 240/303 41.570 elapsed] cp out-iso-pkvm/soong/.intermediates/packages/modules/Virtualization/build/microdroid/initrd/microdroid_initrd_normal/android_arm64_armv8-a/microdroid_initrd_normal.img
+[ 79% 241/303 41.571 elapsed] cp out-iso-pkvm/soong/.intermediates/packages/modules/Virtualization/build/microdroid/initrd/microdroid_gki-android15-6.6_initrd_debuggable/android_arm64_armv8-a/microdroid_gki-android15-6.6_initrd_debuggable.img
+[ 79% 242/303 41.572 elapsed] cp out-iso-pkvm/soong/.intermediates/packages/modules/Virtualization/build/microdroid/initrd/microdroid_gki-android16-6.12_initrd_normal/android_arm64_armv8-a/microdroid_gki-android16-6.12_initrd_normal.img
+[ 80% 243/303 41.572 elapsed] cp out-iso-pkvm/soong/.intermediates/packages/modules/Virtualization/build/microdroid/initrd/microdroid_gki-android16-6.12_initrd_debuggable/android_arm64_armv8-a/microdroid_gki-android16-6.12_initrd_debuggable.img
+[ 80% 244/303 41.572 elapsed] cp out-iso-pkvm/soong/.intermediates/packages/modules/Virtualization/build/microdroid/initrd/microdroid_gki-android15-6.6_initrd_normal/android_arm64_armv8-a/microdroid_gki-android15-6.6_initrd_normal.img
+[ 80% 245/303 41.573 elapsed] cp out-iso-pkvm/soong/.intermediates/packages/modules/Virtualization/build/microdroid/initrd/microdroid_initrd_debuggable/android_arm64_armv8-a/microdroid_initrd_debuggable.img
+[ 81% 246/303 41.574 elapsed] Install: out-iso-pkvm/target/product/pd2508/apex/com.android.virt/etc/microdroid_initrd_normal.img
+[ 81% 247/303 41.577 elapsed] Install: out-iso-pkvm/target/product/pd2508/apex/com.android.virt/etc/microdroid_initrd_debuggable.img
+[ 81% 248/303 41.667 elapsed] //packages/modules/Virtualization/build/microdroid:microdroid_gki-android16-6.12_initrd_debug_hashdesc avbGenVbmetaImage microdroid_gki-android16-6.12_initrd_debug_hashdesc
+[ 82% 249/303 41.667 elapsed] //packages/modules/Virtualization/build/microdroid:microdroid_gki-android15-6.6_initrd_debug_hashdesc avbGenVbmetaImage microdroid_gki-android15-6.6_initrd_debug_hashdesc
+[ 82% 250/303 41.667 elapsed] //packages/modules/Virtualization/build/microdroid:microdroid_gki-android16-6.12_initrd_normal_hashdesc avbGenVbmetaImage microdroid_gki-android16-6.12_initrd_normal_hashdesc
+[ 82% 251/303 41.667 elapsed] //packages/modules/Virtualization/build/microdroid:microdroid_gki-android15-6.6_initrd_normal_hashdesc avbGenVbmetaImage microdroid_gki-android15-6.6_initrd_normal_hashdesc
+[ 83% 252/303 41.667 elapsed] //packages/modules/Virtualization/build/microdroid:microdroid_initrd_debug_hashdesc avbGenVbmetaImage microdroid_initrd_debug_hashdesc
+[ 83% 253/303 41.672 elapsed] //packages/modules/Virtualization/build/microdroid:microdroid_initrd_normal_hashdesc avbGenVbmetaImage microdroid_initrd_normal_hashdesc
+[ 83% 254/303 41.856 elapsed] //packages/modules/Virtualization/build/microdroid:microdroid_kernel_signed avbAddHashFooter microdroid_kernel_signed
+[ 84% 255/303 41.866 elapsed] cp out-iso-pkvm/soong/.intermediates/packages/modules/Virtualization/build/microdroid/microdroid_kernel/android_arm64_armv8-a/microdroid_kernel
+[ 84% 256/303 41.880 elapsed] Install: out-iso-pkvm/target/product/pd2508/apex/com.android.virt/etc/fs/microdroid_kernel
+[ 84% 257/303 41.958 elapsed] //packages/modules/Virtualization/build/microdroid:microdroid_gki-android15-6.6_kernel_signed avbAddHashFooter microdroid_gki-android15-6.6_kernel_signed
+[ 85% 258/303 41.960 elapsed] //packages/modules/Virtualization/build/microdroid:microdroid_gki-android16-6.12_kernel_signed avbAddHashFooter microdroid_gki-android16-6.12_kernel_signed
+[ 85% 259/303 42.510 elapsed] //packages/modules/Virtualization/build/microdroid:microdroid_kernel_hashes_rs generate lib.rs
+[ 85% 260/303 42.513 elapsed] //packages/modules/Virtualization/build/microdroid:libmicrodroid_kernel_hashes cp out
+[ 86% 261/303 42.577 elapsed] //packages/modules/Virtualization/build/microdroid:libmicrodroid_kernel_hashes clippy lib.rs
+[ 86% 262/303 42.617 elapsed] //packages/modules/Virtualization/build/microdroid:libmicrodroid_kernel_hashes rustc lib.rs
+[ 86% 263/303 42.732 elapsed] Installed file list: out-iso-pkvm/target/product/pd2508/installed-files-system_ext.txt
+[ 87% 264/303 43.191 elapsed] //packages/modules/Virtualization/guest/service_vm/requests:libservice_vm_requests_nostd clippy src/lib.rs
+[ 87% 265/303 47.776 elapsed] Construct recovery from boot
+[ 87% 266/303 50.121 elapsed] Target vendor fs image: out-iso-pkvm/target/product/pd2508/vendor.img
+WARNING: out-iso-pkvm/target/product/pd2508/vendor.img approaching size limit (314572800 now; limit 314572800)
+[ 88% 267/303 50.918 elapsed] //packages/modules/Virtualization/android/virtmgr:virtmgr rustc src/main.rs [apex10000_p]
+[ 88% 268/303 51.327 elapsed] //packages/modules/Virtualization/android/virtmgr:virtmgr strip virtmgr [apex10000_p]
+[ 88% 269/303 51.333 elapsed] Install: out-iso-pkvm/target/product/pd2508/apex/com.android.virt/bin/virtmgr
+[ 89% 270/303 51.393 elapsed] //packages/modules/Virtualization/android/virtmgr:early_virtmgr rustc src/main.rs [apex10000_p]
+[ 89% 271/303 51.461 elapsed] //packages/modules/Virtualization/guest/service_vm/requests:libservice_vm_requests_nostd rustc src/lib.rs
+[ 89% 272/303 51.692 elapsed] //packages/modules/Virtualization/guest/service_vm:libservice_vm clippy src/main.rs
+[ 90% 273/303 51.769 elapsed] //packages/modules/Virtualization/android/virtmgr:early_virtmgr strip early_virtmgr [apex10000_p]
+[ 90% 274/303 51.775 elapsed] Install: out-iso-pkvm/target/product/pd2508/apex/com.android.virt/bin/early_virtmgr
+[ 90% 275/303 54.658 elapsed] //packages/modules/Virtualization/guest/service_vm:libservice_vm rustc src/main.rs
+[ 91% 276/303 59.328 elapsed] //packages/modules/Virtualization/guest/service_vm:service_vm_elf rustc generated_rust_staticlib/librustlibs.rs
+[ 91% 277/303 59.458 elapsed] //packages/modules/Virtualization/guest/service_vm:service_vm_elf link service_vm
+[ 91% 278/303 59.561 elapsed] //packages/modules/Virtualization/guest/service_vm:service_vm_elf strip service_vm
+[ 92% 279/303 59.565 elapsed] //packages/modules/Virtualization/guest/service_vm:service_vm_unsigned raw binary service_vm_unsigned.bin
+[ 92% 280/303 59.686 elapsed] //packages/modules/Virtualization/guest/service_vm:service_vm_signed avbAddHashFooter service_vm_signed
+[ 92% 281/303 59.689 elapsed] cp out-iso-pkvm/soong/.intermediates/packages/modules/Virtualization/guest/service_vm/service_vm_bin/android_arm64_armv8-a/service_vm.bin
+[ 93% 282/303 59.693 elapsed] Install: out-iso-pkvm/target/product/pd2508/apex/com.android.virt/etc/service_vm.bin
+[ 93% 283/303 75.506 elapsed] Target system_ext fs image: out-iso-pkvm/target/product/pd2508/system_ext.img
+[ 93% 284/303 234.724 elapsed] //external/crosvm:crosvm rustc src/main.rs [apex10000_p]
+[ 94% 285/303 236.236 elapsed] //external/crosvm:crosvm strip crosvm [apex10000_p]
+[ 94% 286/303 236.249 elapsed] Install: out-iso-pkvm/target/product/pd2508/apex/com.android.virt/bin/crosvm
+[ 94% 287/303 236.253 elapsed] Install: out-iso-pkvm/target/product/pd2508/system/framework/oat/arm64/apex@com.android.virt@javalib@service-virtualization.jar@classes.vdex
+[ 95% 288/303 236.253 elapsed] Install: out-iso-pkvm/target/product/pd2508/system/framework/oat/arm64/apex@com.android.virt@javalib@service-virtualization.jar@classes.odex
+[ 95% 289/303 236.334 elapsed] build 'out-iso-pkvm/target/product/pd2508/system/framework/oat/arm64/apex@com.android.virt@javalib@service-virtualization.jar@classes.vdex.fsv_meta'
+[ 95% 290/303 236.335 elapsed] build 'out-iso-pkvm/target/product/pd2508/system/framework/oat/arm64/apex@com.android.virt@javalib@service-virtualization.jar@classes.odex.fsv_meta'
+[ 96% 291/303 238.009 elapsed] build out-iso-pkvm/target/product/pd2508/system/etc/security/fsverity/BuildManifest.apk
+[ 96% 292/303 238.165 elapsed] //packages/modules/Virtualization/build/apex:com.android.virt apex [common]
+[ 96% 293/303 238.291 elapsed] run apex_linkerconfig_validation
+[ 97% 294/303 239.002 elapsed] run host_apex_verifier
+[ 97% 295/303 239.101 elapsed] //packages/modules/Virtualization/build/apex:com.android.virt signapk [common]
+[ 97% 296/303 239.117 elapsed] run apex_elf_checker --unwanted
+[ 98% 297/303 239.161 elapsed] Install: out-iso-pkvm/target/product/pd2508/system/apex/com.android.virt.apex
+[ 98% 298/303 239.650 elapsed] Creating linker config: out-iso-pkvm/target/product/pd2508/system/etc/linker.config.pb
+[ 98% 299/303 239.901 elapsed] run apex_sepolicy_tests
+[ 99% 300/303 242.413 elapsed] Installed file list: out-iso-pkvm/target/product/pd2508/installed-files.txt
+[ 99% 301/303 295.396 elapsed] Target system fs image: out-iso-pkvm/target/product/pd2508/obj/PACKAGING/system_intermediates/system.img
+[ 99% 302/303 298.753 elapsed] Install system fs image: out-iso-pkvm/target/product/pd2508/system.img
+[100% 303/303 310.158 elapsed] Target super fs image for debug: out-iso-pkvm/target/product/pd2508/super.img
+2026-12-08 12:09:02 - build_super_image.py - INFO    : Building super image from info dict...
+2026-12-08 12:09:02 - common.py - INFO    :   Running: "/data3/ago/kylin100/out-iso-pkvm/host/linux-x86/bin/lpmake --metadata-size 65536 --super-name super --metadata-slots 3 --virtual-ab --device super:12884901888 --group pd2508_dynamic_partitions_a:12880707584 --group pd2508_dynamic_partitions_b:12880707584 --partition system_a:readonly:4729929728:pd2508_dynamic_partitions_a --image system_a=out-iso-pkvm/target/product/pd2508/system.img --partition system_b:readonly:0:pd2508_dynamic_partitions_b --partition system_ext_a:readonly:2782294016:pd2508_dynamic_partitions_a --image system_ext_a=out-iso-pkvm/target/product/pd2508/system_ext.img --partition system_ext_b:readonly:0:pd2508_dynamic_partitions_b --partition product_a:readonly:272830464:pd2508_dynamic_partitions_a --image product_a=out-iso-pkvm/target/product/pd2508/product.img --partition product_b:readonly:0:pd2508_dynamic_partitions_b --partition vendor_a:readonly:314572800:pd2508_dynamic_partitions_a --image vendor_a=out-iso-pkvm/target/product/pd2508/vendor.img --partition vendor_b:readonly:0:pd2508_dynamic_partitions_b --partition odm_a:readonly:999424:pd2508_dynamic_partitions_a --image odm_a=out-iso-pkvm/target/product/pd2508/odm.img --partition odm_b:readonly:0:pd2508_dynamic_partitions_b --partition system_dlkm_a:readonly:348160:pd2508_dynamic_partitions_a --image system_dlkm_a=out-iso-pkvm/target/product/pd2508/system_dlkm.img --partition system_dlkm_b:readonly:0:pd2508_dynamic_partitions_b --partition vendor_dlkm_a:readonly:348160:pd2508_dynamic_partitions_a --image vendor_dlkm_a=out-iso-pkvm/target/product/pd2508/vendor_dlkm.img --partition vendor_dlkm_b:readonly:0:pd2508_dynamic_partitions_b --output out-iso-pkvm/target/product/pd2508/super.img"
+2026-12-08 12:09:13 - common.py - INFO    : Invalid sparse file format at header magic
+Invalid sparse file format at header magic
+Invalid sparse file format at header magic
+Invalid sparse file format at header magic
+Invalid sparse file format at header magic
+Invalid sparse file format at header magic
+Invalid sparse file format at header magic
+2026-12-08 12:09:13 - build_super_image.py - INFO    : Done writing image out-iso-pkvm/target/product/pd2508/super.img
+
+#### build completed successfully (05:11 (mm:ss)) ####
+
+2026-12-08T20:09:15+08:00
+2026-12-08T20:09:15+08:00

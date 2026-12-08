@@ -1,0 +1,8 @@
+2026-12-08T21:14:01+08:00
+V10 crosvm PID 6650
+{"status":"READY","updateStatus":"IDLE","version":"seed"}
+{"status":"READY","updateStatus":"CHECKING","version":"seed"}
+{"status":"READY","updateStatus":"CHECKING","version":"seed"}
+{"status":"READY","updateStatus":"CHECKING","version":"seed"}
+{"status":"READY","updateStatus":"FAILED","version":"seed","error":"MISSING_RELEASE"}
+2026-12-08T21:14:04+08:00

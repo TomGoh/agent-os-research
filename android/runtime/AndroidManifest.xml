@@ -5,8 +5,7 @@
         android:name="com.kylinos.agentos.permission.CONTROL_RUNTIME"
         android:protectionLevel="signature" />
     <uses-permission android:name="com.kylinos.xkernelvm.permission.CONTROL_VM" />
-    <uses-permission android:name="android.permission.TETHER_PRIVILEGED" />
-    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+    <uses-permission android:name="android.permission.INTERNET" />
     <queries>
         <package android:name="com.kylinos.agentos" />
     </queries>

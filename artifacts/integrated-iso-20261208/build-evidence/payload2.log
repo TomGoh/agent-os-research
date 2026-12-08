@@ -1,0 +1,24 @@
+/data3/ago/xkernel-dsh-npvm-20261208/kernel-src/target/xkmake/kplat-aarch64/release/kernel.bin: OK
+/data3/ago/xkernel-dsh-npvm-20261208/rootfs/xkernel-rootfs-dsh-glibc-aarch64.img: OK
+e2fsck 1.46.5 (30-Dec-2021)
+Pass 1: Checking inodes, blocks, and sizes
+Pass 2: Checking directory structure
+Pass 3: Checking directory connectivity
+Pass 4: Checking reference counts
+Pass 5: Checking group summary information
+xkernel-rootfs: 77592/188416 files (0.1% non-contiguous), 475382/748170 blocks
+tune2fs 1.46.5 (30-Dec-2021)
+Setting reserved blocks percentage to 1% (7481 blocks)
+debugfs 1.46.5 (30-Dec-2021)
+debugfs 1.46.5 (30-Dec-2021)
+e2fsck 1.46.5 (30-Dec-2021)
+Pass 1: Checking inodes, blocks, and sizes
+Pass 2: Checking directory structure
+Pass 3: Checking directory connectivity
+Pass 4: Checking reference counts
+Pass 5: Checking group summary information
+xkernel-rootfs: 77600/188416 files (0.1% non-contiguous), 475552/748170 blocks
+Reserved block count:     7481
+Free blocks:              272618
+Block size:               4096
+/data3/ago/agent-os-integrated-20261208/payload/dsh/SHA256SUMS

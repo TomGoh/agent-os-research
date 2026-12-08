@@ -1,0 +1,13 @@
+2026-12-08T21:13:13+08:00
+state=READY seq=4 op=1 instance=1 cid=2050 reclaim_confirmed=false protected=false without_firmware=false dice=false memory_mib=2048 cpus=2 readiness=true via_avf=true uptime=37s reason="" last_exit="" session=c145073e-612d-4609-8d4e-89bc78ba05b6/6084/774572
+udhcpc: started, v1.38.0
+udhcpc: broadcasting discover
+udhcpc: broadcasting select for 10.181.99.12, server 10.181.99.162
+udhcpc: lease of 10.181.99.12 obtained from 10.181.99.162, lease time 3600
+AGENT_OS_GUEST_IPV4=10.181.99.12
+AGENT_OS_GUEST_READY
+panic=-1 console=ttyS0 loglevel=warn
+tap-fd=35,mac=02:00:00:00:08:02
+ac9696a379261e69c63205d61c6aabf201be5e2e286a6bf5bc320a0f9d533d95  /proc/6099/exe
+com.kylinos.agentos/.MainActivity
+com.kylinos.agentos.DshWebView{d9340ff VFEDHVC..

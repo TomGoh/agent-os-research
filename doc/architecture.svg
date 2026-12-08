@@ -1,0 +1,83 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1240" height="706" viewBox="0 0 1240 706" role="img" aria-labelledby="title desc">
+  <title id="title">Agent OS 在麒麟 100 上的系统结构</title>
+  <desc id="desc">Android 上的 Agent OS WebView 经本机运行时、虚拟机服务和实例 vsock 进入 x-kernel 中的 DSH。AVF 使用冻结的 crosvm 和 Host 内核，在 XHyper 上启动非保护 Guest。</desc>
+  <defs>
+    <style>
+      text { font-family: "Noto Sans CJK SC", "Microsoft YaHei", "PingFang SC", sans-serif; fill: #17283f; }
+      .title { font-size: 29px; font-weight: 700; }
+      .subtitle { font-size: 16px; fill: #475972; }
+      .section { font-size: 19px; font-weight: 700; }
+      .name { font-size: 18px; font-weight: 700; }
+      .detail { font-size: 15px; fill: #354963; }
+      .edge { font-size: 14px; fill: #275c66; }
+      .arrow { fill: none; stroke: #27616d; stroke-width: 2; marker-end: url(#arrow); }
+      .purple { stroke: #6853a0; marker-end: url(#purple); }
+      .purple-text { fill: #564186; }
+    </style>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" fill="#27616d"/></marker>
+    <marker id="purple" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" fill="#6853a0"/></marker>
+  </defs>
+  <rect width="1240" height="706" rx="22" fill="#f7f9fc"/>
+  <text x="38" y="56" class="title">Agent OS 在麒麟 100 上的系统结构</text>
+  <text x="40" y="86" class="subtitle">Agent OS 提供 Android 界面，x-kernel Guest 运行 DSH 服务和工具。</text>
+
+  <rect x="36" y="111" width="1168" height="229" rx="16" fill="#eaf5f6" stroke="#b2ced3"/>
+  <text x="62" y="150" class="section">Android Host · pd2508-bp4a-userdebug</text>
+  <g fill="#ffffff" stroke="#b2ced3">
+    <rect x="62" y="173" width="210" height="111" rx="10"/>
+    <rect x="336" y="173" width="222" height="111" rx="10"/>
+    <rect x="622" y="173" width="246" height="111" rx="10"/>
+    <rect x="932" y="173" width="246" height="111" rx="10"/>
+  </g>
+  <text x="80" y="204" class="name">Agent OS App</text>
+  <text x="80" y="232" class="detail">启动、停止、更新</text>
+  <text x="80" y="257" class="detail">WebView 展示 DSH</text>
+  <text x="354" y="204" class="name">AgentOsRuntime</text>
+  <text x="354" y="232" class="detail">签名校验和本地网页中继</text>
+  <text x="354" y="257" class="detail">127.0.0.1:13080</text>
+  <text x="640" y="204" class="name">xkernel_vm_service</text>
+  <text x="640" y="232" class="detail">持有 VM 实例和可写根盘</text>
+  <text x="640" y="257" class="detail">为当前实例提供 vsock FD</text>
+  <text x="950" y="204" class="name">AVF / crosvm</text>
+  <text x="950" y="232" class="detail">启动并管理虚拟设备</text>
+  <text x="950" y="257" class="detail">使用冻结的 XHyper Host 驱动</text>
+  <path class="arrow" d="M273 226H334"/>
+  <path class="arrow" d="M559 226H620"/>
+  <path class="arrow" d="M869 226H930"/>
+  <text x="304" y="213" class="edge" text-anchor="middle">Binder</text>
+  <text x="590" y="213" class="edge" text-anchor="middle">Binder</text>
+  <text x="900" y="213" class="edge" text-anchor="middle">创建</text>
+  <path class="arrow purple" d="M166 284V310H447V285"/>
+  <text x="186" y="327" class="edge purple-text">本机 HTTP / WebSocket</text>
+
+  <rect x="36" y="410" width="1168" height="215" rx="16" fill="#f2eef9" stroke="#c9bce0"/>
+  <text x="62" y="449" class="section">x-kernel Guest · ARM64 · 非保护虚拟机</text>
+  <g fill="#ffffff" stroke="#c9bce0">
+    <rect x="62" y="473" width="220" height="115" rx="10"/>
+    <rect x="342" y="473" width="222" height="115" rx="10"/>
+    <rect x="624" y="473" width="246" height="115" rx="10"/>
+    <rect x="932" y="473" width="246" height="115" rx="10"/>
+  </g>
+  <text x="80" y="505" class="name">可写 ext4 根盘</text>
+  <text x="80" y="533" class="detail">会话、工作区和配置</text>
+  <text x="80" y="558" class="detail">DSH 安装版本</text>
+  <text x="360" y="505" class="name">DSH Web / Node.js</text>
+  <text x="360" y="533" class="detail">提供网页和 Agent 功能</text>
+  <text x="360" y="558" class="detail">Guest 127.0.0.1:3090</text>
+  <text x="642" y="505" class="name">Guest vsock 中继</text>
+  <text x="642" y="533" class="detail">3091 · 网页和流式输出</text>
+  <text x="642" y="558" class="detail">3092 · 状态、入口与更新</text>
+  <text x="950" y="505" class="name">虚拟机资源</text>
+  <text x="950" y="533" class="detail">2 vCPU · 2 GiB · 大页</text>
+  <text x="950" y="558" class="detail">virtio-net / 块设备</text>
+  <path class="arrow purple" d="M515 285V376H745V470" stroke-dasharray="7 5"/>
+  <text x="551" y="364" class="edge purple-text">当前实例 vsock</text>
+  <path class="arrow" d="M1055 284V470"/>
+  <text x="1040" y="380" class="edge" text-anchor="end">创建 Guest 和设备</text>
+  <path class="arrow purple" d="M623 537H566"/>
+  <path class="arrow" d="M341 537H284"/>
+  <text x="312" y="523" class="edge" text-anchor="middle">读写</text>
+
+  <rect x="36" y="648" width="1168" height="38" rx="10" fill="#253b54"/>
+  <text x="620" y="672" fill="#ffffff" style="fill:#ffffff;font-size:16px" text-anchor="middle">底层复用冻结的 XHyper 启动组、Host 内核及 crosvm 二进制</text>
+</svg>

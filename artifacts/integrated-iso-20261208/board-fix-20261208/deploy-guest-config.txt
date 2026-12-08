@@ -1,0 +1,18 @@
+/home/haoze/Kylin/agent-os/android/product/xkernel_vm.json: 1 file pushed, 0 skipped. 8.0 MB/s (731 bytes in 0.000s)
+2026-12-08T21:12:35+08:00
+Config SHA-256 before 0b66ab819ac1eed579d35785f3ac5987c8a12c9c3b31a70853490e0efb53fa36
+Instance disk before 66342:22020624
+state=RUNNING_NOT_READY seq=11 op=3 instance=2 cid=2049 reclaim_confirmed=false protected=false without_firmware=false dice=false memory_mib=2048 cpus=2 readiness=true via_avf=true uptime=170s reason="the readiness handshake timed out" last_exit="stopped on request" session=c145073e-612d-4609-8d4e-89bc78ba05b6/2306/51836
+operation=4
+state=STOPPING seq=12 op=4 instance=2 cid=2049 reclaim_confirmed=false protected=false without_firmware=false dice=false memory_mib=2048 cpus=2 readiness=true via_avf=true uptime=170s reason="the readiness handshake timed out" last_exit="stopped on request" session=c145073e-612d-4609-8d4e-89bc78ba05b6/2306/51836
+state=STOPPING seq=13 op=4 instance=2 cid=-1 reclaim_confirmed=false protected=false without_firmware=false dice=false memory_mib=2048 cpus=2 readiness=true via_avf=true reason="the readiness handshake timed out" last_exit="stopped on request" session=c145073e-612d-4609-8d4e-89bc78ba05b6/2306/51836
+state=STOPPING seq=14 op=4 instance=2 cid=-1 reclaim_confirmed=true protected=false without_firmware=false dice=false memory_mib=2048 cpus=2 readiness=true via_avf=true reason="the readiness handshake timed out" last_exit="stopped on request" session=c145073e-612d-4609-8d4e-89bc78ba05b6/2306/51836
+state=STOPPED seq=15 op=4 instance=2 cid=-1 reclaim_confirmed=true protected=false without_firmware=false dice=false memory_mib=2048 cpus=2 readiness=true via_avf=true reason="" last_exit="stopped on request" session=c145073e-612d-4609-8d4e-89bc78ba05b6/2306/51836
+Config SHA-256 after 49ef4654e6fb47d78218c3fc5e3b20b5222866a5124f01f4afd808021ed50d6b
+state=STOPPED seq=1 op=0 instance=0 cid=-1 reclaim_confirmed=true protected=false without_firmware=false dice=false memory_mib=2048 cpus=2 readiness=true via_avf=true reason="" last_exit="" session=c145073e-612d-4609-8d4e-89bc78ba05b6/6084/774572
+operation=1
+state=STARTING seq=2 op=1 instance=1 cid=-1 reclaim_confirmed=false protected=false without_firmware=false dice=false memory_mib=2048 cpus=2 readiness=true via_avf=true reason="" last_exit="" session=c145073e-612d-4609-8d4e-89bc78ba05b6/6084/774572
+state=RUNNING_NOT_READY seq=3 op=1 instance=1 cid=2050 reclaim_confirmed=false protected=false without_firmware=false dice=false memory_mib=2048 cpus=2 readiness=true via_avf=true uptime=0s reason="" last_exit="" session=c145073e-612d-4609-8d4e-89bc78ba05b6/6084/774572
+Instance disk after 66342:22020624
+Android boot id c145073e-612d-4609-8d4e-89bc78ba05b6
+2026-12-08T21:12:35+08:00

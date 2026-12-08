@@ -1,0 +1,722 @@
+diff --git a/android/virtmgr/src/crosvm.rs b/android/virtmgr/src/crosvm.rs
+index 48ea5f3d4..f6b66109c 100644
+--- a/android/virtmgr/src/crosvm.rs
++++ b/android/virtmgr/src/crosvm.rs
+@@ -1208,7 +1208,11 @@ impl CrosvmCommand {
+             }
+ 
+             let tap_fd = {
+-                let iface_suffix = std::process::id().to_string();
++                // Use the VM's CID rather than this process's PID as the interface name
++                // suffix: PIDs can be reused across VM lifetimes (e.g. after virtmgr restarts),
++                // which could otherwise cause a new VM to unexpectedly attach to a stale TAP
++                // interface name still tracked by a previous VM.
++                let iface_suffix = context.cid.to_string();
+                 let pfd = virtualmachine::global_service()
+                     .unwrap()
+                     .createTapInterface(&iface_suffix)
+diff --git a/android/virtualizationservice/aidl/android/system/virtualizationservice_internal/IVmnic.aidl b/android/virtualizationservice/aidl/android/system/virtualizationservice_internal/IVmnic.aidl
+index e3cc73a92..7a36e1708 100644
+--- a/android/virtualizationservice/aidl/android/system/virtualizationservice_internal/IVmnic.aidl
++++ b/android/virtualizationservice/aidl/android/system/virtualizationservice_internal/IVmnic.aidl
+@@ -28,4 +28,33 @@ interface IVmnic {
+      * @param file descriptor of the TAP network interface.
+      */
+     void deleteTapInterface(in ParcelFileDescriptor tapFd);
++
++    /**
++     * Create a Linux bridge network interface, used to aggregate multiple per-VM TAP
++     * interfaces so that they can share a single Tethering downstream. Idempotent: if the
++     * bridge already exists, this call succeeds without side effects.
++     * @param bridgeName name of the bridge interface, e.g. "avf_br0".
++     */
++    void createBridge(String bridgeName);
++
++    /**
++     * Delete a bridge network interface previously created by createBridge().
++     * The caller must ensure that no TAP interface is still attached to the bridge.
++     * @param bridgeName name of the bridge interface to delete.
++     */
++    void deleteBridge(String bridgeName);
++
++    /**
++     * Attach a TAP interface (identified by its file descriptor) to a bridge.
++     * @param bridgeName name of the bridge interface.
++     * @param tapFd file descriptor of the TAP network interface to attach.
++     */
++    void addTapToBridge(String bridgeName, in ParcelFileDescriptor tapFd);
++
++    /**
++     * Detach a TAP interface (identified by its file descriptor) from a bridge.
++     * @param bridgeName name of the bridge interface.
++     * @param tapFd file descriptor of the TAP network interface to detach.
++     */
++    void removeTapFromBridge(String bridgeName, in ParcelFileDescriptor tapFd);
+ }
+diff --git a/android/virtualizationservice/aidl/android/system/vmtethering/IVmTethering.aidl b/android/virtualizationservice/aidl/android/system/vmtethering/IVmTethering.aidl
+index 0743ffa11..a80465148 100644
+--- a/android/virtualizationservice/aidl/android/system/vmtethering/IVmTethering.aidl
++++ b/android/virtualizationservice/aidl/android/system/vmtethering/IVmTethering.aidl
+@@ -19,11 +19,16 @@ package android.system.vmtethering;
+ interface IVmTethering {
+     /**
+      * Start VM tethering to provide external network to VM.
++     * @param downstreamIface name of the downstream network interface to tether, e.g. the
++     *        bridge interface aggregating per-VM TAP interfaces.
+      */
+-    void enableVmTethering();
++    void enableVmTethering(String downstreamIface);
+ 
+     /**
+      * Terminate VM tethering that providing external network to VM.
++     * @param downstreamIface name of the downstream network interface passed to
++     *        enableVmTethering(). Callers are responsible for reference-counting so that this
++     *        is only invoked once no VM still depends on the downstream interface.
+      */
+-    void disableVmTethering();
++    void disableVmTethering(String downstreamIface);
+ }
+diff --git a/android/virtualizationservice/src/aidl.rs b/android/virtualizationservice/src/aidl.rs
+index c1bd70d15..0dee7d59f 100644
+--- a/android/virtualizationservice/src/aidl.rs
++++ b/android/virtualizationservice/src/aidl.rs
+@@ -22,6 +22,7 @@ use crate::atom::{
+ use crate::maintenance;
+ use crate::remote_provisioning;
+ use crate::rkpvm::{generate_ecdsa_p256_key_pair, request_attestation};
++use crate::vm_network;
+ use crate::{get_calling_pid, get_calling_uid, REMOTELY_PROVISIONED_COMPONENT_SERVICE_NAME};
+ use android_os_permissions_aidl::aidl::android::os::IPermissionController;
+ use android_system_virtualizationcommon::aidl::android::system::virtualizationcommon;
+@@ -102,6 +103,13 @@ const SYSPROP_LAST_CID: &str = "virtualizationservice.state.last_cid";
+ 
+ const CHUNK_RECV_MAX_LEN: usize = 1024;
+ 
++/// TAP interface suffix used when the shared bridge is disabled. All VMs then share this single
++/// interface, so only one of them can have network access at a time.
++const LEGACY_TAP_SUFFIX: &str = "fixed";
++/// Interface name `vmnic` derives from `LEGACY_TAP_SUFFIX`, used as the Tethering downstream when
++/// the shared bridge is disabled.
++const LEGACY_TAP_IFACE: &str = "avf_tap_fixed";
++
+ /// The fake certificate is used for testing only when a client VM requests attestation in test
+ /// mode, it is a single certificate extracted on an unregistered device for testing.
+ /// Here is the snapshot of the certificate:
+@@ -717,7 +725,7 @@ impl IVirtualizationServiceInternal for VirtualizationServiceInternal {
+         Ok(())
+     }
+ 
+-    fn createTapInterface(&self, _iface_name_suffix: &str) -> binder::Result<ParcelFileDescriptor> {
++    fn createTapInterface(&self, iface_name_suffix: &str) -> binder::Result<ParcelFileDescriptor> {
+         check_internet_permission()?;
+         check_use_custom_virtual_machine()?;
+         if !cfg!(network) {
+@@ -727,16 +735,23 @@ impl IVirtualizationServiceInternal for VirtualizationServiceInternal {
+             ))
+             .with_log();
+         }
+-        // TODO(340377643): Use iface_name_suffix after introducing bridge interface, not fixed
+-        // value.
+-        let tap_fd = NETWORK_SERVICE.createTapInterface("fixed")?;
+-
+-        // TODO(340377643): Due to lack of implementation of creating bridge interface, tethering is
+-        // enabled for TAP interface instead of bridge interface. After introducing creation of
+-        // bridge interface in AVF, we should modify it.
+-        TETHERING_SERVICE.enableVmTethering()?;
+ 
+-        Ok(tap_fd)
++        if cfg!(vm_bridge_network) {
++            // Every VM gets its own TAP interface (named after `iface_name_suffix`), but all TAP
++            // interfaces are joined to a single shared bridge; only the bridge is registered as a
++            // Tethering downstream. See vm_network.rs for details.
++            vm_network::create_tap_and_join_bridge(
++                &NETWORK_SERVICE,
++                &TETHERING_SERVICE,
++                iface_name_suffix,
++            )
++            .with_log()
++            .or_service_specific_exception(-1)
++        } else {
++            let tap_fd = NETWORK_SERVICE.createTapInterface(LEGACY_TAP_SUFFIX)?;
++            TETHERING_SERVICE.enableVmTethering(LEGACY_TAP_IFACE)?;
++            Ok(tap_fd)
++        }
+     }
+ 
+     fn deleteTapInterface(&self, tap_fd: &ParcelFileDescriptor) -> binder::Result<()> {
+@@ -750,10 +765,14 @@ impl IVirtualizationServiceInternal for VirtualizationServiceInternal {
+             .with_log();
+         }
+ 
+-        // TODO(340377643): Disabling tethering should be for bridge interface, not TAP interface.
+-        TETHERING_SERVICE.disableVmTethering()?;
+-
+-        NETWORK_SERVICE.deleteTapInterface(tap_fd)
++        if cfg!(vm_bridge_network) {
++            vm_network::delete_tap_and_leave_bridge(&NETWORK_SERVICE, &TETHERING_SERVICE, tap_fd)
++                .with_log()
++                .or_service_specific_exception(-1)
++        } else {
++            TETHERING_SERVICE.disableVmTethering(LEGACY_TAP_IFACE)?;
++            NETWORK_SERVICE.deleteTapInterface(tap_fd)
++        }
+     }
+ 
+     fn claimSecretkeeperEntry(&self, id: &[u8; 64]) -> binder::Result<()> {
+diff --git a/android/virtualizationservice/src/main.rs b/android/virtualizationservice/src/main.rs
+index 98a7ffb8d..415539ae0 100644
+--- a/android/virtualizationservice/src/main.rs
++++ b/android/virtualizationservice/src/main.rs
+@@ -19,6 +19,7 @@ mod atom;
+ mod maintenance;
+ mod remote_provisioning;
+ mod rkpvm;
++mod vm_network;
+ 
+ use crate::aidl::{
+     is_remote_provisioning_hal_declared, remove_temporary_dir, VirtualizationServiceInternal,
+diff --git a/android/virtualizationservice/src/vm_network.rs b/android/virtualizationservice/src/vm_network.rs
+new file mode 100644
+index 000000000..78fd2b586
+--- /dev/null
++++ b/android/virtualizationservice/src/vm_network.rs
+@@ -0,0 +1,124 @@
++// Copyright 2026, The Android Open Source Project
++//
++// Licensed under the Apache License, Version 2.0 (the "License");
++// you may not use this file except in compliance with the License.
++// You may obtain a copy of the License at
++//
++//     http://www.apache.org/licenses/LICENSE-2.0
++//
++// Unless required by applicable law or agreed to in writing, software
++// distributed under the License is distributed on an "AS IS" BASIS,
++// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
++// See the License for the specific language governing permissions and
++// limitations under the License.
++
++//! Orchestration of the shared bridge interface used to give multiple VMs concurrent access
++//! to the network.
++//!
++//! Every VM that requests network access gets its own TAP interface (see `vmnic`'s
++//! `IVmnic::createTapInterface`), but all such TAP interfaces are joined to a single Linux
++//! bridge (`BRIDGE_NAME`). Only the bridge itself is registered as a Tethering downstream, so
++//! that:
++//!   - VMs share one NAT/Tethering session instead of each trying to claim the (single) virtual
++//!     downstream slot.
++//!   - The bridge - and tethering on it - is only created when the first VM requests network
++//!     access, and only torn down after the last VM using it has released it.
++
++use android_system_virtualizationservice_internal::aidl::android::system::virtualizationservice_internal::IVmnic::IVmnic;
++use android_system_vmtethering::aidl::android::system::vmtethering::IVmTethering::IVmTethering;
++use anyhow::{Context, Result};
++use binder::{ParcelFileDescriptor, Strong};
++use log::{info, warn};
++use std::sync::{LazyLock, Mutex};
++
++/// Name of the Linux bridge aggregating all AVF VM TAP interfaces.
++pub const BRIDGE_NAME: &str = "avf_br0";
++
++/// Number of VMs currently attached to the bridge. While this is greater than zero, the bridge
++/// exists and Tethering is enabled on it.
++static BRIDGE_REF_COUNT: LazyLock<Mutex<u32>> = LazyLock::new(|| Mutex::new(0));
++
++/// Creates the shared bridge and enables Tethering on it if this is the first VM requesting
++/// network access, creates a dedicated TAP interface for the caller, and joins it to the
++/// bridge.
++pub fn create_tap_and_join_bridge(
++    network_service: &Strong<dyn IVmnic>,
++    tethering_service: &Strong<dyn IVmTethering>,
++    iface_name_suffix: &str,
++) -> Result<ParcelFileDescriptor> {
++    let mut ref_count = BRIDGE_REF_COUNT.lock().unwrap();
++
++    if *ref_count == 0 {
++        network_service.createBridge(BRIDGE_NAME).context("Failed to create bridge interface")?;
++        if let Err(e) = tethering_service.enableVmTethering(BRIDGE_NAME) {
++            let _ = network_service.deleteBridge(BRIDGE_NAME);
++            return Err(e).context("Failed to enable tethering on bridge interface");
++        }
++        info!("Bridge {BRIDGE_NAME} created and tethering enabled (first VM)");
++    }
++
++    let tap_fd = match network_service
++        .createTapInterface(iface_name_suffix)
++        .context("Failed to create TAP interface")
++    {
++        Ok(tap_fd) => tap_fd,
++        Err(e) => {
++            if *ref_count == 0 {
++                teardown_bridge(network_service, tethering_service);
++            }
++            return Err(e);
++        }
++    };
++
++    if let Err(e) = network_service
++        .addTapToBridge(BRIDGE_NAME, &tap_fd)
++        .context("Failed to add TAP interface to bridge")
++    {
++        // Roll back so a failed VM doesn't leave a half-configured TAP/bridge/tethering
++        // session behind for other VMs.
++        let _ = network_service.deleteTapInterface(&tap_fd);
++        if *ref_count == 0 {
++            teardown_bridge(network_service, tethering_service);
++        }
++        return Err(e);
++    }
++
++    *ref_count += 1;
++    info!("VM network ready: suffix={iface_name_suffix}, bridge_ref_count={ref_count}");
++    Ok(tap_fd)
++}
++
++/// Removes the caller's TAP interface from the bridge and deletes it. Once the last VM using
++/// the bridge has released it, disables Tethering and tears the bridge down.
++pub fn delete_tap_and_leave_bridge(
++    network_service: &Strong<dyn IVmnic>,
++    tethering_service: &Strong<dyn IVmTethering>,
++    tap_fd: &ParcelFileDescriptor,
++) -> Result<()> {
++    let mut ref_count = BRIDGE_REF_COUNT.lock().unwrap();
++
++    if let Err(e) = network_service.removeTapFromBridge(BRIDGE_NAME, tap_fd) {
++        warn!("Failed to remove TAP interface from bridge {BRIDGE_NAME}: {e:?}");
++    }
++    network_service.deleteTapInterface(tap_fd).context("Failed to delete TAP interface")?;
++
++    *ref_count = ref_count.saturating_sub(1);
++    info!("VM network released: bridge_ref_count={ref_count}");
++    if *ref_count == 0 {
++        teardown_bridge(network_service, tethering_service);
++    }
++    Ok(())
++}
++
++fn teardown_bridge(
++    network_service: &Strong<dyn IVmnic>,
++    tethering_service: &Strong<dyn IVmTethering>,
++) {
++    if let Err(e) = tethering_service.disableVmTethering(BRIDGE_NAME) {
++        warn!("Failed to disable tethering on bridge interface {BRIDGE_NAME}: {e:?}");
++    }
++    if let Err(e) = network_service.deleteBridge(BRIDGE_NAME) {
++        warn!("Failed to delete bridge interface {BRIDGE_NAME}: {e:?}");
++    }
++    info!("Bridge {BRIDGE_NAME} torn down (last VM left)");
++}
+diff --git a/android/virtualizationservice/vmnic/src/aidl.rs b/android/virtualizationservice/vmnic/src/aidl.rs
+index 03819b819..2abdbd076 100644
+--- a/android/virtualizationservice/vmnic/src/aidl.rs
++++ b/android/virtualizationservice/vmnic/src/aidl.rs
+@@ -14,6 +14,7 @@
+ 
+ //! Implementation of the AIDL interface of Vmnic.
+ 
++use crate::bridge;
+ use anyhow::{anyhow, Context, Result};
+ use android_system_virtualizationservice_internal::aidl::android::system::virtualizationservice_internal::IVmnic::IVmnic;
+ use binder::{self, Interface, IntoBinderResult, ParcelFileDescriptor};
+@@ -134,4 +135,50 @@ impl IVmnic for Vmnic {
+         info!("Deleted TAP network interface: {ifname:#?}");
+         Ok(())
+     }
++
++    fn createBridge(&self, bridge_name: &str) -> binder::Result<()> {
++        bridge::create_bridge(bridge_name)
++            .context(format!("Failed to create bridge interface: {bridge_name}"))
++            .or_service_specific_exception(-1)?;
++        info!("Created bridge network interface: {bridge_name}");
++        Ok(())
++    }
++
++    fn deleteBridge(&self, bridge_name: &str) -> binder::Result<()> {
++        bridge::delete_bridge(bridge_name)
++            .context(format!("Failed to delete bridge interface: {bridge_name}"))
++            .or_service_specific_exception(-1)?;
++        info!("Deleted bridge network interface: {bridge_name}");
++        Ok(())
++    }
++
++    fn addTapToBridge(
++        &self,
++        bridge_name: &str,
++        tap_fd: &ParcelFileDescriptor,
++    ) -> binder::Result<()> {
++        let tap_ifname = bridge::tap_ifname(tap_fd.as_raw_fd())
++            .context("Failed to get TAP interface name")
++            .or_service_specific_exception(-1)?;
++        bridge::add_interface_to_bridge(bridge_name, &tap_ifname)
++            .context(format!("Failed to add {tap_ifname} to bridge {bridge_name}"))
++            .or_service_specific_exception(-1)?;
++        info!("Added TAP interface {tap_ifname} to bridge {bridge_name}");
++        Ok(())
++    }
++
++    fn removeTapFromBridge(
++        &self,
++        bridge_name: &str,
++        tap_fd: &ParcelFileDescriptor,
++    ) -> binder::Result<()> {
++        let tap_ifname = bridge::tap_ifname(tap_fd.as_raw_fd())
++            .context("Failed to get TAP interface name")
++            .or_service_specific_exception(-1)?;
++        bridge::remove_interface_from_bridge(bridge_name, &tap_ifname)
++            .context(format!("Failed to remove {tap_ifname} from bridge {bridge_name}"))
++            .or_service_specific_exception(-1)?;
++        info!("Removed TAP interface {tap_ifname} from bridge {bridge_name}");
++        Ok(())
++    }
+ }
+diff --git a/android/virtualizationservice/vmnic/src/bridge.rs b/android/virtualizationservice/vmnic/src/bridge.rs
+new file mode 100644
+index 000000000..c9a052b1e
+--- /dev/null
++++ b/android/virtualizationservice/vmnic/src/bridge.rs
+@@ -0,0 +1,234 @@
++// Copyright 2026, The Android Open Source Project
++//
++// Licensed under the Apache License, Version 2.0 (the "License");
++// you may not use this file except in compliance with the License.
++// You may obtain a copy of the License at
++//
++//     http://www.apache.org/licenses/LICENSE-2.0
++//
++// Unless required by applicable law or agreed to in writing, software
++// distributed under the License is distributed on an "AS IS" BASIS,
++// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
++// See the License for the specific language governing permissions and
++// limitations under the License.
++
++//! Linux bridge management (creation/deletion, TAP attach/detach) used to aggregate
++//! multiple per-VM TAP interfaces onto a single Tethering downstream interface.
++
++use anyhow::{Context, Result};
++use libc::{c_char, c_int, c_short, ifreq, IFF_UP, IFNAMSIZ};
++use nix::errno::Errno;
++use nix::ioctl_write_ptr_bad;
++use nix::sys::ioctl::ioctl_num_type;
++use nix::sys::socket::{socket, AddressFamily, SockFlag, SockType};
++use std::ffi::CString;
++use std::os::fd::{IntoRawFd, RawFd};
++
++// Bridge management ioctls. See linux/sockios.h.
++const SIOCGIFINDEX: ioctl_num_type = 0x00008933;
++const SIOCBRADDBR: ioctl_num_type = 0x000089a0;
++const SIOCBRDELBR: ioctl_num_type = 0x000089a1;
++const SIOCBRADDIF: ioctl_num_type = 0x000089a2;
++const SIOCBRDELIF: ioctl_num_type = 0x000089a3;
++const SIOCSIFFLAGS: ioctl_num_type = 0x00008914;
++const SIOCGIFFLAGS: ioctl_num_type = 0x00008913;
++
++// SIOCBRADDBR/SIOCBRDELBR take a plain, NUL-terminated interface name buffer (not an ifreq)
++// as their argument.
++ioctl_write_ptr_bad!(ioctl_siocbraddbr, SIOCBRADDBR, c_char);
++ioctl_write_ptr_bad!(ioctl_siocbrdelbr, SIOCBRDELBR, c_char);
++// SIOCBRADDIF/SIOCBRDELIF/SIOCGIFINDEX/SIOC{S,G}IFFLAGS operate on an ifreq.
++ioctl_write_ptr_bad!(ioctl_siocbraddif, SIOCBRADDIF, ifreq);
++ioctl_write_ptr_bad!(ioctl_siocbrdelif, SIOCBRDELIF, ifreq);
++ioctl_write_ptr_bad!(ioctl_siocgifindex, SIOCGIFINDEX, ifreq);
++ioctl_write_ptr_bad!(ioctl_siocsifflags, SIOCSIFFLAGS, ifreq);
++ioctl_write_ptr_bad!(ioctl_siocgifflags, SIOCGIFFLAGS, ifreq);
++
++fn validate_ifname(ifname: &str) -> Result<CString> {
++    let cstr = CString::new(ifname).context("Interface name contains a NUL byte")?;
++    if cstr.as_bytes_with_nul().len() > IFNAMSIZ {
++        return Err(anyhow::anyhow!("Interface name is too long: {ifname}"));
++    }
++    Ok(cstr)
++}
++
++/// Creates a new `AF_INET`/`SOCK_DGRAM` socket for issuing network ioctls, returning its raw
++/// file descriptor. The caller is responsible for closing it (e.g. via `libc::close`).
++fn new_inet_dgram_socket() -> Result<RawFd> {
++    let sock = socket(AddressFamily::Inet, SockType::Datagram, SockFlag::empty(), None)
++        .context("Failed to create socket")?;
++    Ok(sock.into_raw_fd())
++}
++
++fn set_ifreq_name(ifr: &mut ifreq, name: &CString) {
++    let bytes = name.as_bytes_with_nul();
++    // SAFETY: ifr_name is [c_char; IFNAMSIZ] and validate_ifname() guarantees bytes.len() <=
++    // IFNAMSIZ.
++    let name_c_chars: &[c_char] =
++        unsafe { std::slice::from_raw_parts(bytes.as_ptr().cast::<c_char>(), bytes.len()) };
++    ifr.ifr_name[..name_c_chars.len()].copy_from_slice(name_c_chars);
++}
++
++/// Creates a Linux bridge device with the given name and brings it up. Idempotent: if the
++/// bridge already exists, this returns `Ok(())` without further side effects.
++pub fn create_bridge(bridge_name: &str) -> Result<()> {
++    let name = validate_ifname(bridge_name)?;
++    // SAFETY: `sock` is a valid, open file descriptor for the duration of this function; it is
++    // closed at the end of the function.
++    let sock = new_inet_dgram_socket()?;
++    let result = {
++        // SAFETY: name is a NUL-terminated buffer no longer than IFNAMSIZ, as required by
++        // SIOCBRADDBR.
++        let res = unsafe { ioctl_siocbraddbr(sock, name.as_ptr()) };
++        match res {
++            Ok(_) => {}
++            Err(Errno::EEXIST) => {
++                // Bridge already exists; treat as success for idempotency.
++            }
++            Err(e) => Err(e).context("Failed to ioctl SIOCBRADDBR")?,
++        }
++        set_link_up(sock, &name).context("Failed to bring bridge up")?;
++        Ok(())
++    };
++    // SAFETY: `sock` was created by this function and is not used afterwards.
++    unsafe { libc::close(sock) };
++    result
++}
++
++/// Deletes a Linux bridge device previously created by create_bridge(). The caller must ensure
++/// no TAP interface is still attached to the bridge.
++pub fn delete_bridge(bridge_name: &str) -> Result<()> {
++    let name = validate_ifname(bridge_name)?;
++    let sock = new_inet_dgram_socket()?;
++    let result = {
++        // Bringing the bridge down first is not strictly required by the kernel, but it avoids
++        // transiently advertising a half-torn-down interface.
++        let _ = set_link_down(sock, &name);
++        // SAFETY: name is a NUL-terminated buffer no longer than IFNAMSIZ, as required by
++        // SIOCBRDELBR.
++        let res = unsafe { ioctl_siocbrdelbr(sock, name.as_ptr()) };
++        match res {
++            Ok(_) => Ok(()),
++            Err(Errno::ENXIO) | Err(Errno::ENODEV) => {
++                // Bridge doesn't exist; nothing to do.
++                Ok(())
++            }
++            Err(e) => Err(e).context("Failed to ioctl SIOCBRDELBR"),
++        }
++    };
++    // SAFETY: `sock` was created by this function and is not used afterwards.
++    unsafe { libc::close(sock) };
++    result
++}
++
++fn get_ifindex(sock: RawFd, name: &CString) -> Result<c_int> {
++    // SAFETY: All-zero is a valid value for the ifreq type.
++    let mut ifr: ifreq = unsafe { std::mem::zeroed() };
++    set_ifreq_name(&mut ifr, name);
++    // SAFETY: sock is a valid open socket fd; ifr is a valid, appropriately sized buffer.
++    unsafe { ioctl_siocgifindex(sock, &ifr) }.context("Failed to ioctl SIOCGIFINDEX")?;
++    // SAFETY: ifr_ifru holds ifru_ifindex in its union field after a successful SIOCGIFINDEX.
++    Ok(unsafe { ifr.ifr_ifru.ifru_ifindex })
++}
++
++fn set_link_flags(sock: RawFd, name: &CString, up: bool) -> Result<()> {
++    // SAFETY: All-zero is a valid value for the ifreq type.
++    let mut ifr: ifreq = unsafe { std::mem::zeroed() };
++    set_ifreq_name(&mut ifr, name);
++    // SAFETY: sock is a valid open socket fd; ifr is a valid, appropriately sized buffer.
++    unsafe { ioctl_siocgifflags(sock, &ifr) }.context("Failed to ioctl SIOCGIFFLAGS")?;
++    // SAFETY: ifr_ifru holds ifru_flags in its union field.
++    let flags = unsafe { ifr.ifr_ifru.ifru_flags };
++    let new_flags =
++        if up { flags | IFF_UP as c_short } else { flags & !(IFF_UP as c_short) };
++    // SAFETY: ifr_ifru holds ifru_flags in its union field.
++    ifr.ifr_ifru.ifru_flags = new_flags;
++    // SAFETY: sock is a valid open socket fd; ifr is a valid, appropriately sized buffer.
++    unsafe { ioctl_siocsifflags(sock, &ifr) }.context("Failed to ioctl SIOCSIFFLAGS")?;
++    Ok(())
++}
++
++fn set_link_up(sock: RawFd, name: &CString) -> Result<()> {
++    set_link_flags(sock, name, true)
++}
++
++fn set_link_down(sock: RawFd, name: &CString) -> Result<()> {
++    set_link_flags(sock, name, false)
++}
++
++/// Attaches the network interface named `if_name` (e.g. a TAP device) to the bridge named
++/// `bridge_name`.
++pub fn add_interface_to_bridge(bridge_name: &str, if_name: &str) -> Result<()> {
++    let bridge_cname = validate_ifname(bridge_name)?;
++    let if_cname = validate_ifname(if_name)?;
++    let sock = new_inet_dgram_socket()?;
++    let result = {
++        let ifindex = get_ifindex(sock, &if_cname)
++            .with_context(|| format!("Failed to get ifindex of {if_name}"))?;
++        // SAFETY: All-zero is a valid value for the ifreq type.
++        let mut ifr: ifreq = unsafe { std::mem::zeroed() };
++        set_ifreq_name(&mut ifr, &bridge_cname);
++        // SAFETY: ifr_ifru holds ifru_ifindex in its union field; SIOCBRADDIF expects the
++        // ifindex of the slave interface there while ifr_name carries the bridge's name.
++        ifr.ifr_ifru.ifru_ifindex = ifindex;
++        // SAFETY: sock is a valid open socket fd; ifr is fully initialized above.
++        let res = unsafe { ioctl_siocbraddif(sock, &ifr) };
++        match res {
++            Ok(_) => Ok(()),
++            Err(Errno::EEXIST) => {
++                // Already attached; treat as success for idempotency.
++                Ok(())
++            }
++            Err(e) => Err(e).context("Failed to ioctl SIOCBRADDIF"),
++        }
++    };
++    // SAFETY: `sock` was created by this function and is not used afterwards.
++    unsafe { libc::close(sock) };
++    result
++}
++
++/// Detaches the network interface named `if_name` from the bridge named `bridge_name`.
++pub fn remove_interface_from_bridge(bridge_name: &str, if_name: &str) -> Result<()> {
++    let bridge_cname = validate_ifname(bridge_name)?;
++    let if_cname = validate_ifname(if_name)?;
++    let sock = new_inet_dgram_socket()?;
++    let result = match get_ifindex(sock, &if_cname) {
++        // The TAP interface might already be gone (e.g. deleted before being removed from
++        // the bridge); nothing to do in that case.
++        Err(_) => Ok(()),
++        Ok(ifindex) => {
++            // SAFETY: All-zero is a valid value for the ifreq type.
++            let mut ifr: ifreq = unsafe { std::mem::zeroed() };
++            set_ifreq_name(&mut ifr, &bridge_cname);
++            // SAFETY: ifr_ifru holds ifru_ifindex in its union field.
++            ifr.ifr_ifru.ifru_ifindex = ifindex;
++            // SAFETY: sock is a valid open socket fd; ifr is fully initialized above.
++            let res = unsafe { ioctl_siocbrdelif(sock, &ifr) };
++            match res {
++                Ok(_) => Ok(()),
++                Err(Errno::ENODEV) | Err(Errno::ENXIO) => {
++                    // Not attached (or bridge gone); nothing to do.
++                    Ok(())
++                }
++                Err(e) => Err(e).context("Failed to ioctl SIOCBRDELIF"),
++            }
++        }
++    };
++    // SAFETY: `sock` was created by this function and is not used afterwards.
++    unsafe { libc::close(sock) };
++    result
++}
++
++/// Returns the interface name for a given TAP file descriptor, as previously set by
++/// `TUNSETIFF`.
++pub fn tap_ifname(tap_fd: RawFd) -> Result<String> {
++    const TUNGETIFF: ioctl_num_type = 0x800454d2u32 as ioctl_num_type;
++    ioctl_write_ptr_bad!(ioctl_tungetiff_local, TUNGETIFF, ifreq);
++    // SAFETY: All-zero is a valid value for the ifreq type.
++    let ifr: ifreq = unsafe { std::mem::zeroed() };
++    // SAFETY: tap_fd is expected to be a valid, open TAP file descriptor created via TUNSETIFF.
++    unsafe { ioctl_tungetiff_local(tap_fd, &ifr) }.context("Failed to ioctl TUNGETIFF")?;
++    // SAFETY: ifr_name is a NUL-terminated buffer set by the TUNGETIFF ioctl above.
++    let ifname = unsafe { std::ffi::CStr::from_ptr(ifr.ifr_name.as_ptr()) };
++    Ok(ifname.to_string_lossy().into_owned())
++}
+diff --git a/android/virtualizationservice/vmnic/src/main.rs b/android/virtualizationservice/vmnic/src/main.rs
+index 8c73c4022..7d4a85506 100644
+--- a/android/virtualizationservice/vmnic/src/main.rs
++++ b/android/virtualizationservice/vmnic/src/main.rs
+@@ -15,6 +15,7 @@
+ //! Android Vmnic (Virtual Machine Network Interface Creator)
+ 
+ mod aidl;
++mod bridge;
+ 
+ use crate::aidl::Vmnic;
+ use android_logger::Config;
+diff --git a/android/vm/src/run.rs b/android/vm/src/run.rs
+index a2dd7cac7..c20374422 100644
+--- a/android/vm/src/run.rs
++++ b/android/vm/src/run.rs
+@@ -300,6 +300,11 @@ pub fn command_run(
+     if let Some(gdb) = config.debug.gdb {
+         vm_config.gdbPort = gdb.get() as i32;
+     }
++    // network can be from JSON ("network": true) or --network-supported
++    if config.common.network_supported() {
++        vm_config.networkSupported = true;
++    }
++    vm_config.cpuOptions = CpuOptions { cpuTopology: config.common.cpu_topology.clone() };
+     vm_config.cpuOptions = CpuOptions { cpuTopology: config.common.cpu_topology.clone() };
+     vm_config.hugePages = config.common.hugepages;
+     vm_config.boostUclamp = config.common.boost_uclamp;
+diff --git a/build/Android.bp b/build/Android.bp
+index c338f3fca..ecbfc2cb2 100644
+--- a/build/Android.bp
++++ b/build/Android.bp
+@@ -32,6 +32,9 @@ rust_defaults {
+     }) + select(release_flag("RELEASE_AVF_ENABLE_NETWORK"), {
+         true: ["network"],
+         default: [],
++    }) + select(release_flag("RELEASE_AVF_ENABLE_VM_BRIDGE_NETWORK"), {
++        true: ["vm_bridge_network"],
++        default: [],
+     }) + select(release_flag("RELEASE_AVF_ENABLE_REMOTE_ATTESTATION"), {
+         true: ["remote_attestation"],
+         default: [],
+diff --git a/libs/service-virtualization/src/com/android/system/virtualmachine/VirtualizationSystemService.java b/libs/service-virtualization/src/com/android/system/virtualmachine/VirtualizationSystemService.java
+index e43e80549..60ba0d232 100644
+--- a/libs/service-virtualization/src/com/android/system/virtualmachine/VirtualizationSystemService.java
++++ b/libs/service-virtualization/src/com/android/system/virtualmachine/VirtualizationSystemService.java
+@@ -173,10 +173,11 @@ public class VirtualizationSystemService extends SystemService {
+         private final TetheringManager tm = getContext().getSystemService(TetheringManager.class);
+ 
+         @Override
+-        public void enableVmTethering() {
++        public void enableVmTethering(String downstreamIface) {
+             final LinkAddress[] staticIpv4Addresses = findAvailableStaticIpv4Addresses();
+             final TetheringRequest tr =
+                     new TetheringRequest.Builder(TetheringManager.TETHERING_VIRTUAL)
++                            .setInterfaceName(downstreamIface)
+                             .setConnectivityScope(TetheringManager.CONNECTIVITY_SCOPE_GLOBAL)
+                             .setStaticIpv4Addresses(
+                                     staticIpv4Addresses[0], staticIpv4Addresses[1])
+@@ -186,14 +187,19 @@ public class VirtualizationSystemService extends SystemService {
+                     new StartTetheringCallback() {
+                         @Override
+                         public void onTetheringStarted() {
+-                            Log.i(TAG, "VM tethering started successfully");
++                            Log.i(
++                                    TAG,
++                                    "VM tethering started successfully for "
++                                            + downstreamIface);
+                         }
+ 
+                         @Override
+                         public void onTetheringFailed(int resultCode) {
+                             Log.e(
+                                     TAG,
+-                                    "VM tethering failed. Result Code: "
++                                    "VM tethering failed for "
++                                            + downstreamIface
++                                            + ". Result Code: "
+                                             + Integer.toString(resultCode));
+                         }
+                     };
+@@ -201,7 +207,7 @@ public class VirtualizationSystemService extends SystemService {
+         }
+ 
+         @Override
+-        public void disableVmTethering() {
++        public void disableVmTethering(String downstreamIface) {
+             tm.stopTethering(TetheringManager.TETHERING_VIRTUAL);
+         }
+ 
+diff --git a/libs/vmconfig/src/lib.rs b/libs/vmconfig/src/lib.rs
+index 495360750..82921e148 100644
+--- a/libs/vmconfig/src/lib.rs
++++ b/libs/vmconfig/src/lib.rs
+@@ -72,6 +72,9 @@ pub struct VmConfig {
+     pub console_input_device: Option<String>,
+     /// The USB config of the VM.
+     pub usb_config: Option<UsbConfig>,
++    /// Whether the VM should have network feature (TAP + tethering).
++    #[serde(default)]
++    pub network: bool,
+ }
+ 
+ impl VmConfig {
+@@ -139,6 +142,7 @@ impl VmConfig {
+             consoleInputDevice: self.console_input_device.clone(),
+             usbConfig: usb_config,
+             balloon: true,
++            networkSupported: self.network,
+             ..Default::default()
+         })
+     }

@@ -1,0 +1,15 @@
+2026-12-08T21:15:00+08:00
+state=READY seq=4 op=1 instance=1 cid=2050 reclaim_confirmed=false protected=false without_firmware=false dice=false memory_mib=2048 cpus=2 readiness=true via_avf=true uptime=144s reason="" last_exit="" session=c145073e-612d-4609-8d4e-89bc78ba05b6/6084/774572
+ 2820   599 com.android.virtualization.vmlauncher:screenswitch
+ 6120  6099 crosvm_agent_os
+ 7090   599 com.android.virtualization.vmlauncher
+avf_tap_2050
+    avf_br0 - TetheredState - lastError = 0
+    Current upstream interface(s): [eth0]
+      {android.net.ip.IpServer@3d1d700={/10.181.99.12=downstream: 22 (72:b2:21:e6:3b:f6), client: /10.181.99.12 (02:00:00:00:08:02)}}
+12-08 21:13:15.002  4113  4113 I Vmnic   : vmnic::aidl: Created TAP network interface: "avf_tap_2051"
+12-08 21:13:15.002  4113  4113 I Vmnic   : vmnic::aidl: Added TAP interface avf_tap_2051 to bridge avf_br0
+12-08 21:14:37.605  6561  6651 I virtmgr : virtualizationmanager::crosvm: crosvm(6650) exited with status exit status: 33
+12-08 21:14:37.835  4113  4113 I Vmnic   : vmnic::aidl: Removed TAP interface avf_tap_2051 from bridge avf_br0
+12-08 21:14:37.843  4113  4113 I Vmnic   : vmnic::aidl: Deleted TAP network interface: "avf_tap_2051"
+12-08 21:14:37.931  6561  6651 I virtmgr : virtualizationmanager::crosvm: Non-protected virtual machine "kylinos" (owner: system, cid: 2051) exited

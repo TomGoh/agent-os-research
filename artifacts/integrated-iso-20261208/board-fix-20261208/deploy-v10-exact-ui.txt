@@ -1,0 +1,10 @@
+2026-12-08T21:16:50+08:00
+Starting: Intent { act=android.virtualization.VM_LAUNCHER cmp=com.android.virtualization.vmlauncher/.MainActivity }
+Status: ok
+LaunchState: COLD
+Activity: com.android.virtualization.vmlauncher/.MainActivity
+TotalTime: 160
+WaitTime: 161
+Complete
+V10 UI virtmgr SHA-256 ac9696a379261e69c63205d61c6aabf201be5e2e286a6bf5bc320a0f9d533d95
+Zygote virtmgr SHA-256 9bb5f9c987bb7cf81a822ee96426a583c23ea6b5e09d9bb707ed57703e9cc205

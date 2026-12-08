@@ -1,0 +1,21 @@
+diff --git a/android/virtmgr/src/crosvm.rs b/android/virtmgr/src/crosvm.rs
+--- a/android/virtmgr/src/crosvm.rs
++++ b/android/virtmgr/src/crosvm.rs
+@@ -1225,7 +1225,16 @@
+ 
+             let path = self.add_preserved_fd(tap_fd);
+             let fd_num = path.split('/').next_back().unwrap();
+-            self.args(["--net", &format!("tap-fd={fd_num}")]);
++            let net = if cfg!(vm_bridge_network) {
++                // The bridge rejects frames with an all-zero source address. Give
++                // each live VM a locally administered unicast MAC derived from
++                // its unique CID, and expose it through the virtio-net config.
++                let [a, b, c, d] = context.cid.to_be_bytes();
++                format!("tap-fd={fd_num},mac=02:00:{a:02x}:{b:02x}:{c:02x}:{d:02x}")
++            } else {
++                format!("tap-fd={fd_num}")
++            };
++            self.args(["--net", &net]);
+ 
+             let cleaner = move |_: &CleanerContext| {
+                 let pfd = ParcelFileDescriptor::new(tap_fd_cloned);

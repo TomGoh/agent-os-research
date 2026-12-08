@@ -1,0 +1,24 @@
+diff --git a/flag_declarations/RELEASE_AVF_ENABLE_VM_BRIDGE_NETWORK.textproto b/flag_declarations/RELEASE_AVF_ENABLE_VM_BRIDGE_NETWORK.textproto
+new file mode 100644
+index 000000000..df6a0b99c
+--- /dev/null
++++ b/flag_declarations/RELEASE_AVF_ENABLE_VM_BRIDGE_NETWORK.textproto
+@@ -0,0 +1,8 @@
++name: "RELEASE_AVF_ENABLE_VM_BRIDGE_NETWORK"
++namespace: "android_platform_virtualization"
++description: "Aggregates per-VM TAP interfaces into a shared bridge so that multiple VMs can use the network concurrently."
++value: {
++  bool_value: false
++}
++workflow: LAUNCH
++containers: "system"
+diff --git a/flag_values/bp4a/RELEASE_AVF_ENABLE_VM_BRIDGE_NETWORK.textproto b/flag_values/bp4a/RELEASE_AVF_ENABLE_VM_BRIDGE_NETWORK.textproto
+new file mode 100644
+index 000000000..4b4a69ead
+--- /dev/null
++++ b/flag_values/bp4a/RELEASE_AVF_ENABLE_VM_BRIDGE_NETWORK.textproto
+@@ -0,0 +1,4 @@
++name: "RELEASE_AVF_ENABLE_VM_BRIDGE_NETWORK"
++value: {
++  bool_value: true
++}

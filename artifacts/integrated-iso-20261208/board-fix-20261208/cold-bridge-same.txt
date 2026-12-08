@@ -1,0 +1,6 @@
+mode=same initial_mac=e2:b9:d3:a7:35:e9 pinned_mac=e2:b9:d3:a7:35:e9
+PING 192.0.2.1 (192.0.2.1) 56(84) bytes of data.
+
+--- 192.0.2.1 ping statistics ---
+1 packets transmitted, 0 received, 100% packet loss, time 0ms
+address_after_detach=e2:b9:d3:a7:35:e9

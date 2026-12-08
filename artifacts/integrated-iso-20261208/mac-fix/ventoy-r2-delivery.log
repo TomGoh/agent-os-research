@@ -1,0 +1,11 @@
+2026-12-08T21:27:39+08:00 Waiting for Kylin100-Dev-pd2508-Ordinary-XHyper-AgentOS-R2-20261208-ARM64.iso
+2026-12-08T21:34:23+08:00 Checking local source checksum
+Kylin100-Dev-pd2508-Ordinary-XHyper-AgentOS-R2-20261208-ARM64.iso: OK
+2026-12-08T21:34:52+08:00 Starting Ventoy delivery
+Writing 18915000320 bytes to Ventoy F:
+
+Reading the ISO back from Ventoy for SHA-256 verification
+VENTOY_VERIFIED=F:\Kylin100-Dev-pd2508-Ordinary-XHyper-AgentOS-R2-20261208-ARM64.iso
+SHA256=fca76cc3547ebc7c0f432c89c039edf1b751c8e44b75d1c15887eb7d94ad507c
+VENTOY_EJECTED=1
+2026-12-08T21:45:21+08:00 Delivery verified and safely ejected

@@ -1,0 +1,27 @@
+Tue Dec  8 21:04:46 CST 2026
+5: eth0: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 qdisc mq state UP group default qlen 1000
+    inet 10.42.27.18/24 brd 10.42.27.255 scope global eth0
+18: avf_br0: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 qdisc noqueue state UP group default qlen 1000
+    inet 10.181.99.162/24 brd 10.181.99.255 scope global avf_br0
+10.42.27.0/24 dev eth0 table eth0_local proto static scope link 
+224.0.0.0/24 dev eth0 table eth0_local proto static scope link 
+10.181.99.0/24 dev avf_br0 table avf_br0_local proto static scope link 
+224.0.0.0/24 dev avf_br0 table avf_br0_local proto static scope link 
+default via 10.42.27.253 dev eth0 table eth0 proto static 
+10.42.27.0/24 dev eth0 table eth0 proto static scope link 
+10.181.99.0/24 dev avf_br0 table avf_br0 proto static scope link 
+10.42.27.0/24 dev eth0 proto kernel scope link src 10.42.27.18 
+10.181.99.0/24 dev avf_br0 proto kernel scope link src 10.181.99.162 
+local 10.42.27.18 dev eth0 table local proto kernel scope host src 10.42.27.18 
+broadcast 10.42.27.255 dev eth0 table local proto kernel scope link src 10.42.27.18 
+local 10.181.99.162 dev avf_br0 table local proto kernel scope host src 10.181.99.162 
+broadcast 10.181.99.255 dev avf_br0 table local proto kernel scope link src 10.181.99.162 
+    avf_br0 - TetheredState - lastError = 0
+    Current upstream interface(s): [eth0]
+    2026-12-08T21:01:41.166066 - startTethering: TetheringRequest[ TETHERING_UNKNOWN(7), showProvisioningUi, CONNECTIVITY_SCOPE_GLOBAL, uid=1000, packageName=android, interfaceName=avf_br0 ]
+    2026-12-08T21:01:41.179318 - OBSERVED LinkProperties update iface=avf_br0 state=TETHERED lp={InterfaceName: avf_br0 LinkAddresses: [ 10.181.99.162/24 ] DnsAddresses: [ ] Domains: null MTU: 0 Routes: [ 10.181.99.0/24 -> 0.0.0.0 avf_br0 mtu 0 ]}
+    2026-12-08T21:01:41.180138 - OBSERVED LinkProperties update iface=avf_br0 state=TETHERED lp={InterfaceName: avf_br0 LinkAddresses: [ 10.181.99.162/24 ] DnsAddresses: [ ] Domains: null MTU: 0 Routes: [ 10.181.99.0/24 -> 0.0.0.0 avf_br0 mtu 0 ]}
+    2026-12-08T21:01:41.181027 - OBSERVED LinkProperties update iface=avf_br0 state=TETHERED lp={InterfaceName: avf_br0 LinkAddresses: [ 10.181.99.162/24 ] DnsAddresses: [ ] Domains: null MTU: 0 Routes: [ 10.181.99.0/24 -> 0.0.0.0 avf_br0 mtu 0 ]}
+    2026-12-08T21:01:41.188710 - OBSERVED LinkProperties update iface=avf_br0 state=TETHERED lp={InterfaceName: avf_br0 LinkAddresses: [ 10.181.99.162/24 ] DnsAddresses: [ ] Domains: null MTU: 0 Routes: [ 10.181.99.0/24 -> 0.0.0.0 avf_br0 mtu 0 ]}
+    2026-12-08T21:01:41.270206 - OBSERVED LinkProperties update iface=avf_br0 state=TETHERED lp={InterfaceName: avf_br0 LinkAddresses: [ 10.181.99.162/24 ] DnsAddresses: [ ] Domains: null MTU: 0 Routes: [ 10.181.99.0/24 -> 0.0.0.0 avf_br0 mtu 0 ]}
+    2026-12-08T21:01:41.273991 - OBSERVED LinkProperties update iface=avf_br0 state=TETHERED lp={InterfaceName: avf_br0 LinkAddresses: [ 10.181.99.162/24 ] DnsAddresses: [ ] Domains: null MTU: 0 Routes: [ 10.181.99.0/24 -> 0.0.0.0 avf_br0 mtu 0 ]}

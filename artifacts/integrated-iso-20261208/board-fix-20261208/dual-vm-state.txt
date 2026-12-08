@@ -1,0 +1,41 @@
+2026-12-08T21:13:39+08:00
+state=READY seq=4 op=1 instance=1 cid=2050 reclaim_confirmed=false protected=false without_firmware=false dice=false memory_mib=2048 cpus=2 readiness=true via_avf=true uptime=63s reason="" last_exit="" session=c145073e-612d-4609-8d4e-89bc78ba05b6/6084/774572
+ 6099  6084 virtmgr_xkernel_vm_service
+ 6120  6099 crosvm_agent_os
+ 6561  6540 virtmgr_n.vmlauncher:ui
+ 6578  6540 crosvm
+ 6587  6578 crosvm
+ 6620  6540 crosvm
+ 6622  6620 crosvm
+ 6623  6540 crosvm
+ 6625  6623 crosvm
+ 6626  6540 crosvm
+ 6628  6626 crosvm
+ 6629  6540 crosvm
+ 6631  6629 crosvm
+ 6640  6540 crosvm
+ 6642  6640 crosvm
+ 6650  6561 crosvm_kylinos
+crosvm_agent_os
+--cid
+2050
+--
+--net
+tap-fd=35,mac=02:00:00:00:08:02
+ac9696a379261e69c63205d61c6aabf201be5e2e286a6bf5bc320a0f9d533d95  /proc/6099/exe
+crosvm_kylinos
+--cid
+2051
+--
+--net
+tap-fd=68
+9bb5f9c987bb7cf81a822ee96426a583c23ea6b5e09d9bb707ed57703e9cc205  /proc/6561/exe
+avf_tap_2050
+avf_tap_2051
+    avf_br0 - TetheredState - lastError = 0
+    Current upstream interface(s): [eth0]
+      {android.net.ip.IpServer@3d1d700={/10.181.99.12=downstream: 22 (72:b2:21:e6:3b:f6), client: /10.181.99.12 (02:00:00:00:08:02), /10.181.99.169=downstream: 22 (72:b2:21:e6:3b:f6), client: /10.181.99.169 (8a:b1:c8:58:2c:22)}}
+    topResumedActivity=ActivityRecord{208920973 u0 com.android.virtualization.vmlauncher/.MainActivity t12}
+  ResumedActivity: ActivityRecord{208920973 u0 com.android.virtualization.vmlauncher/.MainActivity t12}
+12-08 21:13:15.003  6561  6569 I virtmgr : virtualizationmanager::crosvm: Non-protected virtual machine "kylinos" (owner: system, cid: 2051) created
+12-08 21:13:15.006  6561  6569 I virtmgr : virtualizationmanager::crosvm: Non-protected virtual machine "kylinos" (owner: system, cid: 2051) started

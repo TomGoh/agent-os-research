@@ -1,0 +1,3 @@
+18cf5519391c9a27b1eade809ffbe427b53c1491dcae5610c3aa74485bd8a2d5  inputs/virtualization-agent-os-bridge-address.patch
+fcb24e243b29c3474811c4349b5c8b3f565172640219812a1c7c9979b9b973c5  source/vendor/agent-os-integration/android/product/sepolicy/private/agent_os_vm.te
+3e6eb9ef6384d46dcab8d2ac7d58eb79927198aebce1ab2549a536dacc394cda  out/soong/.intermediates/packages/modules/Virtualization/android/virtualizationservice/vmnic/vmnic/android_arm64_armv8-a_apex10000_p/vmnic

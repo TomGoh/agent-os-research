@@ -11,7 +11,6 @@ endif
 PRODUCT_PACKAGES += \
     AgentOs \
     AgentOsRuntime \
-    agent_os_bridge \
     agent_os_vm_config \
     xkernel_vm_service \
     XKernelVmControl
@@ -20,7 +19,6 @@ PRODUCT_PACKAGES_DEBUG += xkernel_vmctl
 
 SYSTEM_EXT_PRIVATE_SEPOLICY_DIRS += \
     $(agent_os_product_path)/sepolicy/private \
-    $(agent_os_product_path)/../network/sepolicy \
     $(AGENT_OS_VM_SERVICE_DIR)/sepolicy/private
 
 # The product build generates these files from the versioned inputs in Agent OS.

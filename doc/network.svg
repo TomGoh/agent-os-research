@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1240" height="674" viewBox="0 0 1240 674" role="img" aria-labelledby="title desc">
+  <title id="title">x-kernel 与 V10 的共享网桥及独立网页通道</title>
+  <desc id="desc">x-kernel 与 V10 的 virtio-net 分别连接自己的 TAP，加入固定二层地址的 avf_br0。Android Tethering 提供 DHCP、DNS 和经上游的 IPv4 NAT。Android WebView 通过 x-kernel 实例的 vsock 连接 DSH。</desc>
+  <defs>
+    <style>
+      text { font-family: "Noto Sans CJK SC", "Microsoft YaHei", "PingFang SC", sans-serif; fill: #17283f; }
+      .title { font-size: 29px; font-weight: 700; }
+      .subtitle { font-size: 16px; fill: #475972; }
+      .section { font-size: 19px; font-weight: 700; }
+      .name { font-size: 17px; font-weight: 700; }
+      .detail { font-size: 15px; fill: #354963; }
+      .edge { font-size: 14px; fill: #275c66; }
+      .net { fill: none; stroke: #27616d; stroke-width: 2; marker-start: url(#net); marker-end: url(#net); }
+      .local { fill: none; stroke: #6853a0; stroke-width: 2; marker-end: url(#local); }
+    </style>
+    <marker id="net" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" fill="#27616d"/></marker>
+    <marker id="local" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#6853a0"/></marker>
+  </defs>
+  <rect width="1240" height="674" rx="22" fill="#f7f9fc"/>
+  <text x="38" y="56" class="title">x-kernel 与 V10 的共享网桥</text>
+  <text x="40" y="86" class="subtitle">两台 Guest 分别获得 IPv4 租约，共用 Android 的上游连接。</text>
+
+  <rect x="36" y="110" width="1168" height="373" rx="16" fill="#eaf5f6" stroke="#b2ced3"/>
+  <text x="62" y="146" class="section">Guest 通用网络 · virtio-net 和 TAP</text>
+  <g stroke="#b2ced3" fill="#fff">
+    <rect x="62" y="176" width="238" height="104" rx="10"/>
+    <rect x="62" y="336" width="238" height="104" rx="10"/>
+    <rect x="366" y="189" width="171" height="78" rx="10"/>
+    <rect x="366" y="349" width="171" height="78" rx="10"/>
+    <rect x="633" y="246" width="186" height="124" rx="10"/>
+    <rect x="903" y="246" width="275" height="124" rx="10"/>
+  </g>
+  <text x="80" y="208" class="name">x-kernel Guest</text>
+  <text x="80" y="234" class="detail">virtio-net · udhcpc</text>
+  <text x="80" y="257" class="detail">DSH、Git 和其他应用</text>
+  <text x="80" y="368" class="name">V10 Linux Guest</text>
+  <text x="80" y="394" class="detail">virtio-net · NetworkManager</text>
+  <text x="80" y="417" class="detail">IPv4 method=auto</text>
+  <text x="384" y="221" class="name">x-kernel TAP</text>
+  <text x="384" y="246" class="detail">以 VM CID 区分</text>
+  <text x="384" y="381" class="name">V10 TAP</text>
+  <text x="384" y="406" class="detail">以 VM CID 区分</text>
+  <text x="651" y="281" class="name">avf_br0</text>
+  <text x="651" y="308" class="detail">共享二层网桥</text>
+  <text x="651" y="333" class="detail">固定网桥 MAC</text>
+  <text x="651" y="354" class="detail">空桥自动回收</text>
+  <text x="922" y="281" class="name">Android Tethering</text>
+  <text x="922" y="309" class="detail">多地址 DHCP、默认路由、DNS</text>
+  <text x="922" y="336" class="detail">IPv4 NAT → Android 上游</text>
+  <path class="net" d="M303 228H363"/>
+  <path class="net" d="M303 388H363"/>
+  <path class="net" d="M540 228H588V275H630"/>
+  <path class="net" d="M540 388H588V341H630"/>
+  <path class="net" d="M822 308H900"/>
+  <text x="861" y="294" class="edge" text-anchor="middle">下游接口</text>
+  <text x="646" y="431" class="detail">Guest 通过这条路径请求模型 API 和其他网络服务。</text>
+
+  <rect x="36" y="505" width="1168" height="143" rx="16" fill="#f2eef9" stroke="#c9bce0"/>
+  <text x="62" y="540" class="section">Android 到 DSH 的实例通道 · 不依赖 Guest IP</text>
+  <g stroke="#c9bce0" fill="#fff">
+    <rect x="62" y="560" width="300" height="61" rx="10"/>
+    <rect x="457" y="560" width="326" height="61" rx="10"/>
+    <rect x="878" y="560" width="300" height="61" rx="10"/>
+  </g>
+  <text x="212" y="596" class="name" text-anchor="middle">Android 回环 127.0.0.1:13080</text>
+  <text x="620" y="596" class="name" text-anchor="middle">当前 x-kernel 实例 · vsock 3091</text>
+  <text x="1028" y="596" class="name" text-anchor="middle">DSH 回环 127.0.0.1:3090</text>
+  <path class="local" d="M363 590H455"/>
+  <path class="local" d="M784 590H876"/>
+</svg>

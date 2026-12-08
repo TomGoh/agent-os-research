@@ -9,14 +9,14 @@
 | 组件 | 职责 |
 | --- | --- |
 | Android App | 通过受限的 Binder 接口启停虚拟机并显示状态，收到就绪信号后加载 WebView。App 提供 DSH 更新入口，由 DSH 界面处理模型 Key 的录入。 |
-| 麒麟 100 系统服务 | 通过现有 x-kernel VM 控制服务管理 crosvm、XHyper Guest 和实例磁盘。Android init 启动网络桥，系统 Tethering 向 Guest 提供完整 IPv4 联网。 |
+| 麒麟 100 系统服务 | 通过现有 x-kernel VM 控制服务和 AVF 管理 crosvm、XHyper Guest 和实例磁盘。运行时通过当前 Guest 的 vsock 向 App 提供网页和管理入口。 |
 | 静态载荷 | 随系统交付带版本及散列的 ARM64 内核、Debian/glibc 根盘、Node.js、首装 DSH 和虚拟机配置。Guest 启动时自动启动所选版本的 DSH，沿用已验证的 Guest 回环监听和转发路径。 |
 | 持久数据 | 将用户工作区、会话和模型配置放在实例的可写盘。系统更新替换版本化的静态载荷，并保留实例数据。 |
-| Guest 网络 | Android 通过专用 TAP 提供 DHCP、默认路由、DNS 和共享出口。Guest 中的 DSH 和其他程序均使用这套系统网络。 |
+| Guest 网络 | AVF 为 V10 和 x-kernel 各自创建 TAP，接入 Android 的共享网桥。系统 Tethering 提供动态 DHCP、默认路由、DNS 和出口。Guest 中的 DSH 和其他程序均使用这套系统网络。 |
 
-App、运行时服务、网络桥、Guest 管理器和产品配置已放在本仓库。原型 App 可以用 [SDK 构建脚本](android/app/build-sdk.sh) 生成验证 APK，完整的开箱交付需要按[普通版产品集成](android/product/README.md)构建，并在 SELinux 强制模式下验收。虚拟机、网络和初始根盘随产品交付。
+App、运行时服务、Guest 管理器和产品配置已放在本仓库。原型 App 可以用 [SDK 构建脚本](android/app/build-sdk.sh) 生成验证 APK，完整产品按[普通版产品集成](android/product/README.md)构建。虚拟机、网络和初始根盘随产品交付。[R2 技术设计](doc/README.md) · [实机验收手册](doc/validation.md) · [整合构建记录](artifacts/integrated-iso-20261208/README.md)
 
-在 `.18` 的运行中 Guest 上验证了 Android VIRTUAL Tethering。Guest 取得 DHCP 租约，使用系统 DNS 和普通 HTTPS 套接字访问 GitHub 与 DeepSeek，分别得到 HTTP `200` 和预期的 HTTP `401`。同日发生的一次 Guest 退出由 `adbd` 服务重启时的进程组回收触发，现有会话盘已备份并恢复。产品端的 VM 服务和网络桥由 Android init 管理。详见[完整网络实测](artifacts/xkernel-dsh-npvm-20261208/browser/vm-network-20261208.md)和[退出调查](artifacts/xkernel-dsh-npvm-20261208/browser/exit-20261208.md)。
+在 `.18` 的运行中 Guest 上验证了 Android VIRTUAL Tethering。Guest 取得 DHCP 租约，使用系统 DNS 和普通 HTTPS 套接字访问 GitHub 与 DeepSeek，分别得到 HTTP `200` 和预期的 HTTP `401`。同日发生的一次 Guest 退出由 `adbd` 服务重启时的进程组回收触发，现有会话盘已备份并恢复。整合版本的虚拟机由 Android 系统服务管理。详见[完整网络实测](artifacts/xkernel-dsh-npvm-20261208/browser/vm-network-20261208.md)和[退出调查](artifacts/xkernel-dsh-npvm-20261208/browser/exit-20261208.md)。
 
 ### 独立更新 DSH
 

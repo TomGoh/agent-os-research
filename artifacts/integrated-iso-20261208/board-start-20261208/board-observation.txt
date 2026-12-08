@@ -1,0 +1,26 @@
+Tue Dec  8 21:04:33 CST 2026
+GreatWall/pd2508/pd2508:16/BP4A.251205.006/eng.root_1796731443:userdebug/dev-keys
+6.6.103kylin6.6-fortest-4k-g7afaa6ce029f
+Permissive
+1
+running
+package:/system_ext/app/AgentOs/AgentOs.apk
+package:/system_ext/priv-app/AgentOsRuntime/AgentOsRuntime.apk
+Service com.kylinos.xkernelvm.IXKernelVmControl/default: found
+state=RUNNING_NOT_READY seq=4 op=1 instance=1 cid=2048 reclaim_confirmed=false protected=false without_firmware=false dice=false memory_mib=2048 cpus=2 readiness=true via_avf=true uptime=171s reason="the readiness handshake timed out" last_exit=""
+TAP_STATE
+3
+TAP_RX_TX
+25
+168
+BRIDGE_RX_TX
+0
+107
+lrwx------ 1 system system 64 2026-12-08 21:01 43 -> /dev/vhost-vsock
+12-08 21:01:41.066  2306  2316 I xkernel_vm_service: xkernel_vm_service::config: copied /system_ext/etc/agent_os/rootfs.img to /data/misc/agent_os_vm/rootfs.img (2922 MiB, 2360 MiB written) in 4.0s
+12-08 21:01:41.164  4113  4113 I Vmnic   : vmnic::aidl: Created bridge network interface: avf_br0
+12-08 21:01:41.180  4113  4113 I Vmnic   : vmnic::aidl: Added TAP interface avf_tap_2048 to bridge avf_br0
+12-08 21:01:41.181  1819  4116 I NetworkStackService: [avf_br0.DHCP] Starting DHCP server.
+12-08 21:01:41.184  4091  4104 I virtmgr : virtualizationmanager::crosvm: Running crosvm with args: ["--extended-status", "--log-level", "debug,disk=warn", "run", "--disable-sandbox", "--cid", "2048", "--name", "crosvm_agent_os", "/proc/self/fd/26 (/system_ext/etc/agent_os/kernel.bin)", "--params", "panic=-1 console=ttyS0 loglevel=4", "--params", "hostname=agent_os", "--cpus", "num-cores=2,sve=[auto=true]", "--pci", "mem=[start=0x2c000000,size=0x2000000],cam=[start=0x2e000000,size=0x1000000]", "--no-pmu", "--mem", "2048", "--hugepages", "--params", "coherent_pool=4096", "--params", "rodata=on", "--no-balloon", "--serial=type=file,path=/proc/self/fd/27 (pipe:[46248]),input=/proc/self/fd/28 (pipe:[46249]),hardware=serial,num=1,console=true,earlycon=true", "--serial=type=file,path=/proc/self/fd/27 (pipe:[46248]),hardware=virtio-console,num=1,max-queue-sizes=[2,32]", "--serial=type=file,path=/proc/self/fd/30 (pipe:[44269]),hardware=virtio-console,num=3,max-queue-sizes=[2,32]", "--serial=type=file,path=/proc/self/fd/32 (pipe:[44270]),hardware=serial,num=2", "--serial=type=sink,hardware=virtio-console,num=2,max-queue-sizes=[2,32]", "--block", "path=/proc/self/fd/33 (/system_ext/etc/agent_os/dummy.img),ro=true,lock=false", "--block", "path=/proc/self/fd/34 (/data/misc/agent_os_vm/rootfs.img),ro=false,lock=false", "--no-usb", "--net", "tap-fd=35", "--socket", "/proc/self/fd/14 (socket:[48476])", "--device-tree-overlay", "/proc/self/fd/24 (/data/misc/virtualizationservice/2048/vm_dt_overlay.dtbo)"]
+12-08 21:01:41.194  2306  2316 I xkernel_vm_service: xkernel_vm_service::controller: event Started { generation: 1, cid: 2048, at_ms: 120046 }
+12-08 21:03:41.261  2306  4127 I xkernel_vm_service: xkernel_vm_service::controller: event ReadyTimedOut { generation: 1 }

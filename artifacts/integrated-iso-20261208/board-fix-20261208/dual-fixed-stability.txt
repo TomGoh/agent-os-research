@@ -1,0 +1,12 @@
+2026-12-08T21:18:12+08:00
+ 6120  6099       05:37 crosvm_agent_os
+ 7826  7735       01:21 crosvm_kylinos
+MemTotal:       13261652 kB
+MemFree:          811840 kB
+MemAvailable:    6540904 kB
+Buffers:           58152 kB
+{"status":"ok","stdout":"lo               UNKNOWN        127.0.0.1/8 \nenp0s13          UP             10.181.99.14/24 \ndefault via 10.181.99.162 dev enp0s13 proto dhcp metric 100 \n10.181.99.0/24 dev enp0s13 proto kernel scope link src 10.181.99.14 metric 100 \n169.254.0.0/16 dev enp0s13 scope link metric 1000 \nHTTPS_STATUS=401","stderr":"","code":0}
+{"status":"READY","updateStatus":"FAILED","version":"seed","error":"MISSING_RELEASE"}
+avf_tap_2050
+avf_tap_2052
+state=READY seq=4 op=1 instance=1 cid=2050 reclaim_confirmed=false protected=false without_firmware=false dice=false memory_mib=2048 cpus=2 readiness=true via_avf=true uptime=336s reason="" last_exit="" session=c145073e-612d-4609-8d4e-89bc78ba05b6/6084/774572
