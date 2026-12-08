@@ -1,0 +1,22 @@
+2026-12-08T21:09:52+08:00
+state=RUNNING_NOT_READY seq=10 op=3 instance=2 cid=2049 reclaim_confirmed=false protected=false without_firmware=false dice=false memory_mib=2048 cpus=2 readiness=true via_avf=true uptime=8s reason="" last_exit="stopped on request" session=c145073e-612d-4609-8d4e-89bc78ba05b6/2306/51836
+tap-fd=35,mac=02:00:00:00:08:01
+lrwx------ 1 root root 64 2026-12-08 21:09 43 -> /dev/vhost-vsock
+avf_tap_2049
+    avf_br0 - TetheredState - lastError = 0
+    Current upstream interface(s): [eth0]
+    2026-12-08T21:01:41.179318 - OBSERVED LinkProperties update iface=avf_br0 state=TETHERED lp={InterfaceName: avf_br0 LinkAddresses: [ 10.181.99.162/24 ] DnsAddresses: [ ] Domains: null MTU: 0 Routes: [ 10.181.99.0/24 -> 0.0.0.0 avf_br0 mtu 0 ]}
+    2026-12-08T21:01:41.180138 - OBSERVED LinkProperties update iface=avf_br0 state=TETHERED lp={InterfaceName: avf_br0 LinkAddresses: [ 10.181.99.162/24 ] DnsAddresses: [ ] Domains: null MTU: 0 Routes: [ 10.181.99.0/24 -> 0.0.0.0 avf_br0 mtu 0 ]}
+    2026-12-08T21:01:41.181027 - OBSERVED LinkProperties update iface=avf_br0 state=TETHERED lp={InterfaceName: avf_br0 LinkAddresses: [ 10.181.99.162/24 ] DnsAddresses: [ ] Domains: null MTU: 0 Routes: [ 10.181.99.0/24 -> 0.0.0.0 avf_br0 mtu 0 ]}
+    2026-12-08T21:01:41.188710 - OBSERVED LinkProperties update iface=avf_br0 state=TETHERED lp={InterfaceName: avf_br0 LinkAddresses: [ 10.181.99.162/24 ] DnsAddresses: [ ] Domains: null MTU: 0 Routes: [ 10.181.99.0/24 -> 0.0.0.0 avf_br0 mtu 0 ]}
+    2026-12-08T21:01:41.270206 - OBSERVED LinkProperties update iface=avf_br0 state=TETHERED lp={InterfaceName: avf_br0 LinkAddresses: [ 10.181.99.162/24 ] DnsAddresses: [ ] Domains: null MTU: 0 Routes: [ 10.181.99.0/24 -> 0.0.0.0 avf_br0 mtu 0 ]}
+    2026-12-08T21:01:41.273991 - OBSERVED LinkProperties update iface=avf_br0 state=TETHERED lp={InterfaceName: avf_br0 LinkAddresses: [ 10.181.99.162/24 ] DnsAddresses: [ ] Domains: null MTU: 0 Routes: [ 10.181.99.0/24 -> 0.0.0.0 avf_br0 mtu 0 ]}
+    2026-12-08T21:09:44.053847 - [avf_br0] ERROR Setting IPv4 address to 10.181.99.162/24 failed: android.os.ServiceSpecificException: [No such device] : ioctl() failed (code 19)
+    2026-12-08T21:09:44.231686 - OBSERVED LinkProperties update iface=avf_br0 state=TETHERED lp={InterfaceName: avf_br0 LinkAddresses: [ 10.181.99.162/24 ] DnsAddresses: [ ] Domains: null MTU: 0 Routes: [ 10.181.99.0/24 -> 0.0.0.0 avf_br0 mtu 0 ]}
+    2026-12-08T21:09:44.232402 - OBSERVED LinkProperties update iface=avf_br0 state=TETHERED lp={InterfaceName: avf_br0 LinkAddresses: [ 10.181.99.162/24 ] DnsAddresses: [ ] Domains: null MTU: 0 Routes: [ 10.181.99.0/24 -> 0.0.0.0 avf_br0 mtu 0 ]}
+    2026-12-08T21:09:44.232850 - OBSERVED LinkProperties update iface=avf_br0 state=TETHERED lp={InterfaceName: avf_br0 LinkAddresses: [ 10.181.99.162/24 ] DnsAddresses: [ ] Domains: null MTU: 0 Routes: [ 10.181.99.0/24 -> 0.0.0.0 avf_br0 mtu 0 ]}
+    2026-12-08T21:09:44.236767 - OBSERVED LinkProperties update iface=avf_br0 state=TETHERED lp={InterfaceName: avf_br0 LinkAddresses: [ 10.181.99.162/24 ] DnsAddresses: [ ] Domains: null MTU: 0 Routes: [ 10.181.99.0/24 -> 0.0.0.0 avf_br0 mtu 0 ]}
+    2026-12-08T21:09:44.287257 - OBSERVED LinkProperties update iface=avf_br0 state=TETHERED lp={InterfaceName: avf_br0 LinkAddresses: [ 10.181.99.162/24 ] DnsAddresses: [ ] Domains: null MTU: 0 Routes: [ 10.181.99.0/24 -> 0.0.0.0 avf_br0 mtu 0 ]}
+    2026-12-08T21:09:44.290229 - OBSERVED LinkProperties update iface=avf_br0 state=TETHERED lp={InterfaceName: avf_br0 LinkAddresses: [ 10.181.99.162/24 ] DnsAddresses: [ ] Domains: null MTU: 0 Routes: [ 10.181.99.0/24 -> 0.0.0.0 avf_br0 mtu 0 ]}
+HTTP/1.1 503 Service Unavailable
+com.kylinos.agentos/.MainActivity

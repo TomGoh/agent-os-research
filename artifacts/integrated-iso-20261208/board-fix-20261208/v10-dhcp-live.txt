@@ -1,0 +1,73 @@
+tcpdump: listening on avf_br0, link-type EN10MB (Ethernet), snapshot length 410 bytes
+21:13:33.870715 8a:b1:c8:58:2c:22 > ff:ff:ff:ff:ff:ff, ethertype IPv4 (0x0800), length 328: (tos 0xc0, ttl 64, id 0, offset 0, flags [DF], proto UDP (17), length 314)
+    0.0.0.0.68 > 255.255.255.255.67: [udp sum ok] BOOTP/DHCP, Request from 8a:b1:c8:58:2c:22, length 286, xid 0x751e9115, secs 1, Flags [none] (0x0000)
+	  Client-Ethernet-Address 8a:b1:c8:58:2c:22
+	  Vendor-rfc1048 Extensions
+	    Magic Cookie 0x63825363
+	    DHCP-Message (53), length 1: Discover
+	    Client-ID (61), length 7: ether 8a:b1:c8:58:2c:22
+	    Parameter-Request (55), length 17: 
+	      Subnet-Mask (1), Time-Zone (2), Domain-Name-Server (6), Hostname (12)
+	      Domain-Name (15), MTU (26), BR (28), Classless-Static-Route (121)
+	      Default-Gateway (3), Static-Route (33), YD (40), YS (41)
+	      NTP (42), Unknown (119), Classless-Static-Route-Microsoft (249), Unknown (252)
+	      RP (17)
+	    MSZ (57), length 2: 576
+	    Hostname (12), length 8: "kylin-pc"
+21:13:33.874744 5e:d5:9f:d5:5a:dd > 8a:b1:c8:58:2c:22, ethertype IPv4 (0x0800), length 362: (tos 0x0, ttl 64, id 11351, offset 0, flags [DF], proto UDP (17), length 348)
+    10.181.99.162.67 > 10.181.99.169.68: [bad udp cksum 0xde0e -> 0xe205!] BOOTP/DHCP, Reply, length 320, xid 0x751e9115, Flags [none] (0x0000)
+	  Your-IP 10.181.99.169
+	  Server-IP 10.181.99.162
+	  Client-Ethernet-Address 8a:b1:c8:58:2c:22
+	  Vendor-rfc1048 Extensions
+	    Magic Cookie 0x63825363
+	    DHCP-Message (53), length 1: Offer
+	    Server-ID (54), length 4: 10.181.99.162
+	    Lease-Time (51), length 4: 3600
+	    RN (58), length 4: 1800
+	    RB (59), length 4: 3150
+	    Subnet-Mask (1), length 4: 255.255.255.0
+	    BR (28), length 4: 10.181.99.255
+	    Default-Gateway (3), length 4: 10.181.99.162
+	    Domain-Name-Server (6), length 4: 10.181.99.162
+	    Hostname (12), length 8: "kylin-pc"
+	    Vendor-Option (43), length 15: 65.78.68.82.79.73.68.95.77.69.84.69.82.69.68
+21:13:33.877170 8a:b1:c8:58:2c:22 > ff:ff:ff:ff:ff:ff, ethertype IPv4 (0x0800), length 340: (tos 0xc0, ttl 64, id 0, offset 0, flags [DF], proto UDP (17), length 326)
+    0.0.0.0.68 > 255.255.255.255.67: [udp sum ok] BOOTP/DHCP, Request from 8a:b1:c8:58:2c:22, length 298, xid 0x751e9115, secs 1, Flags [none] (0x0000)
+	  Client-Ethernet-Address 8a:b1:c8:58:2c:22
+	  Vendor-rfc1048 Extensions
+	    Magic Cookie 0x63825363
+	    DHCP-Message (53), length 1: Request
+	    Client-ID (61), length 7: ether 8a:b1:c8:58:2c:22
+	    Parameter-Request (55), length 17: 
+	      Subnet-Mask (1), Time-Zone (2), Domain-Name-Server (6), Hostname (12)
+	      Domain-Name (15), MTU (26), BR (28), Classless-Static-Route (121)
+	      Default-Gateway (3), Static-Route (33), YD (40), YS (41)
+	      NTP (42), Unknown (119), Classless-Static-Route-Microsoft (249), Unknown (252)
+	      RP (17)
+	    MSZ (57), length 2: 576
+	    Requested-IP (50), length 4: 10.181.99.169
+	    Server-ID (54), length 4: 10.181.99.162
+	    Hostname (12), length 8: "kylin-pc"
+21:13:33.877750 5e:d5:9f:d5:5a:dd > 8a:b1:c8:58:2c:22, ethertype IPv4 (0x0800), length 362: (tos 0x0, ttl 64, id 11352, offset 0, flags [DF], proto UDP (17), length 348)
+    10.181.99.162.67 > 10.181.99.169.68: [bad udp cksum 0xde0e -> 0xe205!] BOOTP/DHCP, Reply, length 320, xid 0x751e9115, Flags [none] (0x0000)
+	  Your-IP 10.181.99.169
+	  Server-IP 10.181.99.162
+	  Client-Ethernet-Address 8a:b1:c8:58:2c:22
+	  Vendor-rfc1048 Extensions
+	    Magic Cookie 0x63825363
+	    DHCP-Message (53), length 1: ACK
+	    Server-ID (54), length 4: 10.181.99.162
+	    Lease-Time (51), length 4: 3599
+	    RN (58), length 4: 1799
+	    RB (59), length 4: 3149
+	    Subnet-Mask (1), length 4: 255.255.255.0
+	    BR (28), length 4: 10.181.99.255
+	    Default-Gateway (3), length 4: 10.181.99.162
+	    Domain-Name-Server (6), length 4: 10.181.99.162
+	    Hostname (12), length 8: "kylin-pc"
+	    Vendor-Option (43), length 15: 65.78.68.82.79.73.68.95.77.69.84.69.82.69.68
+
+4 packets captured
+4 packets received by filter
+0 packets dropped by kernel

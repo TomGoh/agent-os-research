@@ -1,0 +1,46 @@
+subsystem usbmisc
+    devname uevent_devname
+    dirname /dev
+
+/dev/xhyper               0660   root       system
+/dev/ion        0664   system     system
+/dev/mmcblk0rpmb          0660   system     system
+/dev/trusty-ipc-dev0      0660   system     drmrpc
+/dev/trusty-log0          0660   system     system
+/dev/tee0                 0660   root       system
+/dev/teepriv0             0600   root       root
+# for bluetooth nodes
+/dev/rfkill               0660  bluetooth     wifi
+/dev/rtkbt_dev            0660  bluetooth     net_bt_admin
+
+/dev/aicbt_dev            0660  bluetooth     bluetooth
+/dev/aic_array            0660  bluetooth     bluetooth
+# for camera
+/dev/video*               0660  system        camera
+/dev/media*               0660  system        camera
+/dev/v4l-subdev*          0660  system        camera
+/dev/iio:device*          0660  system        system
+
+# sensors
+#common iio char devices
+/dev/iio:device0 0666 system system
+
+# nfc
+/dev/nxpnfc              0660   nfc        nfc
+
+# Quectel cellular modem (RIL)
+/dev/ttyUSB*             0660   radio      radio
+/dev/ttyACM*             0660   radio      radio
+/dev/cdc-wdm*            0660   radio      radio
+/dev/qcqmi*              0660   radio      radio
+/dev/cdc-acm*            0660   radio      radio
+/dev/mhi_DUN             0660   radio      radio
+/dev/mhi_DIAG            0660   radio      radio
+/dev/mhi_BHI             0660   radio      radio
+/dev/mhi_LOOPBACK        0660   radio      radio
+/dev/mhi_QMI0            0660   radio      radio
+
+# zhangwenchao@kylinos.cn add for power start
+/sys/bus/usb/devices/*   power           0777   root   root
+/sys/bus/usb/devices/*   power/wakeup    0777   root   root
+# zhangwenchao@kylinos.cn add for power end

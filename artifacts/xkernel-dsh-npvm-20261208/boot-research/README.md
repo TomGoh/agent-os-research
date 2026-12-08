@@ -4,9 +4,9 @@
 
 ## 已有证据和构建输入
 
-- 10 月 27 日 QEMU 内宿主通过 XHyper 和普通 crosvm 将 AArch64 x-kernel 启动至 `kylin-x:~#`，执行 `uname -a` 与交互标记/回显成功。参数使用 2 vCPU、256 MiB、`console=ttyS0`、只读盘 0 占位和盘 1 rootfs。该轮没有 VirtIO 网卡。 [测试记录](/home/haoze/Kylin/xhyper-workspace/docs/artifacts/qemu-xkernel-guest-20261027/README.md) · [启动脚本](/home/haoze/Kylin/xhyper-workspace/docs/artifacts/qemu-xkernel-guest-20261027/tools/xk-run.py)
-- 10 月 2 日的麒麟 100 构建使用 `fix/gunyah-coherent-dma` 的 `gunyah_crosvm_defconfig`，打开 DMA 共享池、关闭 KVM MEM_SHARE 和 MMIO_GUARD 两个专用开关。当前通用 `qemu_crosvm_defconfig` 仍打开这两个 KVM 专用开关。使用变基后的对应配置，确认导出的实际配置启用 AArch64、NS16550 MMIO 串口、文件系统、ext4、VirtIO PCI、VirtIO BLK、网络、VirtIO NET 及动态加载器。若启用 `KFEAT_ROOTFS_SECONDARY_BLOCK`，保留占位盘，历史为 8 MiB。 [旧构建身份](/home/haoze/Kylin/xhyper-workspace/docs/artifacts/risotto-20261002/README.md)
-- 冻结版原生 crosvm 的 SHA-256 为 `beb813aa0fb37531c4bffdbf1d309d007b9b1300c011353b8e8f94c7106892ec`，使用 `/dev/xhyper`。T11206 已用平台相同的显式后端参数在独立目录运行 x-kernel，并用私有控制套接字停止。 [冻结产物记录](/home/haoze/Kylin/xhyper-workspace/docs/artifacts/kylin100-compare-20261208-baseline/README.md) · [显式后端证据](/home/haoze/Kylin/xhyper-workspace/docs/artifacts/t11206-platform-crosvm-20261020/README.md)
+- 10 月 27 日，QEMU 中的宿主系统使用 XHyper 和普通 `crosvm` 将 AArch64 x-kernel 启动至 `kylin-x:~#`。`uname -a` 与串口输入回显通过检查。该轮使用 2 个虚拟 CPU、256 MiB 内存、`console=ttyS0`、第一块只读占位盘和第二块系统盘，未安装 VirtIO 网卡。历史工程记录的相对路径为 `xhyper-workspace/docs/artifacts/qemu-xkernel-guest-20261027/`。
+- 10 月 2 日的麒麟 100 构建使用 `fix/gunyah-coherent-dma` 的 `gunyah_crosvm_defconfig`，打开 DMA 共享池并关闭 KVM 的 `MEM_SHARE` 和 `MMIO_GUARD`。当时通用的 `qemu_crosvm_defconfig` 开启了这两个 KVM 开关。后续实测使用变基后的对应配置，确认启用 AArch64、NS16550 MMIO 串口、ext4、VirtIO PCI、VirtIO 块设备、VirtIO 网卡和动态加载器。启用 `KFEAT_ROOTFS_SECONDARY_BLOCK` 时，第一块磁盘应保留占位，本次使用 8 MiB。[实测内核配置](../rebase/.config)
+- 冻结版原生 `crosvm` 的 SHA-256 为 `beb813aa0fb37531c4bffdbf1d309d007b9b1300c011353b8e8f94c7106892ec`，使用 `/dev/xhyper`。此前在 T11206 上已用同样的显式后端参数在独立目录启动 x-kernel，再通过私有控制套接字停止。历史工程记录的相对路径为 `xhyper-workspace/docs/artifacts/t11206-platform-crosvm-20261020/`。[冻结组件来源](../../integrated-iso-20261208/frozen-android-provenance.json) · [本轮实际后端](../board/serial-03.host.txt)
 
 ## Android 直启和串口
 
@@ -42,8 +42,8 @@ ip link set xkdsh0 up
 ip tuntap del dev xkdsh0 mode tap
 ```
 
-显式的 Guest MAC 是必要的。直接指定 crosvm 的 `host-ip,netmask,mac` 只配置宿主 TAP 的 MAC，该路径将 Guest MAC 保持为 `None`，因而不通告 `VIRTIO_NET_F_MAC`。x-kernel 没有该特性时使用全零地址。Android 的现有 init 规则已将 `/dev/net/tun` 链接到 `/dev/tun`。 [crosvm TAP 分支](/home/haoze/Kylin/xhyper-workspace/.wt-gerrit-conflicts-20261208/crosvm-dev/src/crosvm/sys/linux/device_helpers.rs:986) · [VirtIO MAC](/home/haoze/Kylin/xhyper-workspace/.wt-gerrit-conflicts-20261208/crosvm-dev/devices/src/virtio/net.rs:586) · [x-kernel MAC 分支](/home/haoze/Kylin/xkernel-workspace/x-kernel/drivers/devices/virtio/src/net.rs:318) · [静态地址构建参数](/home/haoze/Kylin/xkernel-workspace/x-kernel/xtask/xkmake/src/cli.rs:131)
+实机启动时，需要为虚拟网卡显式提供 MAC。直接指定 `crosvm` 的 `host-ip,netmask,mac` 会设置宿主 TAP 的 MAC。在该路径中，虚拟网卡地址保持 `None`，设备不通告 `VIRTIO_NET_F_MAC`。本次使用的 x-kernel 在未协商该特性时回退到全零地址。Android 初始化规则已将 `/dev/net/tun` 链接到 `/dev/tun`。相关代码位于 `crosvm` 的 `src/crosvm/sys/linux/device_helpers.rs` 与 `devices/src/virtio/net.rs`，以及 x-kernel 的 `drivers/devices/virtio/src/net.rs` 与 `xtask/xkmake/src/cli.rs`。[编译时网络设置](../rebase/.config) · [实机启动参数](../board/serial-03.host.txt)
 
 先以 `ip addr`、`ip route` 和到 `10.0.2.2` 的 TCP 请求验证 virtio-net 及 Linux 套接字。Android 可以在 TAP 地址运行有超时的 `toybox nc -l -s 10.0.2.2 -p 18080`，提供固定的测试数据。宿主专用 TAP 测试不涉及全局 IP 转发、NAT、DNS 或实际 DeepSeek API。需要接通真实模型时，再单独验证 DNS、TLS、路由和受控服务凭据。
 
-相比之下，这个 Dev 源码的 `vm run` raw JSON 加载路径未传递网络字段。直接后端允许单独验证串口和网络，不依赖修改系统管理应用。 [AVF raw 配置](/home/haoze/Kylin/kylin100/kylin100-pt-pd2508-starkylin2.0_dev/packages/modules/Virtualization/android/vm/src/run.rs:283)
+当时开发分支中的 `vm run` 从原始 JSON 配置启动时未传递网络字段，代码入口位于 Virtualization 项目的 `android/vm/src/run.rs`。因此，早期试验直接调用后端来验证串口和网络。[实际启动脚本](../board/run-xkernel.sh)

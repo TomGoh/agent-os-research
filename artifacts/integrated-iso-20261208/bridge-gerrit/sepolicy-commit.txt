@@ -1,0 +1,10 @@
+14510c769118ffed3e14107e3889f4f5fa7dcba7
+e6f3535ae6259ed01872eb9280b41afffd0d3455
+[需求]：#686317 为虚拟机共享网桥补充控制权限
+
+[修改说明]：启用共享网桥时，允许 vmnic 创建和删除网桥、增删 TAP 端口以及读取和设置桥 MAC。
+[影响范围]：启用 AVF 共享网桥的产品。
+
+Change-Id: Icdbf4c2708486a266de6c985991223e080bc0cc0
+Signed-off-by: Haoze Wu <wuhaoze@kylinos.cn>
+

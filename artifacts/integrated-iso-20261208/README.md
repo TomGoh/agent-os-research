@@ -1,6 +1,14 @@
-# 麒麟 100 普通版 Agent OS 整合构建
+# 麒麟 100 的 Agent OS 安装镜像
 
-修订版 R2 已完成构建与本地校验。它修复了 Guest MAC、Guest 冷启动日志量和网桥 MAC 随 TAP 变化三个问题。[实机复测](board-fix-20261208/README.md) · [R2 构建与复现](mac-fix/README.md) · [R2 镜像 SHA-256](mac-fix/SHA256SUMS)
+2026 年 12 月 8 日先后交付了首版与修订后的安装镜像。修订解决了虚拟机网卡缺少有效 MAC、启动期间日志过多，以及一台虚拟机退出时网桥自身地址变化的问题。以下先记录证据位置，再保留首版的构建和交付过程。[项目说明](../../doc/README.md) · [实验档案总目录](../README.md)
+
+| 要查阅的内容 | 对应记录 |
+| --- | --- |
+| 首版的构建输入与镜像回读 | [源码清单](frozen-aosp-manifest.xml) · [参考树及缓存核对](reference.log) · [双入口镜像成员](build-evidence/package/iso-members.tsv) · [双入口引导记录](build-evidence/package/el-torito.txt) · [单入口引导记录](build-evidence/compact-el-torito.txt) |
+| 首次装机故障和逐项修正 | [初始虚拟机状态](board-start-20261208/board-observation.txt) · [初始 DHCP 抓包](board-start-20261208/tap-dhcp.txt) · [修复及复测说明](board-fix-20261208/README.md) |
+| 修订后的安装镜像及复现方法 | [构建、复现与交付](mac-fix/README.md) · [发行镜像文件名和散列](mac-fix/SHA256SUMS) · [Ventoy 写入回读](mac-fix/ventoy-r2-delivery.log) |
+| 修订后重新安装的设备状态 | [实装文件与首次启动](board-r2-install-20261208/first-boot.txt) · [双机联网与正常退出](board-r2-install-20261208/r2-cold-bridge-dual-and-exit.txt) |
+| 共享网桥修复的代码评审 | [父子提交、评审留言与构建结果](bridge-gerrit/README.md) |
 
 本次使用编译机 `compiler` 的 `/data3/ago/agent-os-integrated-20261208`。普通版目标为 `pd2508-bp4a-userdebug`。安装器沿用已冻结的 Compare ISO，默认安装 XHyper Agent OS，保留原 pKVM 对照项。XHyper Host 内核、启动组和 V10 桌面磁盘来自冻结版。
 
@@ -16,7 +24,7 @@
 
 运行镜像需依次核对两台 Guest 的独立 DHCP 租约、DNS 和直接 TLS，App WebView 正常加载 DSH，以及分别关停 V10 和 x-kernel 时另一台持续联网。设备系统重启、ADB 守护进程重启与 Guest 生命周期分开验证。模型凭据由用户首次使用时录入。
 
-## 编译机成品
+## 首版编译机成品
 
 | 项目 | 校验结果 |
 | --- | --- |
@@ -29,9 +37,9 @@
 | 平台签名与 Guest | 两个 APK 的证书同平台证书一致；内核、占位盘和根盘从 `system_ext` 读回的字节与产物相同。 |
 | crosvm 和 V10 | 从新 APEX 提取的 crosvm 与冻结二进制的 SHA-256 一致，V10 与 pKVM 对照载荷通过 ISO 读回。 |
 
-[安装载荷散列](build-evidence/package/flash-images.tsv) · [ISO 成员回读](build-evidence/package/iso-members.tsv) · [Android 审计](build-evidence/receipts/android)
+[安装载荷散列](build-evidence/package/flash-images.tsv) · [ISO 成员回读](build-evidence/package/iso-members.tsv) · [应用签名证书摘要](build-evidence/receipts/android/AgentOs.cert.txt) · [Android 分区原始回读](build-evidence/receipts/android)
 
-## 交付
+## 首版交付过程
 
 本地镜像已在 `~/Kylin/misc/ISO` 发布，并与编译机的 SHA-256 一致。差异传输以冻结 ISO 为参考，匹配约 15.23 GB 数据，从编译机传回约 3.68 GB 内容。[本地传输日志](build-evidence/delta-delivery.log)
 

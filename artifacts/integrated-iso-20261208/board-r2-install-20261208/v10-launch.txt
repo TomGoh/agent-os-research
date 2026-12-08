@@ -1,0 +1,7 @@
+Starting: Intent { act=android.virtualization.VM_LAUNCHER cmp=com.android.virtualization.vmlauncher/.MainActivity }
+Status: ok
+LaunchState: COLD
+Activity: com.android.virtualization.vmlauncher/.MainActivity
+TotalTime: 138
+WaitTime: 139
+Complete

@@ -1,0 +1,68 @@
+2026-12-08T22:02:30+08:00
+ 4322  4290       05:43 crosvm_agent_os
+ 5513  5429       00:48 crosvm_kylinos
+  PID   TID     TIME S NAME                       
+ 5513  5513 00:00:00 S crosvm_kylinos
+ 5513  5546 00:00:00 S crosvm_kylinos
+ 5513  5547 00:00:00 S crosvm_kylinos
+ 5513  5548 00:00:00 S crosvm_kylinos
+ 5513  5549 00:00:00 S crosvm_kylinos
+ 5513  5550 00:00:00 S crosvm_kylinos
+ 5513  5551 00:00:00 S crosvm_kylinos
+ 5513  5570 00:00:00 S crosvm_kylinos
+ 5513  5571 00:00:41 R crosvm_kylinos
+ 5513  5572 00:00:29 R crosvm_kylinos
+ 5513  5573 00:00:23 R crosvm_kylinos
+ 5513  5574 00:00:28 R crosvm_kylinos
+ 5513  5575 00:00:30 R crosvm_kylinos
+ 5513  5576 00:00:26 R crosvm_kylinos
+ 5513  5577 00:00:34 R crosvm_kylinos
+ 5513  5578 00:00:35 R crosvm_kylinos
+ 5513  5579 00:00:00 S crosvm_kylinos
+ 5513  5580 00:00:00 S crosvm_kylinos
+ 5513  5589 00:00:00 S crosvm_kylinos
+ 5513  5599 00:00:00 S crosvm_kylinos
+ 5513  5625 00:00:00 S crosvm_kylinos
+ 5513  5626 00:00:00 S crosvm_kylinos
+ 5513  5629 00:00:00 S crosvm_kylinos
+ 5513  5630 00:00:00 S crosvm_kylinos
+ 5513  5633 00:00:00 S crosvm_kylinos
+ 5513  5634 00:00:00 S crosvm_kylinos
+ 5513  5637 00:00:00 S crosvm_kylinos
+ 5513  5638 00:00:00 S crosvm_kylinos
+ 5513  5641 00:00:00 S crosvm_kylinos
+ 5513  5642 00:00:00 S crosvm_kylinos
+ 5513  5645 00:00:00 S crosvm_kylinos
+rchar: 215933233
+wchar: 8878223
+syscr: 34767
+syscw: 19905
+read_bytes: 235646976
+write_bytes: 9854976
+cancelled_write_bytes: 0
+12-08 22:02:23.856  5407  5519 E CommandHandler:     Connection reset by peer (os error 104) (code -1)
+12-08 22:02:24.796  5407  5582 E CommandHandler:     Connection reset by peer (os error 104) (code -1)
+12-08 22:02:24.868  5407  5519 E CommandHandler:     Connection reset by peer (os error 104) (code -1)
+12-08 22:02:25.576  5407  5583 E VmAgentPro: Connection error, retrying in 2000ms
+12-08 22:02:25.576  5407  5583 E VmAgentPro:     Connection reset by peer (os error 104) (code -1)
+12-08 22:02:25.576  5407  5583 E VmLauncherApp: VmAgentPro error: Connection error: Failed to connect
+12-08 22:02:25.576  5407  5583 E VmLauncherApp:     Connection reset by peer (os error 104)
+12-08 22:02:25.808  5407  5582 E CommandHandler:     Connection reset by peer (os error 104) (code -1)
+12-08 22:02:25.884  5407  5519 E CommandHandler:     Connection reset by peer (os error 104) (code -1)
+12-08 22:02:26.828  5407  5582 E CommandHandler:     Connection reset by peer (os error 104) (code -1)
+12-08 22:02:26.900  5407  5519 E CommandHandler:     Connection reset by peer (os error 104) (code -1)
+12-08 22:02:27.588  5407  5583 E VmAgentPro: Connection error, retrying in 2000ms
+12-08 22:02:27.588  5407  5583 E VmAgentPro:     Connection reset by peer (os error 104) (code -1)
+12-08 22:02:27.588  5407  5583 E VmLauncherApp: VmAgentPro error: Connection error: Failed to connect
+12-08 22:02:27.588  5407  5583 E VmLauncherApp:     Connection reset by peer (os error 104)
+12-08 22:02:27.860  5407  5582 E CommandHandler:     Connection reset by peer (os error 104) (code -1)
+12-08 22:02:27.924  5407  5519 E CommandHandler:     Connection reset by peer (os error 104) (code -1)
+12-08 22:02:28.872  5407  5582 E CommandHandler:     Connection reset by peer (os error 104) (code -1)
+12-08 22:02:28.936  5407  5519 E CommandHandler:     Connection reset by peer (os error 104) (code -1)
+12-08 22:02:29.616  5407  5583 E VmAgentPro: Connection error, retrying in 2000ms
+12-08 22:02:29.616  5407  5583 E VmAgentPro:     Connection reset by peer (os error 104) (code -1)
+12-08 22:02:29.616  5407  5583 E VmLauncherApp: VmAgentPro error: Connection error: Failed to connect
+12-08 22:02:29.616  5407  5583 E VmLauncherApp:     Connection reset by peer (os error 104)
+12-08 22:02:29.888  5407  5582 E CommandHandler:     Connection reset by peer (os error 104) (code -1)
+12-08 22:02:29.960  5407  5519 E CommandHandler:     Connection reset by peer (os error 104) (code -1)
+      {android.net.ip.IpServer@423255b={/172.16.221.10=downstream: 18 (3a:41:9f:e2:10:51), client: /172.16.221.10 (02:00:00:00:08:00)}}

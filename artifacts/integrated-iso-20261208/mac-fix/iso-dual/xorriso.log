@@ -1,0 +1,84 @@
+xorriso 1.5.6 : RockRidge filesystem manipulator, libburnia project.
+
+xorriso : NOTE : Loading ISO image tree from LBA 0
+xorriso : UPDATE :     337 nodes read in 1 seconds
+xorriso : NOTE : Detected El-Torito boot information which currently is set to be discarded
+Drive current: -indev '/home/haoze/Kylin/misc/ISO/Kylin100-Dev-pd2508-Ordinary-XHyper-AgentOS-20261208-ARM64.iso'
+Media current: stdio file, overwriteable
+Media status : is written , is appendable
+Boot record  : El Torito
+Media summary: 1 session, 9235647 data blocks, 17.6g data,  354g free
+Volume id    : 'Kylin100 pd2508 AB'
+Drive current: -outdev '/home/haoze/Kylin/misc/ISO/.agent-os-r2-ihuzre2i/Kylin100-Dev-pd2508-Ordinary-XHyper-AgentOS-R2-20261208-ARM64.iso'
+Media current: stdio file, overwriteable
+Media status : is blank
+Media summary: 0 sessions, 0 data blocks, 0 data,  354g free
+xorriso : WARNING : -volid text problematic as automatic mount point name
+xorriso : WARNING : -volid text does not comply to ISO 9660 / ECMA 119 rules
+xorriso : NOTE : Replayed 7 boot related commands
+xorriso : UPDATE :       1 files added in 1 seconds
+Added to ISO image: file '/images-xhyper/super.tar.gz'='/home/haoze/Kylin/misc/ISO/.agent-os-r2-receive.cyLqvTBd/inputs/super.tar.gz'
+xorriso : UPDATE :       1 files added in 1 seconds
+Added to ISO image: file '/build-info/BUILD-IDENTITY.txt'='/home/haoze/Kylin/agent-os/artifacts/integrated-iso-20261208/mac-fix/iso-dual/BUILD-IDENTITY.txt'
+xorriso : UPDATE :       1 files added in 1 seconds
+Added to ISO image: file '/build-info/flash-images.tsv'='/home/haoze/Kylin/agent-os/artifacts/integrated-iso-20261208/mac-fix/iso-dual/flash-images.tsv'
+xorriso : NOTE : Copying to System Area: 1 bytes from file '/dev/zero'
+xorriso : UPDATE : Writing:      49152s    0.5%   fifo 100%  buf  50%
+xorriso : UPDATE : Writing:     170048s    1.8%   fifo 100%  buf  50%  446.3xD 
+xorriso : UPDATE : Writing:     320960s    3.5%   fifo 100%  buf  50%  222.9xD 
+xorriso : UPDATE : Writing:     483328s    5.2%   fifo 100%  buf  50%  239.8xD 
+xorriso : UPDATE : Writing:     872416s    9.4%   fifo   0%  buf  50%  574.6xD 
+xorriso : UPDATE : Writing:    1243217s   13.5%   fifo  13%  buf  50%  547.7xD 
+xorriso : UPDATE : Writing:    1630269s   17.7%   fifo 100%  buf  50%  571.6xD 
+xorriso : UPDATE : Writing:    2085856s   22.6%   fifo  25%  buf  50%  672.8xD 
+xorriso : UPDATE : Writing:    2449408s   26.5%   fifo  87%  buf  50%  536.9xD 
+xorriso : UPDATE : Writing:    2734736s   29.6%   fifo  53%  buf  50%  421.4xD 
+xorriso : UPDATE : Writing:    3178496s   34.4%   fifo 100%  buf  50%  655.2xD 
+xorriso : UPDATE : Writing:    3452896s   37.4%   fifo   0%  buf  50%  405.2xD 
+xorriso : UPDATE : Writing:    3563488s   38.6%   fifo   0%  buf  50%  163.3xD 
+xorriso : UPDATE : Writing:    3676720s   39.8%   fifo  99%  buf  50%  167.2xD 
+xorriso : UPDATE : Writing:    3715520s   40.2%   fifo 100%  buf  50%   57.3xD 
+xorriso : UPDATE : Writing:    3754496s   40.7%   fifo  73%  buf  50%   57.6xD 
+xorriso : UPDATE : Writing:    3801056s   41.2%   fifo   0%  buf  50%   68.8xD 
+xorriso : UPDATE : Writing:    3846112s   41.6%   fifo   0%  buf  50%   66.5xD 
+xorriso : UPDATE : Writing:    3888880s   42.1%   fifo 100%  buf  50%   63.2xD 
+xorriso : UPDATE : Writing:    3942128s   42.7%   fifo 100%  buf  50%   78.6xD 
+xorriso : UPDATE : Writing:    3977184s   43.1%   fifo   0%  buf  50%   57.5xD 
+xorriso : UPDATE : Writing:    4017856s   43.5%   fifo  14%  buf  50%   60.1xD 
+xorriso : UPDATE : Writing:    4060848s   44.0%   fifo  54%  buf  50%   63.5xD 
+xorriso : UPDATE : Writing:    4104160s   44.4%   fifo   0%  buf  50%   64.0xD 
+xorriso : UPDATE : Writing:    4145120s   44.9%   fifo   0%  buf  50%   60.5xD 
+xorriso : UPDATE : Writing:    4202352s   45.5%   fifo   5%  buf  50%   84.5xD 
+xorriso : UPDATE : Writing:    4256672s   46.1%   fifo 100%  buf  50%   80.2xD 
+xorriso : UPDATE : Writing:    4320656s   46.8%   fifo 100%  buf  50%   94.5xD 
+xorriso : UPDATE : Writing:    4370400s   47.3%   fifo   0%  buf  50%   73.4xD 
+xorriso : UPDATE : Writing:    4423648s   47.9%   fifo   0%  buf  50%   78.6xD 
+xorriso : UPDATE : Writing:    4485088s   48.6%   fifo   0%  buf  50%   90.7xD 
+xorriso : UPDATE : Writing:    4639664s   50.2%   fifo  52%  buf  50%  228.3xD 
+xorriso : UPDATE : Writing:    4898816s   53.0%   fifo 100%  buf  50%  382.7xD 
+xorriso : UPDATE : Writing:    5136384s   55.6%   fifo 100%  buf  50%  350.8xD 
+xorriso : UPDATE : Writing:    5440465s   58.9%   fifo  99%  buf  50%  449.1xD 
+xorriso : UPDATE : Writing:    5795808s   62.8%   fifo   0%  buf  50%  524.7xD 
+xorriso : UPDATE : Writing:    6161376s   66.7%   fifo  99%  buf  50%  539.8xD 
+xorriso : UPDATE : Writing:    6595320s   71.4%   fifo  99%  buf  50%  640.9xD 
+xorriso : UPDATE : Writing:    6741984s   73.0%   fifo   0%  buf  50%  216.6xD 
+xorriso : UPDATE : Writing:    6946816s   75.2%   fifo  55%  buf  50%  302.5xD 
+xorriso : UPDATE : Writing:    7413840s   80.3%   fifo 100%  buf  50%  689.7xD 
+xorriso : UPDATE : Writing:    7864320s   85.2%   fifo 100%  buf  50%  665.3xD 
+xorriso : UPDATE : Writing:    8298496s   89.9%   fifo 100%  buf  50%  641.2xD 
+xorriso : UPDATE : Writing:    8734704s   94.6%   fifo  66%  buf  50%  644.2xD 
+xorriso : UPDATE : Writing:    9231184s   99.9%   fifo   0%  buf  50%  733.2xD 
+ISO image produced: 9235647 sectors
+Written to medium : 9235808 sectors at LBA 32
+Writing to '/home/haoze/Kylin/misc/ISO/.agent-os-r2-ihuzre2i/Kylin100-Dev-pd2508-Ordinary-XHyper-AgentOS-R2-20261208-ARM64.iso' completed successfully.
+
+xorriso : NOTE : Re-assessing -outdev '/home/haoze/Kylin/misc/ISO/.agent-os-r2-ihuzre2i/Kylin100-Dev-pd2508-Ordinary-XHyper-AgentOS-R2-20261208-ARM64.iso'
+xorriso : NOTE : Loading ISO image tree from LBA 0
+xorriso : UPDATE :     337 nodes read in 1 seconds
+xorriso : NOTE : Detected El-Torito boot information which currently is set to be replaced by new boot image
+Drive current: -dev '/home/haoze/Kylin/misc/ISO/.agent-os-r2-ihuzre2i/Kylin100-Dev-pd2508-Ordinary-XHyper-AgentOS-R2-20261208-ARM64.iso'
+Media current: stdio file, overwriteable
+Media status : is written , is appendable
+Boot record  : El Torito
+Media summary: 1 session, 9235647 data blocks, 17.6g data,  336g free
+Volume id    : 'Kylin100 pd2508 AB'

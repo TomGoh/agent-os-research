@@ -1,19 +1,19 @@
-# Agent OS R2 安装镜像构建记录
+# Agent OS 修订安装镜像构建记录
 
-R2 收录三项改动。AVF 为共享网桥上的各虚拟机显式配置单播 MAC，vmnic 在创建共享网桥时固定其 MAC 并保留本地转发表项，x-kernel 启动日志等级配置为 `warn`。产物审计以实机验证的 virtmgr 和 VM 配置散列、最终编译的 vmnic 散列作为输入，并与冻结版核对 crosvm 和三项 Guest 静态载荷。实机使用独立网络命名空间验证了内核创建网桥及固定 MAC 的行为。
+修订后的镜像包含三个改动。Android 虚拟化框架为共享网桥上的各虚拟机显式配置单播 MAC。网络管理服务 `vmnic` 在创建网桥时固定其 MAC，同时初始化本地转发表项。x-kernel 启动日志等级改为 `warn`。分区审计核对了 `virtmgr`、`vmnic` 和虚拟机配置，并与冻结版本核对 `crosvm`、虚拟机内核、占位盘和系统盘。[装机后的验收](../board-r2-install-20261208/README.md)
 
 ## 发布结果
 
 两个成品位于 `~/Kylin/misc/ISO`，整盘 SHA-256 校验列在 [SHA256SUMS](SHA256SUMS)，每个文件还有同目录的 `.iso.sha256`。[发布日志](publish.log)
 
-| 文件 | 大小 | 安装项 |
+| 镜像 | 字节数 | 安装项 |
 | --- | ---: | --- |
-| `Kylin100-Dev-pd2508-Ordinary-XHyper-AgentOS-R2-20261208-ARM64.iso` | 18,915,000,320 字节 | XHyper Agent OS，冻结 pKVM 对照 |
-| `Kylin100-Dev-pd2508-Ordinary-XHyper-AgentOS-Compact-R2-20261208-ARM64.iso` | 14,818,082,816 字节 | XHyper Agent OS |
+| 双入口安装镜像 | 18,915,000,320 | XHyper Agent OS、原有 pKVM 对照 |
+| 单入口安装镜像 | 14,818,082,816 | XHyper Agent OS |
 
-双入口回读 19 项成员，单入口回读 16 项成员。两者的 UEFI El Torito 引导记录、V10 镜像链接、启动载荷和新 `super.tar.gz` 均通过校验。双入口保留冻结 pKVM 三项安装载荷。差异传输复用了原归档的 4.64 GB 内容，实际从编译机接收约 54.6 MB。[双入口回读](iso-dual/iso-members.tsv) · [单入口回读](iso-compact/iso-members.tsv) · [动态分区审计](compiler/logs/audit.log) · [板测记录](../board-fix-20261208/README.md)
+双入口回读 19 项成员，单入口回读 16 项成员。两者的 UEFI 引导记录、V10 镜像链接、启动载荷和新 `super.tar.gz` 均通过校验。双入口包含三个冻结的 pKVM 安装载荷。差异传输复用了原归档的 4.64 GB 内容，实际从编译机接收约 54.6 MB。[双入口成员回读](iso-dual/iso-members.tsv) · [单入口成员回读](iso-compact/iso-members.tsv) · [双入口引导记录](iso-dual/el-torito.txt) · [单入口引导记录](iso-compact/el-torito.txt) · [动态分区审计](compiler/logs/audit.log) · [修订后的虚拟机配置回读](compiler/receipts/android/xkernel_vm.json)
 
-双入口 R2 已写入 Ventoy 数据卷根目录，整份文件的 SHA-256 回读与本地一致。Windows 于 2026-12-08 21:45:21 安全弹出该盘。[Ventoy 交付日志](ventoy-r2-delivery.log)
+双入口安装镜像已写入 Ventoy 数据卷根目录，整份文件的 SHA-256 回读与本地一致。Windows 于 2026 年 12 月 8 日 21:45:21 安全弹出该盘。[Ventoy 交付日志](ventoy-r2-delivery.log)
 
 ## 重构方法
 

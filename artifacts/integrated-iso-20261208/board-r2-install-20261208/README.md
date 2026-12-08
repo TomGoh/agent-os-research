@@ -1,4 +1,4 @@
-# 装机后的 R2 实机验收
+# 从修订安装镜像装机后的实机验收
 
 2026 年 12 月 8 日在 `10.42.27.18` 的已安装系统上验证。设备重启后的 boot ID 为 `afbc568d-5c86-43d2-8e92-813297c9db65`。运行中 `virtmgr`、`vmnic` 的可执行文件散列与安装产物一致，`xkernel_vm.json` 也与安装产物一致。三处文件均来自启动时挂载的安装分区。[冷启产物、进程和网桥回读](first-boot.txt)
 
@@ -12,6 +12,6 @@
 
 实装 `vmnic` 首次创建 `avf_br0` 时自动设置 `3a:41:9f:e2:10:51`，`addr_assign_type=3`，网关为 `172.16.221.47/24`。[冷启网桥回读](first-boot.txt)
 
-V10 由正常启动入口创建，运行的 `virtmgr` 同样与 R2 成品匹配，内存为 `6144 MiB`，CID `2049`、MAC `02:00:00:00:08:01`。冷盘首次启动约 64 秒时，V10 的 `enp0s13` 获得 `172.16.221.11/24`，默认路由经 `172.16.221.47`，无凭据直连 DeepSeek `/models` 收到 `401`。V10 使用同一个新桥，Android 同时保持首个 x-kernel 实例运行。HTTPS 探测覆盖 DNS、TLS 和 HTTP，可用模型 Key 的实际会话由用户验证。[V10 启动与网络](r2-v10-and-agent-os.txt) · [冷盘启动进度](v10-cold-wait.txt)
+V10 由正常启动入口创建，运行的 `virtmgr` 同样与安装产物匹配，内存为 `6144 MiB`，CID `2049`、MAC `02:00:00:00:08:01`。冷盘首次启动约 64 秒时，V10 的 `enp0s13` 获得 `172.16.221.11/24`，默认路由经 `172.16.221.47`，无凭据直连 DeepSeek `/models` 收到 `401`。V10 使用同一个新桥，Android 同时保持首个 x-kernel 实例运行。HTTPS 探测覆盖 DNS、TLS 和 HTTP，使用实际模型凭据的会话仍待验证。[V10 启动与网络](r2-v10-and-agent-os.txt) · [冷盘启动进度](v10-cold-wait.txt) · [等待期间的进程和网卡采样](v10-cold-observe.txt)
 
 两台 Guest 同时运行时，Tethering 表分别列出 `172.16.221.10` 和 `172.16.221.11`，对应 `avf_tap_2048` 和 `avf_tap_2049`。期间，x-kernel 的 GitHub HTTPS 查询和 V10 的 DeepSeek HTTPS 查询都通过。`22:03:02` 发出 V10 Guest `poweroff` 请求，`22:03:17` 的 V10 crosvm 退出码为 `0`，随后只移除了 `avf_tap_2049`。桥 MAC 和 `addr_assign_type=3` 保持不变，原 x-kernel PID `4322`、CID `2048` 和 `READY` 状态保持，随后同一 GitHub HTTPS 查询再次通过。验收结束时 App 仍在前台，x-kernel 保持运行供用户继续操作。[双 Guest、正常关机和出网复测](r2-cold-bridge-dual-and-exit.txt)

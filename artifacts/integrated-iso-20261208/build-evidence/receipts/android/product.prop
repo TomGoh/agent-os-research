@@ -1,0 +1,127 @@
+####################################
+# from generate-common-build-props
+# These properties identify this partition image.
+####################################
+ro.product.product.brand=GreatWall
+ro.product.product.device=pd2508
+ro.product.product.manufacturer=unknown
+ro.product.product.model=GreatWall Computer
+ro.product.product.name=pd2508
+ro.product.build.date=Tue Dec  8 12:04:03 UTC 2026
+ro.product.build.date.utc=1796731443
+ro.product.build.fingerprint=GreatWall/pd2508/pd2508:16/BP4A.251205.006/eng.root_1796731443:userdebug/dev-keys
+ro.product.build.id=BP4A.251205.006
+ro.product.build.tags=dev-keys
+ro.product.build.type=userdebug
+ro.product.build.version.incremental=eng.root_1796731443
+ro.product.build.version.release=16
+ro.product.build.version.release_or_codename=16
+ro.product.build.version.sdk=36
+ro.product.build.version.sdk_full=36.1
+####################################
+# from gen_build_prop.py:generate_build_info
+####################################
+# begin build properties
+ro.build.id=BP4A.251205.006
+ro.build.display.id=pd2508-userdebug 16 BP4A.251205.006 eng.root_1796731443 dev-keys
+ro.build.version.incremental=eng.root_1796731443
+ro.build.version.sdk=36
+ro.build.version.sdk_full=36.1
+ro.build.version.preview_sdk=0
+ro.build.version.preview_sdk_fingerprint=REL
+ro.build.version.codename=REL
+ro.build.version.all_codenames=REL
+ro.build.version.known_codenames=Base,Base11,Cupcake,Donut,Eclair,Eclair01,EclairMr1,Froyo,Gingerbread,GingerbreadMr1,Honeycomb,HoneycombMr1,HoneycombMr2,IceCreamSandwich,IceCreamSandwichMr1,JellyBean,JellyBeanMr1,JellyBeanMr2,Kitkat,KitkatWatch,Lollipop,LollipopMr1,M,N,NMr1,O,OMr1,P,Q,R,S,Sv2,Tiramisu,UpsideDownCake,VanillaIceCream,Baklava
+ro.build.version.release=16
+ro.build.version.release_or_codename=16
+ro.build.version.release_or_preview_display=16
+ro.build.version.security_patch=2025-12-05
+ro.build.version.base_os=
+ro.build.version.min_supported_target_sdk=28
+ro.build.date=Tue Dec  8 12:04:03 UTC 2026
+ro.build.date.utc=1796731443
+ro.build.type=userdebug
+ro.build.user=root
+ro.build.host=bfdef616a5d1
+ro.build.tags=dev-keys
+ro.build.flavor=pd2508-userdebug
+# ro.product.cpu.abi and ro.product.cpu.abi2 are obsolete,
+# use ro.product.cpu.abilist instead.
+ro.product.cpu.abi=arm64-v8a
+ro.product.locale=en-US
+ro.wifi.channels=
+# Do not try to parse description or thumbprint
+ro.build.description=pd2508-userdebug 16 BP4A.251205.006 eng.root_1796731443 dev-keys
+# end build properties
+####################################
+# from device/starkylin/common/bluetooth/bluetooth.prop
+####################################
+# The Bluetooth profiles that kylin100 expect to have enabled.
+bluetooth.profile.a2dp.sink.enabled=true
+bluetooth.profile.avrcp.controller.enabled=true
+bluetooth.profile.a2dp.source.enabled=true
+bluetooth.profile.avrcp.target.enabled=true
+bluetooth.profile.gatt.enabled=true
+bluetooth.profile.bas.client.enabled=true
+bluetooth.profile.hfp.ag.enabled=true
+bluetooth.profile.hfp.hf.enabled=true
+# The sndscortk ALSA HFP bridge is validated for CVSD (8 kHz), not mSBC.
+# Keep HF features 0x01..0x40; omit codec negotiation (0x80).
+bluetooth.hfp.hf_client_features.config=127
+# Keep the vendor SCO PCM path rather than the software HFP datapath.
+bluetooth.hfp.software_datapath.enabled=false
+bluetooth.profile.map.client.enabled=true
+bluetooth.profile.pan.nap.enabled=true
+bluetooth.profile.pan.panu.enabled=true
+bluetooth.profile.pbap.client.enabled=true
+bluetooth.device.class_of_device=124,1,12
+####################################
+# from variable ADDITIONAL_PRODUCT_PROPERTIES
+####################################
+ro.product.build.16k_page.enabled=false
+ro.product.page_size=4096
+ro.build.characteristics=tablet
+ro.product.ab_ota_partitions=boot,odm,product,system,system_dlkm,system_ext,vbmeta,vendor,vendor_dlkm
+ro.product.cpu.pagesize.max=16384
+# Value overridden by post_process_props.py. Original value: default
+ro.dalvik.vm.enable_uffd_gc=true
+####################################
+# from variable PRODUCT_PRODUCT_PROPERTIES
+####################################
+persist.wm.extensions.enabled=true
+ro.config.ringtone=Ring_Synth_04.ogg
+ro.config.notification_sound=pixiedust.ogg
+ro.com.android.dataroaming=true
+persist.wm.extensions.activity_embedding_guard_with_android_15=false
+traced.relay_producer_port=vsock://-1:2010
+ro.boot.wificountrycode=CN
+persist.debug.dalvik.vm.jdwp.enabled=1
+persist.first.boot_completed=0
+persist.wm.debug.desktop_use_rounded_corners=false
+persist.sys.fuse.passthrough.enable=true
+mmd.zram.enabled=true
+mmd.zram.writeback.enabled=true
+mmd.zram.writeback.huge_idle.enabled=true
+mmd.zram.writeback.idle.enabled=true
+mmd.zram.writeback.huge.enabled=true
+mmd.zram.writeback.limit.enabled=true
+mmd.zram.recompression.enabled=true
+mmd.zram.recompression.huge_idle.enabled=true
+mmd.zram.recompression.idle.enabled=true
+mmd.zram.recompression.huge.enabled=true
+mmd.zram.writeback.backoff_seconds=600
+mmd.zram.writeback.ondemand.enabled=true
+mmd.zram.writeback.ondemand.util_threshold_percent=85
+mmd.zram.recompression.backoff_seconds=60
+mmd.zram.size=50%
+mmd.zram.comp_algorithm=zstd
+mmd.zram.recompression.algorithm=zstd
+mmd.zram.writeback.device_size=6442450944
+mmd.zram.writeback.max_bytes=6442450944
+mmd.zram.writeback.max_bytes_per_day=6442450944
+mm.zram.maintenance.require_device_idle=false
+mm.zram.maintenance.require_battery_not_low=false
+ro.product.kylinx.model=长城笔记本
+ro.product.kylinx.hardware=N90F3
+ro.phytium.idle_for_phytium=true
+# end of file

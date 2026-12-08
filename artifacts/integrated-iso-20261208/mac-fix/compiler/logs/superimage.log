@@ -1,0 +1,26 @@
+2026-12-08T21:15:25+08:00
+[  7% 1/13 5.940 elapsed] Install: out-iso-pkvm/target/product/pd2508/apex/com.android.virt/bin/vmnic
+[ 15% 2/13 7.792 elapsed] //packages/modules/Virtualization/build/apex:com.android.virt apex [common]
+[ 23% 3/13 7.918 elapsed] run apex_linkerconfig_validation
+[ 30% 4/13 8.639 elapsed] run host_apex_verifier
+[ 38% 5/13 8.745 elapsed] //packages/modules/Virtualization/build/apex:com.android.virt signapk [common]
+[ 46% 6/13 8.779 elapsed] run apex_elf_checker --unwanted
+[ 53% 7/13 8.814 elapsed] Install: out-iso-pkvm/target/product/pd2508/system/apex/com.android.virt.apex
+[ 61% 8/13 9.285 elapsed] Creating linker config: out-iso-pkvm/target/product/pd2508/system/etc/linker.config.pb
+[ 69% 9/13 9.592 elapsed] run apex_sepolicy_tests
+[ 76% 10/13 11.707 elapsed] Installed file list: out-iso-pkvm/target/product/pd2508/installed-files.txt
+[ 84% 11/13 64.992 elapsed] Target system fs image: out-iso-pkvm/target/product/pd2508/obj/PACKAGING/system_intermediates/system.img
+[ 92% 12/13 68.320 elapsed] Install system fs image: out-iso-pkvm/target/product/pd2508/system.img
+[100% 13/13 79.939 elapsed] Target super fs image for debug: out-iso-pkvm/target/product/pd2508/super.img
+2026-12-08 13:16:34 - build_super_image.py - INFO    : Building super image from info dict...
+2026-12-08 13:16:34 - common.py - INFO    :   Running: "/data3/ago/kylin100/out-iso-pkvm/host/linux-x86/bin/lpmake --metadata-size 65536 --super-name super --metadata-slots 3 --virtual-ab --device super:12884901888 --group pd2508_dynamic_partitions_a:12880707584 --group pd2508_dynamic_partitions_b:12880707584 --partition system_a:readonly:4729929728:pd2508_dynamic_partitions_a --image system_a=out-iso-pkvm/target/product/pd2508/system.img --partition system_b:readonly:0:pd2508_dynamic_partitions_b --partition system_ext_a:readonly:2782294016:pd2508_dynamic_partitions_a --image system_ext_a=out-iso-pkvm/target/product/pd2508/system_ext.img --partition system_ext_b:readonly:0:pd2508_dynamic_partitions_b --partition product_a:readonly:272830464:pd2508_dynamic_partitions_a --image product_a=out-iso-pkvm/target/product/pd2508/product.img --partition product_b:readonly:0:pd2508_dynamic_partitions_b --partition vendor_a:readonly:314572800:pd2508_dynamic_partitions_a --image vendor_a=out-iso-pkvm/target/product/pd2508/vendor.img --partition vendor_b:readonly:0:pd2508_dynamic_partitions_b --partition odm_a:readonly:999424:pd2508_dynamic_partitions_a --image odm_a=out-iso-pkvm/target/product/pd2508/odm.img --partition odm_b:readonly:0:pd2508_dynamic_partitions_b --partition system_dlkm_a:readonly:348160:pd2508_dynamic_partitions_a --image system_dlkm_a=out-iso-pkvm/target/product/pd2508/system_dlkm.img --partition system_dlkm_b:readonly:0:pd2508_dynamic_partitions_b --partition vendor_dlkm_a:readonly:348160:pd2508_dynamic_partitions_a --image vendor_dlkm_a=out-iso-pkvm/target/product/pd2508/vendor_dlkm.img --partition vendor_dlkm_b:readonly:0:pd2508_dynamic_partitions_b --output out-iso-pkvm/target/product/pd2508/super.img"
+2026-12-08 13:16:45 - common.py - INFO    : Invalid sparse file format at header magic
+Invalid sparse file format at header magic
+Invalid sparse file format at header magic
+Invalid sparse file format at header magic
+Invalid sparse file format at header magic
+Invalid sparse file format at header magic
+Invalid sparse file format at header magic
+2026-12-08 13:16:45 - build_super_image.py - INFO    : Done writing image out-iso-pkvm/target/product/pd2508/super.img
+2026-12-08T21:16:46+08:00
+2026-12-08T21:16:46+08:00

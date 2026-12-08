@@ -1,0 +1,36 @@
+2026-12-08T21:15:40+08:00
+MemTotal:       13261652 kB
+MemFree:         3737252 kB
+MemAvailable:   10322492 kB
+Unevictable:        6148 kB
+Mlocked:            6148 kB
+SwapTotal:       6630820 kB
+SwapFree:        6419620 kB
+Slab:             374928 kB
+SUnreclaim:       235256 kB
+VmallocUsed:      159272 kB
+AnonHugePages:         0 kB
+ShmemHugePages:   516096 kB
+ShmemPmdMapped:   516096 kB
+CmaTotal:          16384 kB
+CmaFree:            5264 kB
+MemTotal:       13261652 kB
+CmaTotal:          16384 kB
+CmaFree:            5264 kB
+GreatWall Computer
+pd2508
+0
+always [madvise] never
+always within_size [advise] never deny force
+Max locked memory         unlimited            unlimited            bytes     
+VmPeak:	13412400 kB
+VmSize:	13412400 kB
+VmLck:	   23536 kB
+VmPin:	       0 kB
+VmRSS:	  560096 kB
+RssShmem:	  538892 kB
+[    1.495876] xhyper: RM init: discovery mode=ACPI
+[    1.495878] xhyper: RM info-area entry: tx_cap=0x1 rx_cap=0x2 tx_virq=960 rx_virq=961
+[    1.495898] xhyper: RM transport: tx_irq=116 rx_irq=117
+[    1.496781] xhyper: RM init complete: /dev/xhyper registered
+[    1.738413] BOOT_IMAGE=/xhyper.img

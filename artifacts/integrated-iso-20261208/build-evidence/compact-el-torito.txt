@@ -1,0 +1,16 @@
+El Torito catalog  : 85  1
+El Torito cat path : /boot.catalog
+El Torito images   :   N  Pltf  B   Emul  Ld_seg  Hdpt  Ldsiz         LBA
+El Torito boot img :   1  UEFI  y   none  0x0000  0x00  57344          86
+El Torito img path :   1  /boot/grub/efi.img
+xorriso 1.5.6 : RockRidge filesystem manipulator, libburnia project.
+
+xorriso : NOTE : Loading ISO image tree from LBA 0
+xorriso : UPDATE :     334 nodes read in 1 seconds
+xorriso : NOTE : Detected El-Torito boot information which currently is set to be discarded
+Drive current: -indev '/home/haoze/Kylin/misc/ISO/Kylin100-Dev-pd2508-Ordinary-XHyper-AgentOS-Compact-20261208-ARM64.iso.partial'
+Media current: stdio file, overwriteable
+Media status : is written , is appendable
+Boot record  : El Torito
+Media summary: 1 session, 7235197 data blocks, 13.8g data,  358g free
+Volume id    : 'Kylin100 pd2508 AB'

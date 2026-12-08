@@ -10,6 +10,7 @@
 | 上板安装后怎样验证 | [实机验收手册](doc/validation.md) |
 | 配置项、端口和源码在哪里 | [实现与配置](doc/implementation.md) |
 | 怎样重做安装镜像 | [镜像构建、交付与校验](artifacts/integrated-iso-20261208/mac-fix/README.md) |
+| 怎样查找构建、板测和评审证据 | [实验档案总目录](artifacts/README.md) |
 
 ## 获取源码和重建虚拟机文件
 

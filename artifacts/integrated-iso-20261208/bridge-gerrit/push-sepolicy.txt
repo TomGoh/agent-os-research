@@ -1,0 +1,15 @@
+** WARNING: connection is not using a post-quantum key exchange algorithm.
+** This session may be vulnerable to "store now, decrypt later" attacks.
+** The server may need to be upgraded. See https://openssh.com/pq.html
+remote: remote: Processing changes: refs: 1, new: 1        remote: Processing changes: refs: 1, new: 1, done            
+remote: commit 14510c7: 当前提交用户: wuhaoze        
+remote: 当前提交项目: 2030/kylin100/platform/system/sepolicy        
+remote: commit msg ok        
+remote: 
+remote: SUCCESS        
+remote: 
+remote:   https://code.kylinos.cn:443/c/2030/kylin100/platform/system/sepolicy/+/363012 [需求]：#686317 为虚拟机共享网桥补充控制权限 [NEW]        
+remote: 
+To ssh://code.kylinos.cn:29418/2030/kylin100/platform/system/sepolicy
+*	HEAD:refs/for/pt-pd2508-starkylin2.0_dev%topic=avf-vm-bridge-network	[new reference]
+Done

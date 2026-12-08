@@ -1,0 +1,15 @@
+Inode: 60   Type: regular    Mode:  0644   Flags: 0x80000
+Generation: 0    Version: 0x00000000:00000000
+User:     0   Group:     0   Project:     0   Size: 12685329
+File ACL: 0
+Links: 1   Blockcount: 24592
+Fragment:  Address: 0    Number: 0    Size: 0
+ ctime: 0x6b17f0bd:00000000 -- Tue Dec  8 19:57:49 2026
+ atime: 0x6b17f0bd:00000000 -- Tue Dec  8 19:57:49 2026
+ mtime: 0x6b17f0bd:00000000 -- Tue Dec  8 19:57:49 2026
+crtime: 0x6b17f269:00000000 -- Tue Dec  8 20:04:57 2026
+Size of extra inode fields: 32
+Extended attributes:
+  security.selinux (26) = "u:object_r:system_file:s0\000"
+EXTENTS:
+(ETB0):7796, (0-3064):4724-7788, (3071):7789, (3075-3076):7790-7791, (3080-3082):7792-7794, (3095):7795, (3096):7797

@@ -1,6 +1,6 @@
 # 非保护 x-kernel 与 DeepSeek Harness 实机验证
 
-2026-12-08，使用冻结的麒麟 100 普通版 Compare ISO 的 XHyper 入口，在 `10.42.27.18` 上启动 ARM64 x-kernel，并运行 DeepSeek Harness 的 CLI 和 Web 界面。测试从 `/data/local/tmp/xkernel-dsh-20261208` 直接启动虚拟机，使用系统自带 crosvm、私有控制套接字和专用 TAP。宿主 Boot ID 和运行组件散列前后一致，实验 VM 关机后清除了 TAP 和控制套接字。[冻结基线](/home/haoze/Kylin/xhyper-workspace/docs/artifacts/kylin100-compare-20261208-baseline/README.md) · [板端最终状态](board/final-host-state.txt)
+2026 年 12 月 8 日，使用麒麟 100 普通版对照安装镜像的 XHyper 入口，在 `10.42.27.18` 上启动 ARM64 x-kernel，并运行 DeepSeek Harness 的命令行和网页界面。测试从 `/data/local/tmp/xkernel-dsh-20261208` 直接启动虚拟机，使用系统自带 `crosvm`、独立控制套接字和专用 TAP 接口。宿主启动标识和组件散列前后一致，实验虚拟机关机后清除了 TAP 和控制套接字。[对照安装镜像的组件来源](../integrated-iso-20261208/frozen-android-provenance.json) · [板端最终状态](board/final-host-state.txt)
 
 ## 来源和构建
 
@@ -15,6 +15,10 @@
 - Guest 通过 `eth0` 的 `10.0.2.15/24` 向宿主专用 TAP `10.0.2.2` 发出 HTTP 请求，返回状态 `200` 和预设正文。DSH Web 在 Guest 的 `127.0.0.1:3080` 启动。匿名请求返回 `401`，本地启动令牌换取会话返回 `303`，带会话的请求返回 `200` 和 HTML。测试未记录令牌。此轮使用隔离的 TCP 网络和本地 Web 认证，未调用 DeepSeek 模型 API。[最终检查结果](board/run-03.log)
 - 首轮已启动 x-kernel 并运行 DSH CLI，因测试脚本预设 `curl` 和 `poweroff` 命令名而未完成验收。第二轮改用 Node HTTP 和 BusyBox 关机，确认了 TAP 通信与服务启动，Web 检查观察到默认的匿名 `401`。最后一轮按 DSH 自身的正常认证流程验证 `401 → 303 → 200`，并完成 Guest 正常关机、crosvm 状态 0 退出。第二轮日志中的一次性本地启动链接已脱敏。[首轮](board/run-01.log) · [第二轮](board/run-02.log) · [最终轮](board/run-03.log)
 
-复测使用本目录的启动、传输和串口脚本。根盘按内核配置放在第二块 virtio 盘，第一块只读占位。板端根盘是可写试验副本，存档的根盘保持原始校验值。[启动参数依据](boot-research/README.md) · [启动脚本](board/run-xkernel.sh) · [根盘传输脚本](board/deploy-rootfs.sh) · [串口检查脚本](board/check-console.py)
+## 复现所需文件
 
-同日验证了 Android PC 自带浏览器访问 Guest 内的 DSH。另一个实验 VM 已转入后台运行，Android 回环入口为 `http://127.0.0.1:13080/`。[浏览器启动和运行记录](browser/README.md)
+先按[内核构建](rebase/README.md)和[系统盘构建](rootfs/README.md)生成 `rebase/kernel.bin` 及 `rootfs/output/xkernel-rootfs-dsh-glibc-aarch64.img`，并对照[试验产物校验表](SHA256SUMS)。内核配置要求把系统盘放在第二块虚拟盘上，第一块为 8 MiB 的全零只读占位盘。可以用 `truncate -s 8M dummy.img` 创建占位盘，校验值应为 `2daeb1f36095b44b318410b3f4e8b5d989dcc7bb023d1426c492dab0a3053e74`。
+
+在选定的实验设备上准备 `/data/local/tmp/xkernel-dsh-20261208`，将内核放为该目录中的 `Image`，另放入 `dummy.img` 和归档的 `http-response.sh`。根盘传输脚本要求该目录已存在，并把校验通过的 `rootfs.img` 放入其中。根盘是供启动修改的试验副本。复现时应核对脚本所用的 ADB 设备标识与当前实验目标一致。[启动参数依据](boot-research/README.md) · [启动脚本](board/run-xkernel.sh) · [本机 HTTP 探测脚本](board/http-response.sh) · [根盘传输脚本](board/deploy-rootfs.sh) · [串口检查脚本](board/check-console.py)
+
+当天另一次试验验证了 Android 浏览器访问虚拟机内 DSH，当时的 Android 回环入口为 `http://127.0.0.1:13080/`。当前集成版本及其设备验收见[安装镜像构建与交付](../integrated-iso-20261208/README.md)。[早期浏览器启动和运行记录](browser/README.md)

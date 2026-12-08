@@ -1,0 +1,117 @@
+xorriso 1.5.6 : RockRidge filesystem manipulator, libburnia project.
+
+xorriso : NOTE : Loading ISO image tree from LBA 0
+xorriso : UPDATE :     334 nodes read in 1 seconds
+xorriso : NOTE : Detected El-Torito boot information which currently is set to be discarded
+Drive current: -indev '/home/haoze/Kylin/misc/ISO/Kylin100-Dev-pd2508-Ordinary-XHyper-AgentOS-Compact-20261208-ARM64.iso'
+Media current: stdio file, overwriteable
+Media status : is written , is appendable
+Boot record  : El Torito
+Media summary: 1 session, 7235197 data blocks, 13.8g data,  336g free
+Volume id    : 'Kylin100 pd2508 AB'
+Drive current: -outdev '/home/haoze/Kylin/misc/ISO/.agent-os-r2-8jgewlei/Kylin100-Dev-pd2508-Ordinary-XHyper-AgentOS-Compact-R2-20261208-ARM64.iso'
+Media current: stdio file, overwriteable
+Media status : is blank
+Media summary: 0 sessions, 0 data blocks, 0 data,  336g free
+xorriso : WARNING : -volid text problematic as automatic mount point name
+xorriso : WARNING : -volid text does not comply to ISO 9660 / ECMA 119 rules
+xorriso : NOTE : Replayed 7 boot related commands
+xorriso : UPDATE :       1 files added in 1 seconds
+Added to ISO image: file '/images-xhyper/super.tar.gz'='/home/haoze/Kylin/misc/ISO/.agent-os-r2-receive.cyLqvTBd/inputs/super.tar.gz'
+xorriso : UPDATE :       1 files added in 1 seconds
+Added to ISO image: file '/build-info/BUILD-IDENTITY.txt'='/home/haoze/Kylin/agent-os/artifacts/integrated-iso-20261208/mac-fix/iso-compact/BUILD-IDENTITY.txt'
+xorriso : UPDATE :       1 files added in 1 seconds
+Added to ISO image: file '/build-info/flash-images.tsv'='/home/haoze/Kylin/agent-os/artifacts/integrated-iso-20261208/mac-fix/iso-compact/flash-images.tsv'
+xorriso : NOTE : Copying to System Area: 1 bytes from file '/dev/zero'
+xorriso : UPDATE : Writing:      43936s    0.6%   fifo  67%  buf  50%
+xorriso : UPDATE : Writing:     385024s    5.3%   fifo 100%  buf  50%  559.7xD 
+xorriso : UPDATE : Writing:     661296s    9.1%   fifo 100%  buf  50%  408.0xD 
+xorriso : UPDATE : Writing:     978912s   13.5%   fifo   0%  buf  50%  469.0xD 
+xorriso : UPDATE : Writing:    1155072s   16.0%   fifo 100%  buf  50%  260.1xD 
+xorriso : UPDATE : Writing:    1474528s   20.4%   fifo   0%  buf  50%  471.8xD 
+xorriso : UPDATE : Writing:    1794016s   24.8%   fifo   0%  buf  50%  471.8xD 
+xorriso : UPDATE : Writing:    2224096s   30.7%   fifo   0%  buf  50%  635.0xD 
+xorriso : UPDATE : Writing:    2318336s   32.0%   fifo  50%  buf  50%  139.2xD 
+xorriso : UPDATE : Writing:    2605024s   36.0%   fifo   0%  buf  50%  423.5xD 
+xorriso : UPDATE : Writing:    2631824s   36.4%   fifo  91%  buf  50%   39.6xD 
+xorriso : UPDATE : Writing:    2658272s   36.7%   fifo   0%  buf  50%   39.1xD 
+xorriso : UPDATE : Writing:    2695056s   37.2%   fifo   3%  buf  50%   54.3xD 
+xorriso : UPDATE : Writing:    2739328s   37.9%   fifo  42%  buf  50%   65.4xD 
+xorriso : UPDATE : Writing:    2796320s   38.6%   fifo  59%  buf  50%   84.2xD 
+xorriso : UPDATE : Writing:    2835504s   39.2%   fifo 100%  buf  50%   57.9xD 
+xorriso : UPDATE : Writing:    2865152s   39.6%   fifo  98%  buf  50%   43.8xD 
+xorriso : UPDATE : Writing:    2906784s   40.2%   fifo  65%  buf  50%   61.5xD 
+xorriso : UPDATE : Writing:    2944192s   40.7%   fifo  39%  buf  50%   55.2xD 
+xorriso : UPDATE : Writing:    2990048s   41.3%   fifo   0%  buf  50%   67.7xD 
+xorriso : UPDATE : Writing:    3025712s   41.8%   fifo  58%  buf  50%   52.7xD 
+xorriso : UPDATE : Writing:    3063376s   42.3%   fifo  19%  buf  50%   55.6xD 
+xorriso : UPDATE : Writing:    3100640s   42.9%   fifo   0%  buf  50%   55.0xD 
+xorriso : UPDATE : Writing:    3142288s   43.4%   fifo 100%  buf  50%   61.5xD 
+xorriso : UPDATE : Writing:    3190752s   44.1%   fifo   0%  buf  50%   71.6xD 
+xorriso : UPDATE : Writing:    3219456s   44.5%   fifo 100%  buf  50%   42.4xD 
+xorriso : UPDATE : Writing:    3249760s   44.9%   fifo 100%  buf  50%   44.8xD 
+xorriso : UPDATE : Writing:    3289056s   45.5%   fifo   0%  buf  50%   58.0xD 
+xorriso : UPDATE : Writing:    3326656s   46.0%   fifo 100%  buf  50%   55.5xD 
+xorriso : UPDATE : Writing:    3361008s   46.5%   fifo  86%  buf  50%   50.7xD 
+xorriso : UPDATE : Writing:    3387360s   46.8%   fifo   0%  buf  50%   38.9xD 
+xorriso : UPDATE : Writing:    3416032s   47.2%   fifo   0%  buf  50%   42.3xD 
+xorriso : UPDATE : Writing:    3440608s   47.6%   fifo   0%  buf  50%   36.3xD 
+xorriso : UPDATE : Writing:    3465184s   47.9%   fifo   0%  buf  50%   36.3xD 
+xorriso : UPDATE : Writing:    3501440s   48.4%   fifo  29%  buf  50%   53.5xD 
+xorriso : UPDATE : Writing:    3534816s   48.9%   fifo   0%  buf  50%   49.3xD 
+xorriso : UPDATE : Writing:    3564240s   49.3%   fifo 100%  buf  50%   43.4xD 
+xorriso : UPDATE : Writing:    3613088s   49.9%   fifo 100%  buf  50%   72.1xD 
+xorriso : UPDATE : Writing:    3682272s   50.9%   fifo   0%  buf  50%  102.1xD 
+xorriso : UPDATE : Writing:    3817472s   52.8%   fifo 100%  buf  50%  199.7xD 
+xorriso : UPDATE : Writing:    4113568s   56.9%   fifo  99%  buf  50%  437.3xD 
+xorriso : UPDATE : Writing:    4504096s   62.3%   fifo   3%  buf  50%  576.8xD 
+xorriso : UPDATE : Writing:    4816896s   66.6%   fifo  96%  buf  50%  461.9xD 
+xorriso : UPDATE : Writing:    4963448s   68.6%   fifo   0%  buf  50%  216.4xD 
+xorriso : UPDATE : Writing:    4990690s   69.0%   fifo   0%  buf  50%   40.2xD 
+xorriso : UPDATE : Writing:    5039280s   69.6%   fifo   0%  buf  50%   71.8xD 
+xorriso : UPDATE : Writing:    5108320s   70.6%   fifo   0%  buf  50%  102.0xD 
+xorriso : UPDATE : Writing:    5160960s   71.3%   fifo   1%  buf  50%   77.8xD 
+xorriso : UPDATE : Writing:    5223582s   72.2%   fifo   0%  buf  50%   92.5xD 
+xorriso : UPDATE : Writing:    5272344s   72.9%   fifo   0%  buf  50%   72.0xD 
+xorriso : UPDATE : Writing:    5345006s   73.9%   fifo   0%  buf  50%  107.3xD 
+xorriso : UPDATE : Writing:    5399612s   74.6%   fifo   0%  buf  50%   80.7xD 
+xorriso : UPDATE : Writing:    5442720s   75.2%   fifo   0%  buf  50%   63.7xD 
+xorriso : UPDATE : Writing:    5511532s   76.2%   fifo   0%  buf  50%  101.6xD 
+xorriso : UPDATE : Writing:    5571551s   77.0%   fifo   0%  buf  50%   88.7xD 
+xorriso : UPDATE : Writing:    5637230s   77.9%   fifo   0%  buf  50%   97.0xD 
+xorriso : UPDATE : Writing:    5738046s   79.3%   fifo   0%  buf  50%  148.9xD 
+xorriso : UPDATE : Writing:    5810020s   80.3%   fifo   0%  buf  50%  106.3xD 
+xorriso : UPDATE : Writing:    5876294s   81.2%   fifo   0%  buf  50%   97.9xD 
+xorriso : UPDATE : Writing:    5964314s   82.4%   fifo   0%  buf  50%  130.0xD 
+xorriso : UPDATE : Writing:    6037504s   83.4%   fifo   5%  buf  50%  108.1xD 
+xorriso : UPDATE : Writing:    6111232s   84.5%   fifo   0%  buf  50%  108.9xD 
+xorriso : UPDATE : Writing:    6184934s   85.5%   fifo   0%  buf  50%  108.9xD 
+xorriso : UPDATE : Writing:    6258446s   86.5%   fifo   0%  buf  50%  108.6xD 
+xorriso : UPDATE : Writing:    6349312s   87.8%   fifo  79%  buf  50%  134.2xD 
+xorriso : UPDATE : Writing:    6442060s   89.0%   fifo   0%  buf  50%  137.0xD 
+xorriso : UPDATE : Writing:    6554394s   90.6%   fifo   0%  buf  50%  165.9xD 
+xorriso : UPDATE : Writing:    6618026s   91.5%   fifo   0%  buf  50%   94.0xD 
+xorriso : UPDATE : Writing:    6682788s   92.4%   fifo   0%  buf  50%  106.3xD 
+xorriso : UPDATE : Writing:    6741216s   93.2%   fifo   0%  buf  50%   86.3xD 
+xorriso : UPDATE : Writing:    6804212s   94.0%   fifo   0%  buf  50%   93.0xD 
+xorriso : UPDATE : Writing:    6865910s   94.9%   fifo   0%  buf  50%   91.1xD 
+xorriso : UPDATE : Writing:    6919852s   95.6%   fifo   0%  buf  50%   79.7xD 
+xorriso : UPDATE : Writing:    6956720s   96.1%   fifo   0%  buf  50%   54.4xD 
+xorriso : UPDATE : Writing:    6996324s   96.7%   fifo   0%  buf  50%   58.5xD 
+xorriso : UPDATE : Writing:    7062712s   97.6%   fifo   0%  buf  50%   98.0xD 
+xorriso : UPDATE : Writing:    7123564s   98.5%   fifo   0%  buf  50%   89.9xD 
+xorriso : UPDATE : Writing:    7174100s   99.2%   fifo   0%  buf  50%   74.6xD 
+ISO image produced: 7235197 sectors
+Written to medium : 7235360 sectors at LBA 32
+Writing to '/home/haoze/Kylin/misc/ISO/.agent-os-r2-8jgewlei/Kylin100-Dev-pd2508-Ordinary-XHyper-AgentOS-Compact-R2-20261208-ARM64.iso' completed successfully.
+
+xorriso : NOTE : Re-assessing -outdev '/home/haoze/Kylin/misc/ISO/.agent-os-r2-8jgewlei/Kylin100-Dev-pd2508-Ordinary-XHyper-AgentOS-Compact-R2-20261208-ARM64.iso'
+xorriso : NOTE : Loading ISO image tree from LBA 0
+xorriso : UPDATE :     334 nodes read in 1 seconds
+xorriso : NOTE : Detected El-Torito boot information which currently is set to be replaced by new boot image
+Drive current: -dev '/home/haoze/Kylin/misc/ISO/.agent-os-r2-8jgewlei/Kylin100-Dev-pd2508-Ordinary-XHyper-AgentOS-Compact-R2-20261208-ARM64.iso'
+Media current: stdio file, overwriteable
+Media status : is written , is appendable
+Boot record  : El Torito
+Media summary: 1 session, 7235197 data blocks, 13.8g data,  322g free
+Volume id    : 'Kylin100 pd2508 AB'

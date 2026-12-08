@@ -1,0 +1,16 @@
+2026-12-08T21:10:00+08:00
+state=RUNNING_NOT_READY seq=10 op=3 instance=2 cid=2049 reclaim_confirmed=false protected=false without_firmware=false dice=false memory_mib=2048 cpus=2 readiness=true via_avf=true uptime=16s reason="" last_exit="stopped on request" session=c145073e-612d-4609-8d4e-89bc78ba05b6/2306/51836
+20: avf_br0: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 qdisc noqueue state UP mode DEFAULT group default qlen 1000
+    link/ether 36:e1:ee:35:2e:40 brd ff:ff:ff:ff:ff:ff
+    RX: bytes  packets  errors  dropped overrun mcast   
+    0          0        0       0       0       0       
+    TX: bytes  packets  errors  dropped carrier collsns 
+    9152       39       0       0       0       0       
+21: avf_tap_2049: <BROADCAST,MULTICAST,AUTOMEDIA,UP,LOWER_UP> mtu 1500 qdisc pfifo_fast master avf_br0 state UNKNOWN mode DEFAULT group default qlen 1000
+    link/ether 36:e1:ee:35:2e:40 brd ff:ff:ff:ff:ff:ff
+    RX: bytes  packets  errors  dropped overrun mcast   
+    0          0        0       0       0       0       
+    TX: bytes  packets  errors  dropped carrier collsns 
+    13621      61       0       0       0       0       
+12-08 21:09:44.054  1819  4116 I NetworkStackService: [avf_br0.DHCP] Stopping DHCP server!
+12-08 21:09:44.233  1819  5390 I NetworkStackService: [avf_br0.DHCP] Starting DHCP server.
