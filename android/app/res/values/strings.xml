@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Agent OS</string>
+    <string name="runtime_connecting">Connecting to the runtime</string>
+    <string name="runtime_unavailable">The Agent OS runtime is unavailable</string>
+    <string name="vm_stopped">Virtual machine stopped</string>
+    <string name="vm_starting">Starting the virtual machine</string>
+    <string name="vm_stopping">Stopping the virtual machine</string>
+    <string name="vm_failed">The virtual machine could not start</string>
+    <string name="vm_ready">Running</string>
+    <string name="web_loading">Loading DeepSeek Harness</string>
+    <string name="web_unavailable">The DeepSeek Harness page could not load</string>
+    <string name="start">Start</string>
+    <string name="stop">Stop</string>
+    <string name="retry">Retry</string>
+    <string name="retry_page">Reload page</string>
+    <string name="update">Update DSH</string>
+    <string name="update_submit">Install update</string>
+    <string name="update_repo">GitHub repository URL</string>
+    <string name="update_ref">Release tag</string>
+    <string name="update_invalid_repo">Enter an HTTPS GitHub repository URL</string>
+    <string name="update_invalid_ref">Enter a valid release tag</string>
+    <string name="update_idle">Choose the repository and version to install.</string>
+    <string name="update_running">Installing and checking the selected version…</string>
+    <string name="update_checking">Downloading and verifying the release…</string>
+    <string name="update_testing">Testing the candidate version…</string>
+    <string name="update_activating">Switching to the checked version…</string>
+    <string name="update_staged">The candidate version is staged.</string>
+    <string name="update_succeeded">The update is complete.</string>
+    <string name="update_failed">The update failed.</string>
+    <string name="update_unavailable">Updates are unavailable on this runtime.</string>
+    <string name="request_failed">The runtime could not complete the request.</string>
+    <string name="stop_confirmation">Stop the virtual machine and disconnect the current session?</string>
+</resources>

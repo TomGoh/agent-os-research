@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="AgentOsTheme" parent="android:style/Theme.Material.Light.NoActionBar">
+        <item name="android:fontFamily">sans</item>
+        <item name="android:colorAccent">#187565</item>
+        <item name="android:statusBarColor">#182840</item>
+        <item name="android:navigationBarColor">#182840</item>
+        <item name="android:windowBackground">#F1F4F8</item>
+    </style>
+</resources>

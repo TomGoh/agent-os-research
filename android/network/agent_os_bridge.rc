@@ -1,0 +1,11 @@
+on post-fs-data
+    mkdir /data/misc/agent_os_control 0750 root system
+    start agent_os_bridge
+
+service agent_os_bridge /system_ext/bin/agent_os_bridge
+    class main
+    user root
+    group root inet
+    capabilities NET_ADMIN NET_RAW CHOWN
+    socket agent_os_guest_control stream 0666 root system u:object_r:agent_os_guest_control_socket:s0
+    disabled

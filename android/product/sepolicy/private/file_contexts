@@ -1,0 +1,3 @@
+/data/misc/agent_os_vm(/.*)?      u:object_r:xkernel_vm_data_file:s0
+/data/misc/agent_os_control(/.*)? u:object_r:agent_os_control_data_file:s0
+/dev/socket/agent_os_guest_control u:object_r:agent_os_guest_control_socket:s0

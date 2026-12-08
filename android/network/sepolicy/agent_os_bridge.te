@@ -1,0 +1,11 @@
+type agent_os_bridge, domain, coredomain;
+type agent_os_bridge_exec, exec_type, system_file_type, file_type;
+
+init_daemon_domain(agent_os_bridge)
+net_domain(agent_os_bridge)
+
+allow agent_os_bridge self:global_capability_class_set { chown net_admin net_raw };
+allow agent_os_bridge self:tun_socket create_socket_perms_no_ioctl;
+allow agent_os_bridge tun_device:chr_file rw_file_perms;
+allowxperm agent_os_bridge tun_device:chr_file ioctl { TUNSETIFF TUNSETOWNER TUNSETPERSIST };
+allow agent_os_bridge self:unix_stream_socket create_stream_socket_perms;

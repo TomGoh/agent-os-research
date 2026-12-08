@@ -1,0 +1,18 @@
+package {
+    default_applicable_licenses: ["Android-Apache-2.0"],
+}
+
+aidl_interface {
+    name: "agent-os-runtime",
+    srcs: ["aidl/com/kylinos/agentos/runtime/IAgentOsRuntime.aidl"],
+    local_include_dir: "aidl",
+    unstable: true,
+    backend: {
+        java: {
+            enabled: true,
+            sdk_version: "34",
+        },
+        cpp: { enabled: false },
+        ndk: { enabled: false },
+    },
+}

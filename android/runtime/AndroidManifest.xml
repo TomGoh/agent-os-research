@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    package="com.kylinos.agentos.runtime">
+    <permission
+        android:name="com.kylinos.agentos.permission.CONTROL_RUNTIME"
+        android:protectionLevel="signature" />
+    <uses-permission android:name="com.kylinos.xkernelvm.permission.CONTROL_VM" />
+    <uses-permission android:name="android.permission.TETHER_PRIVILEGED" />
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+    <queries>
+        <package android:name="com.kylinos.agentos" />
+    </queries>
+
+    <application
+        android:name=".RuntimeApplication"
+        android:allowBackup="false"
+        android:label="Agent OS Runtime"
+        android:persistent="true">
+        <service
+            android:name=".RuntimeService"
+            android:exported="true"
+            android:permission="com.kylinos.agentos.permission.CONTROL_RUNTIME" />
+    </application>
+</manifest>

@@ -1,0 +1,14 @@
+type agent_os_runtime_app, domain, coredomain;
+app_domain(agent_os_runtime_app)
+binder_use(agent_os_runtime_app)
+allow agent_os_runtime_app tethering_service:service_manager find;
+
+# The Runtime service can ask the existing controller about the Agent OS VM.
+allow agent_os_runtime_app xkernel_vm_control_service:service_manager find;
+binder_call(agent_os_runtime_app, xkernel_vm_service)
+
+# Android's app service permission and RuntimeService also check the actual caller.
+binder_call(platform_app, agent_os_runtime_app)
+
+# Only the Runtime package's dedicated app domain can connect to the Guest control socket.
+unix_socket_connect(agent_os_runtime_app, agent_os_guest_control, agent_os_bridge)

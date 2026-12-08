@@ -1,0 +1,17 @@
+type agent_os_control_data_file, file_type, data_file_type, core_data_file_type;
+type agent_os_guest_control_socket, file_type, coredomain_socket;
+
+# The bridge creates an image containing the control secret. The Guest sees it read-only.
+allow agent_os_bridge agent_os_control_data_file:dir rw_dir_perms;
+allow agent_os_bridge agent_os_control_data_file:file create_file_perms;
+allow xkernel_vm_service agent_os_control_data_file:dir search;
+allow xkernel_vm_service agent_os_control_data_file:file getattr;
+allow crosvm agent_os_control_data_file:dir search;
+allow crosvm agent_os_control_data_file:file { getattr open read lock map };
+
+# The bridge creates and owns the fixed TAP. crosvm runs as the TAP owner (system)
+# and only opens it or sets the virtio-net header/offload settings.
+allow crosvm tun_device:chr_file rw_file_perms;
+allowxperm crosvm tun_device:chr_file ioctl { TUNSETIFF TUNGETIFF TUNSETOFFLOAD TUNSETVNETHDRSZ };
+allow crosvm self:udp_socket create_socket_perms;
+allowxperm crosvm self:udp_socket ioctl SIOCGIFMTU;

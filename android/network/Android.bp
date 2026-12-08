@@ -1,0 +1,13 @@
+package {
+    default_applicable_licenses: ["Android-Apache-2.0"],
+}
+
+cc_binary {
+    name: "agent_os_bridge",
+    srcs: ["bridge.cpp"],
+    shared_libs: ["libcutils"],
+    init_rc: ["agent_os_bridge.rc"],
+    system_ext_specific: true,
+    cpp_std: "c++17",
+    cflags: ["-Wall", "-Wextra", "-Werror"],
+}

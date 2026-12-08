@@ -1,0 +1,19 @@
+package {
+    default_applicable_licenses: ["Android-Apache-2.0"],
+}
+
+android_app {
+    name: "AgentOsRuntime",
+    srcs: ["src/**/*.java"],
+    manifest: "AndroidManifest.xml",
+    certificate: "platform",
+    privileged: true,
+    system_ext_specific: true,
+    platform_apis: true,
+    min_sdk_version: "34",
+    libs: [
+        "framework-connectivity.stubs.module_lib",
+        "framework-tethering.stubs.module_lib",
+    ],
+    static_libs: ["agent-os-runtime-java", "com.kylinos.xkernelvm-java"],
+}

@@ -1,0 +1,72 @@
+diff --git a/etc/init/xkernel_vm_service.rc b/etc/init/xkernel_vm_service.rc
+index 8e1e575..8ecf5f3 100644
+--- a/etc/init/xkernel_vm_service.rc
++++ b/etc/init/xkernel_vm_service.rc
+@@ -1,6 +1,6 @@
+ # The x-kernel VM control service. It owns no VM until a client asks for a start, so it runs
+ # from boot completion on; it is small and idle while the VM is stopped.
+-service xkernel_vm_service /system_ext/bin/xkernel_vm_service
++service xkernel_vm_service /system_ext/bin/xkernel_vm_service --config /system_ext/etc/agent_os/xkernel_vm.json
+     class main
+     # crosvm runs with this service's identity and opens /dev/xhyper, which xkernel_vm_loader
+     # makes 0666 like /dev/kvm; SELinux lets only the crosvm domain open it. No capabilities.
+@@ -16,7 +16,7 @@ service xkernel_vm_service /system_ext/bin/xkernel_vm_service
+     disabled
+ 
+ on post-fs-data
+-    mkdir /data/misc/xkernel_vm 0770 root system
++    mkdir /data/misc/agent_os_vm 0770 root system
+ 
+ # Loads the hypervisor's host driver when the service asks: a start that finds /dev/xhyper
+ # missing (the first one after boot) writes a new request number (src/driver.rs). The loader
+diff --git a/src/config.rs b/src/config.rs
+index 45f2c5e..3913b85 100644
+--- a/src/config.rs
++++ b/src/config.rs
+@@ -130,6 +130,12 @@ pub struct DirectConfig {
+     /// runs. Without one the VM has no vsock device and no readiness handshake.
+     #[serde(default)]
+     pub cid: Option<u32>,
++    /// The persistent TAP prepared by the product's network bridge, if configured.
++    #[serde(default)]
++    pub tap_name: Option<String>,
++    /// Enable crosvm's transparent huge page advice for guest RAM.
++    #[serde(default)]
++    pub hugepages: bool,
+     /// crosvm's `--log-level`.
+     #[serde(default = "default_log_level")]
+     pub log_level: String,
+@@ -428,6 +434,15 @@ impl VmConfig {
+                     self.protection != Protection::WithFirmware,
+                     "the direct backend runs no guest firmware"
+                 );
++                if let Some(tap_name) = &direct.tap_name {
++                    ensure!(
++                        (1..=15).contains(&tap_name.len())
++                            && tap_name
++                                .bytes()
++                                .all(|c| { c.is_ascii_alphanumeric() || b"_.-".contains(&c) }),
++                        "direct.tap_name must be a single Linux interface name"
++                    );
++                }
+                 if let Some(cid) = direct.cid {
+                     ensure!(
+                         (3..AVF_FIRST_CID).contains(&cid),
+diff --git a/src/direct.rs b/src/direct.rs
+index e113af0..d380fe5 100644
+--- a/src/direct.rs
++++ b/src/direct.rs
+@@ -161,6 +161,13 @@ pub fn crosvm_args(config: &VmConfig, direct: &DirectConfig, socket: &Path) -> V
+         push(hypervisor);
+     }
+     push("--disable-sandbox");
++    if direct.hugepages {
++        push("--hugepages");
++    }
++    if let Some(tap_name) = &direct.tap_name {
++        push("--net");
++        push(&format!("tap-name={tap_name},mac=02:00:00:00:02:15"));
++    }
+     if let Some(cid) = direct.cid {
+         push("--cid");
+         push(&cid.to_string());

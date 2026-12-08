@@ -1,0 +1,53 @@
+#!/bin/sh
+set -eu
+umask 077
+
+runtime=/opt/agent-os/guest
+state=/run/agent-os
+node=${AGENTOS_NODE:-/usr/local/bin/node}
+export HOME=/root PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+mkdir -p "$state"
+chmod 700 "$state"
+
+dhcp_pid=
+dsh_pid=
+finish() {
+    if [ -n "$dsh_pid" ]; then
+        kill "$dsh_pid" 2>/dev/null || :
+        wait "$dsh_pid" 2>/dev/null || :
+    fi
+    if [ -n "$dhcp_pid" ]; then
+        kill "$dhcp_pid" 2>/dev/null || :
+        wait "$dhcp_pid" 2>/dev/null || :
+    fi
+}
+trap finish EXIT
+trap 'exit 0' HUP INT TERM
+
+if [ "${AGENTOS_PRECONFIGURED_NETWORK:-0}" != 1 ]; then
+    rm -f "$state/dhcp-ready"
+    /usr/sbin/ip link set dev eth0 up
+    /bin/busybox udhcpc -f -i eth0 -t 5 -T 3 -A 5 -s "$runtime/dhcp-hook.sh" &
+    dhcp_pid=$!
+    for tick in $(/bin/busybox seq 1 35); do
+        if [ -s "$state/dhcp-ready" ]; then break; fi
+        if ! kill -0 "$dhcp_pid" 2>/dev/null; then break; fi
+        sleep 1
+    done
+    if [ ! -s "$state/dhcp-ready" ]; then
+        echo 'AGENT_OS_GUEST_DHCP_FAILED' >&2
+        sleep 5
+        exit 1
+    fi
+fi
+
+# The installed Guest uses its own virtio NIC and DHCP default route.
+unset HTTP_PROXY HTTPS_PROXY ALL_PROXY http_proxy https_proxy all_proxy NODE_USE_ENV_PROXY
+"$node" "$runtime/agentos-dsh.mjs" start &
+dsh_pid=$!
+if ! wait "$dsh_pid"; then
+    dsh_pid=
+    sleep 5
+    exit 1
+fi
+dsh_pid=

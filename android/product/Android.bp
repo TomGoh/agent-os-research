@@ -1,0 +1,11 @@
+package {
+    default_applicable_licenses: ["Android-Apache-2.0"],
+}
+
+prebuilt_etc {
+    name: "agent_os_vm_config",
+    src: "xkernel_vm.json",
+    filename: "xkernel_vm.json",
+    system_ext_specific: true,
+    relative_install_path: "agent_os",
+}
