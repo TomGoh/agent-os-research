@@ -2,7 +2,7 @@
 
 这份文档对应 2026 年 12 月 8 日交付的麒麟 100 普通版 XHyper 镜像。Android 桌面的 **Agent OS** 应用负责启动非保护 x-kernel 虚拟机，并在内置 WebView 中显示 DeepSeek Harness（DSH）。DSH 和它的工具运行在 Guest 内。首次使用时，用户在 DSH 中配置模型凭据。V10 Linux 虚拟机沿用原来的入口和桌面镜像，两台 Guest 通过各自的虚拟网卡接入 Android 的共享网桥。[构建与交付记录](../artifacts/integrated-iso-20261208/README.md)
 
-**当前状态。** 实机 `10.42.27.18` 首次安装发现 Guest MAC 缺失、启动日志过量以及网桥地址随成员变化三个问题。逐项修正后，Agent OS 可冷启动并显示 DSH，两台 Guest 能同时访问外网。V10 正常退出后，原 x-kernel 实例仍可联网。修订版 R2 已完成构建和本地镜像回读，第 7 节记录了实测及验收范围。[R2 镜像身份](../artifacts/integrated-iso-20261208/mac-fix/iso-dual/BUILD-IDENTITY.txt)
+**当前状态。** 首版在实机 `10.42.27.18` 暴露了 Guest MAC 缺失、启动日志过量以及网桥地址随成员变化三个问题。修订版 R2 已在同机重新安装。实装版 Agent OS 可冷启动并显示 DSH，两台 Guest 可同时访问外网，V10 正常退出后原 x-kernel 实例仍可联网。第 7 节记录实测与验收范围。[R2 镜像身份](../artifacts/integrated-iso-20261208/mac-fix/iso-dual/BUILD-IDENTITY.txt) · [R2 实装复测](../artifacts/integrated-iso-20261208/board-r2-install-20261208/r2-cold-bridge-dual-and-exit.txt)
 
 ## 1. 系统结构
 
@@ -117,6 +117,8 @@ ISO 保存在 `~/Kylin/misc/ISO`。首版单入口为较小的 Ventoy 数据卷�
 
 实机抓包在 `avf_tap_2048` 上看到了 DHCP Discover，其以太网源 MAC、BOOTP 客户端硬件地址和 DHCP Client ID 均为 `00:00:00:00:00:00`。TAP 有接收计数，网桥接收计数仍为零，符合 Linux 网桥丢弃无效源 MAC 的行为。此前通过专用 TAP 成功联网的启动命令明确传入 `mac=02:00:00:00:02:15`。本版实际启动命令的网卡参数只有 `--net tap-fd=35`。编译树的 virtmgr 未给这个参数填 MAC，crosvm 在 MAC 缺失时不声明 `VIRTIO_NET_F_MAC`，设备配置字段取全零缺省值。Guest 等待 DHCP 时尚未进入 DSH 启动阶段。[TAP 抓包](../artifacts/integrated-iso-20261208/board-start-20261208/tap-dhcp.txt) · [网桥对照抓包](../artifacts/integrated-iso-20261208/board-start-20261208/bridge-dhcp.txt) · [此前单虚拟机启动参数](../artifacts/xkernel-dsh-npvm-20261208/board/serial-03.host.txt) · [本版 Guest 启动顺序](../guest/start.sh)
 
+全零源 MAC 的直接原因位于 x-kernel 的 virtio-net 回退逻辑。Virtio 1.3 第 5.1.4.2 节建议驱动在未协商 `VIRTIO_NET_F_MAC` 时使用本地管理地址。R2 由 AVF 显式提供有效 MAC，以兼容当前冻结的 Guest 内核。[Virtio 1.3](https://docs.oasis-open.org/virtio/virtio/v1.3/virtio-v1.3.html)
+
 首轮实机进程带 `--cid 2048`，并已打开 `/dev/vhost-vsock`。[crosvm 参数与设备回读](../artifacts/integrated-iso-20261208/board-start-20261208/board-observation.txt)
 
 ### 修正及复测
@@ -125,7 +127,11 @@ virtmgr 在共享桥启用时，将 VM CID 的四个字节编码为本地管理�
 
 V10 的 TAP 退出后，内核曾自动改变网桥的 MAC。x-kernel 使用仍在缓存中的旧网关 MAC 发出 DNS 请求，导致出网失败。将现有网桥设置为报文访问的旧网关 MAC 后，原 x-kernel 实例立即恢复 HTTPS。随后保留该网桥地址，重做了双虚拟机启动和 V10 正常退出。V10 按默认 6 GiB 配置运行并获得独立租约，两台 Guest 都通过 HTTPS 检查。V10 的 TAP 删除后，网桥地址和 x-kernel 实例保持一致，x-kernel 再次通过 HTTPS 检查。测试使用无凭据的 HTTPS 请求，尚未覆盖 DeepSeek 模型推理。[网桥恢复证据](../artifacts/integrated-iso-20261208/board-fix-20261208/xkernel-bridge-mac-recovery.txt) · [固定 MAC 的双 VM 复测](../artifacts/integrated-iso-20261208/board-fix-20261208/pinned-bridge-membership-retest.txt)
 
-实机隔离网络中的冷创建对照发现，将相同 MAC 写回新网桥会跳过初始化本地转发表的回调，导致单播 ping 失败。把内核生成 MAC 的末位翻转再写入，单播 ping 通过，移除端口后地址也保持稳定。最终 vmnic 补丁采用后者。实机分别验证了现有双 Guest 的成员变更，以及冷创建时的地址设置，正式 ISO 安装后的端到端冷启动仍需复验。[相同 MAC 对照](../artifacts/integrated-iso-20261208/board-fix-20261208/cold-bridge-same.txt) · [不同 MAC 的冷创建测试](../artifacts/integrated-iso-20261208/board-fix-20261208/cold-bridge-changed.txt) · [最终网桥地址补丁](../android/product/patches/virtualization-agent-os-bridge-address.patch)
+实机隔离网络中的冷创建对照发现，将相同 MAC 写回新网桥会跳过初始化本地转发表的回调，导致单播 ping 失败。把内核生成 MAC 的末位翻转再写入，单播 ping 通过，移除端口后地址也保持稳定。R2 的 vmnic 采用后者。[相同 MAC 对照](../artifacts/integrated-iso-20261208/board-fix-20261208/cold-bridge-same.txt) · [不同 MAC 的冷创建测试](../artifacts/integrated-iso-20261208/board-fix-20261208/cold-bridge-changed.txt) · [最终网桥地址补丁](../android/product/patches/virtualization-agent-os-bridge-address.patch)
+
+从 R2 正式 ISO 安装后，回读确认 `/apex` 中的 `virtmgr`、`vmnic` 和 Guest 配置与成品散列一致。首个实例从请求启动到 DSH 就绪约 17 秒，设备自动创建了地址类型为 `3` 的网桥。V10 使用原来的 6 GiB 配置，两台 Guest 分别获得 `172.16.221.10` 与 `172.16.221.11`，各自访问了外部 HTTPS。V10 正常退出后，桥 MAC 和 x-kernel 的进程及 CID 均保持一致，x-kernel 再次完成 HTTPS 请求。[R2 首次启动](../artifacts/integrated-iso-20261208/board-r2-install-20261208/first-boot.txt) · [R2 双机及正常退出](../artifacts/integrated-iso-20261208/board-r2-install-20261208/r2-cold-bridge-dual-and-exit.txt)
+
+共享桥自身的 MAC 修复已作为独立提交叠在 304900 PS4，配套 SELinux 权限在同一评审主题下。原评审已附复现条件、实机验证和两条修复链接。[Gerrit 提交与验证记录](../artifacts/integrated-iso-20261208/bridge-gerrit/README.md)
 
 ### 已有运行证据的适用范围
 

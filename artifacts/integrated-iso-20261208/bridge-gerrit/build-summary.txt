@@ -1,0 +1,10 @@
+[ 91% 148/162 41s remaining] //system/sepolicy:sepolicy_neverallows Neverallow check: sepolicy_neverallows [common]
+[ 91% 149/162 39s remaining] //system/sepolicy:sepolicy_neverallows Neverallow check: sepolicy_neverallows [common]
+[ 93% 152/162 34s remaining] //system/sepolicy:plat_sepolicy.cil Building cil for plat_sepolicy.cil [common]
+[ 96% 157/162 26s remaining] //packages/modules/Virtualization/android/virtualizationservice/vmnic:vmnic clippy src/main.rs [apex10000_p]
+[ 97% 158/162 24s remaining] //packages/modules/Virtualization/android/virtualizationservice/vmnic:vmnic rustc src/main.rs [apex10000_p]
+[ 98% 160/162 24s remaining] //packages/modules/Virtualization/android/virtualizationservice/vmnic:vmnic strip vmnic [apex10000_p]
+#### build completed successfully (04:15 (mm:ss)) ####
+(allowx vmnic self (ioctl udp_socket (0x8914)))
+(allowx vmnic self (ioctl udp_socket (0x8924 0x8927 (range 0x89a0 0x89a3))))
+8860ef8488140580885aed6f37f2ec182a75af07e48a5e3bfe9c41b72591a933  out/target/product/pd2508/apex/com.android.virt/bin/vmnic

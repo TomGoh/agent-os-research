@@ -77,7 +77,7 @@ curl --noproxy '*' --max-time 15 -sS -o /dev/null \
 3. 比较 x-kernel 的 PID、CID、租约和 `READY` 状态，确认共享桥仍使用原 MAC。重新从 Agent OS 发起同样的网络请求，并确认它完成。
 4. 若要覆盖反向顺序，重新启动 V10，然后从 Agent OS 工具栏正常停止 x-kernel。检查 V10 的租约、路由和 HTTPS。完成后再测试最后一台 VM 退出，确认共享桥和 Tethering 下游都被回收。
 
-已存的板测覆盖 V10 正常退出后原 x-kernel 继续联网，也覆盖了 V10 默认 6 GiB 的并发 HTTPS。反向退出顺序、最终 ISO 重装后的冷启动，以及使用实际模型凭据的推理验收仍需实测。V10 在冻结基线上出现过偶发 `ENOMEM`，本次首轮也记录到相同类型的退出，其后两轮以默认 6 GiB 通过并发测试。遇到 crosvm 退出码 `33` 时，应保留该次日志并按 VM 崩溃记录。[固定 MAC 后成员变化复测](../artifacts/integrated-iso-20261208/board-fix-20261208/pinned-bridge-membership-retest.txt) · [首轮 V10 退出证据](../artifacts/integrated-iso-20261208/board-fix-20261208/v10-exit-detail.txt)
+R2 正式 ISO 重装已验证 Agent OS 冷启动、V10 默认 6 GiB 与 x-kernel 并发 HTTPS，以及 V10 正常退出后原 x-kernel 继续联网。反向退出顺序和使用实际模型凭据的推理仍需实测。V10 在冻结基线上出现过偶发 `ENOMEM`，临时部署首轮也记录到相同类型的退出，其后两轮和 R2 实装复测均通过。遇到 crosvm 退出码 `33` 时，应保留该次日志并按 VM 崩溃记录。[固定 MAC 后成员变化复测](../artifacts/integrated-iso-20261208/board-fix-20261208/pinned-bridge-membership-retest.txt) · [首轮 V10 退出证据](../artifacts/integrated-iso-20261208/board-fix-20261208/v10-exit-detail.txt) · [R2 实装复测](../artifacts/integrated-iso-20261208/board-r2-install-20261208/r2-cold-bridge-dual-and-exit.txt)
 
 ## 5. 按证据定位故障
 

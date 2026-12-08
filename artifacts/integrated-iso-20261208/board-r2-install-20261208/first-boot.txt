@@ -1,0 +1,45 @@
+2026-12-08T22:01:08+08:00
+GreatWall/pd2508/pd2508:16/BP4A.251205.006/eng.root_1796731443:userdebug/dev-keys
+1
+running
+Permissive
+afbc568d-5c86-43d2-8e92-813297c9db65
+package:/system_ext/app/AgentOs/AgentOs.apk
+package:/system_ext/priv-app/AgentOsRuntime/AgentOsRuntime.apk
+ac9696a379261e69c63205d61c6aabf201be5e2e286a6bf5bc320a0f9d533d95  /apex/com.android.virt/bin/virtmgr
+075c9294f9c6b24ac89391f7e9a740b66414b5aedaa6ac388f7023c86ae38c3f  /apex/com.android.virt/bin/vmnic
+49ef4654e6fb47d78218c3fc5e3b20b5222866a5124f01f4afd808021ed50d6b  /system_ext/etc/agent_os/xkernel_vm.json
+No bind mount on the three product paths
+state=READY seq=4 op=1 instance=1 cid=2048 reclaim_confirmed=false protected=false without_firmware=false dice=false memory_mib=2048 cpus=2 readiness=true via_avf=true uptime=261s reason="" last_exit="" session=afbc568d-5c86-43d2-8e92-813297c9db65/2306/51298
+udhcpc: started, v1.38.0
+udhcpc: broadcasting discover
+udhcpc: broadcasting select for 172.16.221.10, server 172.16.221.47
+udhcpc: lease of 172.16.221.10 obtained from 172.16.221.47, lease time 3600
+AGENT_OS_GUEST_IPV4=172.16.221.10
+AGENT_OS_GUEST_READY
+Agent OS crosvm PID 4322, virtmgr PID 4290, vmnic PID 4312
+ac9696a379261e69c63205d61c6aabf201be5e2e286a6bf5bc320a0f9d533d95  /proc/4290/exe
+075c9294f9c6b24ac89391f7e9a740b66414b5aedaa6ac388f7023c86ae38c3f  /proc/4312/exe
+--cid
+2048
+--
+panic=-1 console=ttyS0 loglevel=warn
+--params
+--
+--mem
+2048
+--
+--net
+tap-fd=35,mac=02:00:00:00:08:00
+lrwx------ 1 system system 64 2026-12-08 22:01 43 -> /dev/vhost-vsock
+3a:41:9f:e2:10:51
+3
+avf_tap_2048
+18: avf_br0: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 qdisc noqueue state UP group default qlen 1000
+    inet 172.16.221.47/24 brd 172.16.221.255 scope global avf_br0
+       valid_lft forever preferred_lft forever
+    avf_br0 - TetheredState - lastError = 0
+    Current upstream interface(s): [eth0]
+      {android.net.ip.IpServer@423255b={/172.16.221.10=downstream: 18 (3a:41:9f:e2:10:51), client: /172.16.221.10 (02:00:00:00:08:00)}}
+com.kylinos.agentos/.MainActivity
+com.kylinos.agentos.DshWebView{48587e6 VFEDHVC..

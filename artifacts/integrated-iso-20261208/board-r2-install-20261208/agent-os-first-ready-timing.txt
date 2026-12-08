@@ -1,0 +1,3 @@
+12-08 21:56:43.156  2306  2311 I xkernel_vm_service: xkernel_vm_service::controller: action CreateAndStart { generation: 1 }
+12-08 21:56:47.282  2306  2311 I xkernel_vm_service: xkernel_vm_service::controller: event Started { generation: 1, cid: 2048, at_ms: 245149 }
+12-08 21:57:00.283  2306  4326 I xkernel_vm_service: xkernel_vm_service::controller: event Ready { generation: 1 }

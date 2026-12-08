@@ -1,0 +1,7 @@
+V10 crosvm PID 5513 and manager PID 5429; CID 2049
+ac9696a379261e69c63205d61c6aabf201be5e2e286a6bf5bc320a0f9d533d95  /proc/5429/exe
+--mem
+6144
+--
+--net
+tap-fd=68,mac=02:00:00:00:08:01

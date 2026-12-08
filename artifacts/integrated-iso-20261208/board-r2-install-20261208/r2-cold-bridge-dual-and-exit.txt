@@ -1,0 +1,33 @@
+2026-12-08T22:03:00+08:00
+ 4322  4290       06:13 crosvm_agent_os
+ 5513  5429       01:18 crosvm_kylinos
+Bridge MAC and assignment after adding V10
+3a:41:9f:e2:10:51
+3
+avf_tap_2048
+avf_tap_2049
+{"status":"READY","updateStatus":"CHECKING","version":"seed"}
+{"status":"READY","updateStatus":"CHECKING","version":"seed"}
+{"status":"READY","updateStatus":"FAILED","version":"seed","error":"MISSING_RELEASE"}
+{"status":"ok","stdout":"lo               UNKNOWN        127.0.0.1/8 \nenp0s13          UP             172.16.221.11/24 \ndefault via 172.16.221.47 dev enp0s13 proto dhcp metric 100 \n169.254.0.0/16 dev enp0s13 scope link metric 1000 \n172.16.221.0/24 dev enp0s13 proto kernel scope link src 172.16.221.11 metric 100 \nHTTPS_STATUS=401","stderr":"","code":0}
+    avf_br0 - TetheredState - lastError = 0
+    Current upstream interface(s): [eth0]
+      {android.net.ip.IpServer@423255b={/172.16.221.10=downstream: 18 (3a:41:9f:e2:10:51), client: /172.16.221.10 (02:00:00:00:08:00), /172.16.221.11=downstream: 18 (3a:41:9f:e2:10:51), client: /172.16.221.11 (02:00:00:00:08:01)}}
+2026-12-08T22:03:02+08:00
+Guest poweroff request sent
+2026-12-08T22:03:18+08:00
+12-08 22:01:42.832  4312  4312 I Vmnic   : vmnic::aidl: Created TAP network interface: "avf_tap_2049"
+12-08 22:01:42.834  4312  4312 I Vmnic   : vmnic::aidl: Added TAP interface avf_tap_2049 to bridge avf_br0
+12-08 22:03:17.339  5429  5514 I virtmgr : virtualizationmanager::crosvm: crosvm(5513) exited with status exit status: 0
+12-08 22:03:17.368  4312  4312 I Vmnic   : vmnic::aidl: Removed TAP interface avf_tap_2049 from bridge avf_br0
+12-08 22:03:17.369  4312  4312 I Vmnic   : vmnic::aidl: Deleted TAP network interface: "avf_tap_2049"
+12-08 22:03:17.481  5429  5514 I virtmgr : virtualizationmanager::crosvm: Non-protected virtual machine "kylinos" (owner: system, cid: 2049) exited
+Bridge MAC and assignment after removing V10
+3a:41:9f:e2:10:51
+3
+avf_tap_2048
+{"status":"READY","updateStatus":"CHECKING","version":"seed"}
+{"status":"READY","updateStatus":"CHECKING","version":"seed"}
+{"status":"READY","updateStatus":"FAILED","version":"seed","error":"MISSING_RELEASE"}
+state=READY seq=4 op=1 instance=1 cid=2048 reclaim_confirmed=false protected=false without_firmware=false dice=false memory_mib=2048 cpus=2 readiness=true via_avf=true uptime=392s reason="" last_exit="" session=afbc568d-5c86-43d2-8e92-813297c9db65/2306/51298
+2026-12-08T22:03:19+08:00
