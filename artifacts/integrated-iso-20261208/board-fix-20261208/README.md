@@ -32,6 +32,8 @@ Android 的 Tethering 表同时列出两个租约，`avf_br0` 同时包含 `avf_
 
 在同一 Android Host 内核上，用隔离的网络命名空间测试新网桥。写回相同的随机 MAC 时，Guest 端发出的一个 ICMP Echo 请求没有获得应答。将随机 MAC 的最后一位翻转再写入，Guest 端获得应答，移除虚拟端口后 MAC 保持一致。两条路径的差异是内核调用网桥更新 MAC 回调来初始化本地转发表。最终 `vmnic` 补丁对新建桥使用后一种方式，并在设置失败时回收刚建的桥。[隔离网络脚本](check-bridge-cold-address.sh) · [相同 MAC 对照](cold-bridge-same.txt) · [不同 MAC 的冷创建测试](cold-bridge-changed.txt) · [最终 vmnic 构建日志](vmnic-final-build.log) · [最终二进制散列](vmnic-final-build.sha256)
 
+[原样写回网桥 MAC 的补丁初稿](bridge-address-rejected.patch)保留了第一个对照方案的实现。复现正式修复时使用 [Gerrit 评审记录](../bridge-gerrit/README.md)中的版本。
+
 ## 回滚路径
 
 根命名空间中的临时挂载可分别用 `deploy-virtmgr.sh rollback` 和 `deploy-guest-config.sh rollback` 撤销。板端脚本会核对目标进程的文件散列和挂载目标。V10 冷启动时，修复二进制只在 UI 进程派生时短暂出现在 zygote 命名空间，派生完成后即恢复 zygote 的原二进制。UI 进程自己的挂载随进程销毁而消失。

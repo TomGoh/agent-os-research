@@ -5,6 +5,21 @@
 *.pid
 /artifacts/integrated-iso-20261208/**/*.lock
 /artifacts/integrated-iso-20261208/board-fix-20261208/virtmgr
+
+# 镜像审计和交付脚本生成的过程文件
+/artifacts/integrated-iso-20261208/**/receipts/android/debugfs.log
+/artifacts/integrated-iso-20261208/mac-fix/compiler/logs/audit.rc
+/artifacts/integrated-iso-20261208/mac-fix/compiler/package.rc
+/artifacts/integrated-iso-20261208/mac-fix/publish.rc
+/artifacts/integrated-iso-20261208/mac-fix/ventoy-r2-delivery.rc
+
+# 修订镜像重复提取的签名和 Android 配置，首版证据保存在 build-evidence/
+/artifacts/integrated-iso-20261208/mac-fix/compiler/receipts/android/*.cert.txt
+/artifacts/integrated-iso-20261208/mac-fix/compiler/receipts/android/*.prop
+/artifacts/integrated-iso-20261208/mac-fix/compiler/receipts/android/init.pd2508.rc
+/artifacts/integrated-iso-20261208/mac-fix/compiler/receipts/android/ueventd.rc
+/artifacts/integrated-iso-20261208/mac-fix/compiler/receipts/android/xkernel_vm_service.rc
+
 /artifacts/xkernel-dsh-npvm-20261208/board/dummy.img
 /artifacts/xkernel-dsh-npvm-20261208/browser/model-egress/host-relay.log
 /artifacts/xkernel-dsh-npvm-20261208/dsh-abi-audit/*.deb

@@ -1,0 +1,82 @@
+diff --git a/android/virtualizationservice/vmnic/src/bridge.rs b/android/virtualizationservice/vmnic/src/bridge.rs
+--- a/android/virtualizationservice/vmnic/src/bridge.rs
++++ b/android/virtualizationservice/vmnic/src/bridge.rs
+@@ -18,7 +18,7 @@
+ use anyhow::{Context, Result};
+ use libc::{c_char, c_int, c_short, ifreq, IFF_UP, IFNAMSIZ};
+ use nix::errno::Errno;
+-use nix::ioctl_write_ptr_bad;
++use nix::{ioctl_read_bad, ioctl_write_ptr_bad};
+ use nix::sys::ioctl::ioctl_num_type;
+ use nix::sys::socket::{socket, AddressFamily, SockFlag, SockType};
+ use std::ffi::CString;
+@@ -32,6 +32,8 @@
+ const SIOCBRDELIF: ioctl_num_type = 0x000089a3;
+ const SIOCSIFFLAGS: ioctl_num_type = 0x00008914;
+ const SIOCGIFFLAGS: ioctl_num_type = 0x00008913;
++const SIOCGIFHWADDR: ioctl_num_type = 0x00008927;
++const SIOCSIFHWADDR: ioctl_num_type = 0x00008924;
+ 
+ // SIOCBRADDBR/SIOCBRDELBR take a plain, NUL-terminated interface name buffer (not an ifreq)
+ // as their argument.
+@@ -43,6 +45,8 @@
+ ioctl_write_ptr_bad!(ioctl_siocgifindex, SIOCGIFINDEX, ifreq);
+ ioctl_write_ptr_bad!(ioctl_siocsifflags, SIOCSIFFLAGS, ifreq);
+ ioctl_write_ptr_bad!(ioctl_siocgifflags, SIOCGIFFLAGS, ifreq);
++ioctl_read_bad!(ioctl_siocgifhwaddr, SIOCGIFHWADDR, ifreq);
++ioctl_write_ptr_bad!(ioctl_siocsifhwaddr, SIOCSIFHWADDR, ifreq);
+ 
+ fn validate_ifname(ifname: &str) -> Result<CString> {
+     let cstr = CString::new(ifname).context("Interface name contains a NUL byte")?;
+@@ -72,8 +76,21 @@
+     ifr.ifr_name[..name_c_chars.len()].copy_from_slice(name_c_chars);
+ }
+ 
+-/// Creates a Linux bridge device with the given name and brings it up. Idempotent: if the
+-/// bridge already exists, this returns `Ok(())` without further side effects.
++fn pin_bridge_mac(sock: RawFd, name: &CString) -> Result<()> {
++    // SAFETY: All-zero is a valid value for the ifreq type.
++    let mut ifr: ifreq = unsafe { std::mem::zeroed() };
++    set_ifreq_name(&mut ifr, name);
++    // SAFETY: ifr has the requested interface name and sufficient space for the address.
++    unsafe { ioctl_siocgifhwaddr(sock, &mut ifr) }.context("Failed to read bridge MAC")?;
++    // Reapplying the current address sets NET_ADDR_SET, which prevents the
++    // Linux bridge from changing its MAC when TAP ports are added or removed.
++    // Keep the kernel-generated MAC rather than imposing a fixed address on all hosts.
++    // SAFETY: SIOCGIFHWADDR supplied the address and hardware family in ifr.
++    unsafe { ioctl_siocsifhwaddr(sock, &ifr) }.context("Failed to pin bridge MAC")?;
++    Ok(())
++}
++
++/// Creates a Linux bridge, pins its MAC for the lifetime of the bridge and brings it up.
+ pub fn create_bridge(bridge_name: &str) -> Result<()> {
+     let name = validate_ifname(bridge_name)?;
+     // SAFETY: `sock` is a valid, open file descriptor for the duration of this function; it is
+@@ -83,15 +100,18 @@
+     // SAFETY: name is a NUL-terminated buffer no longer than IFNAMSIZ, as required by
+     // SIOCBRADDBR.
+     let res = unsafe { ioctl_siocbraddbr(sock, name.as_ptr()) };
+-    match res {
+-        Ok(_) => {}
+-        Err(Errno::EEXIST) => {
+-            // Bridge already exists; treat as success for idempotency.
+-        }
+-        Err(e) => Err(e).context("Failed to ioctl SIOCBRADDBR")?,
+-    }
+-    set_link_up(sock, &name).context("Failed to bring bridge up")?;
+-    Ok(())
++    let created = match res {
++        Ok(_) => true,
++        Err(Errno::EEXIST) => false,
++        Err(e) => return Err(e).context("Failed to ioctl SIOCBRADDBR"),
++    };
++    let result = pin_bridge_mac(sock, &name)
++        .and_then(|()| set_link_up(sock, &name).context("Failed to bring bridge up"));
++    if created && result.is_err() {
++        // SAFETY: name is the same validated name of the newly created bridge.
++        let _ = unsafe { ioctl_siocbrdelbr(sock, name.as_ptr()) };
++    }
++    result
+ }
+ 
+ /// Deletes a Linux bridge device previously created by create_bridge(). The caller must ensure
