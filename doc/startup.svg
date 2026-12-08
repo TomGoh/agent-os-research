@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1200" height="710" viewBox="0 0 1200 710" role="img" aria-labelledby="title desc">
-  <title id="title">从打开 Agent OS 到 DSH 就绪的启动时序</title>
-  <desc id="desc">Android 开机先启动管理服务。打开 Agent OS 时才请求 AVF 建立实例。Guest 获取 DHCP 租约，启动 vsock 中继，再通过 DSH 本地鉴权探测公布就绪。App 通过运行时读取当前 Guest 状态并打开 WebView。</desc>
+  <title id="title">从打开 Agent OS 到看到智能助手网页</title>
+  <desc id="desc">Android 开机后启动虚拟机管理服务。首次打开 Agent OS 时，服务启动 x-kernel 虚拟机。虚拟机取得内部网络地址，建立本机通信通道，再启动 DeepSeek Harness 并检查网页服务。桌面应用确认网页就绪后显示智能助手。</desc>
   <defs>
     <style>
       text { font-family: "Noto Sans CJK SC", "Microsoft YaHei", "PingFang SC", sans-serif; fill: #17283f; }
@@ -16,15 +16,15 @@
     <marker id="return" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#6853a0"/></marker>
   </defs>
   <rect width="1200" height="710" rx="22" fill="#f7f9fc"/>
-  <text x="38" y="56" class="title">从打开 Agent OS 到 DSH 就绪</text>
-  <text x="40" y="85" class="subtitle">Guest 就绪经过 DHCP、vsock 和 DSH 网页鉴权三道检查。</text>
+  <text x="38" y="56" class="title">从打开 Agent OS 到看到智能助手网页</text>
+  <text x="40" y="85" class="subtitle">管理服务随 Android 启动。用户首次打开桌面应用时，管理服务启动虚拟机。</text>
 
   <rect x="36" y="110" width="350" height="532" rx="16" fill="#eaf5f6" stroke="#b2ced3"/>
   <rect x="425" y="110" width="350" height="532" rx="16" fill="#eef3f9" stroke="#bfcee0"/>
   <rect x="814" y="110" width="350" height="532" rx="16" fill="#f2eef9" stroke="#c9bce0"/>
-  <text x="57" y="145" class="lane">Android 桌面及 App</text>
-  <text x="446" y="145" class="lane">系统服务及 AVF</text>
-  <text x="835" y="145" class="lane">x-kernel Guest</text>
+  <text x="57" y="145" class="lane">Android 桌面</text>
+  <text x="446" y="145" class="lane">Android 后台服务</text>
+  <text x="835" y="145" class="lane">x-kernel 虚拟机</text>
 
   <g fill="#ffffff" stroke="#b2ced3">
     <rect x="56" y="166" width="310" height="54" rx="9"/>
@@ -34,21 +34,21 @@
   <text x="72" y="189" class="name">Android 启动完成</text>
   <text x="72" y="209" class="detail">sys.boot_completed=1</text>
   <text x="72" y="272" class="name">用户打开 Agent OS</text>
-  <text x="72" y="295" class="detail">绑定运行时并请求启动实例</text>
-  <text x="72" y="579" class="name">WebView 打开 DSH</text>
-  <text x="72" y="602" class="detail">Android 回环 127.0.0.1:13080</text>
+  <text x="72" y="295" class="detail">桌面应用发出启动请求</text>
+  <text x="72" y="579" class="name">应用显示智能助手网页</text>
+  <text x="72" y="602" class="detail">通过应用内的浏览组件显示</text>
 
   <g fill="#ffffff" stroke="#bfcee0">
     <rect x="445" y="166" width="310" height="54" rx="9"/>
     <rect x="445" y="245" width="310" height="70" rx="9"/>
     <rect x="445" y="552" width="310" height="66" rx="9"/>
   </g>
-  <text x="461" y="189" class="name">init 启动虚拟机管理服务</text>
-  <text x="461" y="209" class="detail">服务等待客户端请求</text>
-  <text x="461" y="272" class="name">AVF 创建非保护实例</text>
-  <text x="461" y="295" class="detail">准备可写根盘和独立 TAP</text>
-  <text x="461" y="579" class="name">运行时查询 Guest 状态</text>
-  <text x="461" y="602" class="detail">vsock 3092 · STATUS 和 ENTRY</text>
+  <text x="461" y="189" class="name">系统启动虚拟机管理服务</text>
+  <text x="461" y="209" class="detail">服务等待桌面应用发出请求</text>
+  <text x="461" y="272" class="name">后台服务创建虚拟机</text>
+  <text x="461" y="295" class="detail">准备可写磁盘和独立网络接口</text>
+  <text x="461" y="579" class="name">后台服务取得网页入口</text>
+  <text x="461" y="602" class="detail">通过本机通道确认助手已就绪</text>
 
   <g fill="#ffffff" stroke="#c9bce0">
     <rect x="834" y="245" width="310" height="70" rx="9"/>
@@ -56,16 +56,16 @@
     <rect x="834" y="423" width="310" height="55" rx="9"/>
     <rect x="834" y="505" width="310" height="113" rx="9"/>
   </g>
-  <text x="850" y="272" class="name">启动 ARM64 内核和用户空间</text>
-  <text x="850" y="295" class="detail">BusyBox init 启动 Guest 运行脚本</text>
-  <text x="850" y="364" class="name">eth0 获取 IPv4 租约</text>
-  <text x="850" y="385" class="detail">写入地址、默认路由和 DNS</text>
-  <text x="850" y="446" class="name">启动 Guest vsock 中继</text>
-  <text x="850" y="467" class="detail">3091 传网页，3092 传控制命令</text>
-  <text x="850" y="530" class="name">启动 DSH 并验证网页</text>
-  <text x="850" y="553" class="detail">401 匿名 → 303 令牌 → 200 已认证</text>
-  <text x="850" y="580" class="detail">串口输出 AGENT_OS_GUEST_READY</text>
-  <text x="850" y="602" class="detail">进程发布 READY 状态</text>
+  <text x="850" y="272" class="name">虚拟机启动内部系统</text>
+  <text x="850" y="295" class="detail">x-kernel 启动后运行初始化脚本</text>
+  <text x="850" y="364" class="name">虚拟网卡取得内部地址</text>
+  <text x="850" y="385" class="detail">Android 自动分配地址和网关</text>
+  <text x="850" y="446" class="name">虚拟机开放本机通信通道</text>
+  <text x="850" y="467" class="detail">用于传送网页和运行状态</text>
+  <text x="850" y="530" class="name">智能助手启动并检查网页</text>
+  <text x="850" y="553" class="detail">确认未授权请求被拒绝</text>
+  <text x="850" y="580" class="detail">确认通过身份核验后可读到网页</text>
+  <text x="850" y="602" class="detail">串口输出 AGENT_OS_GUEST_READY</text>
 
   <path class="path" d="M367 193H443"/>
   <path class="path" d="M367 283H443"/>
@@ -75,5 +75,5 @@
   <path class="path" d="M989 479V503"/>
   <path class="return" d="M833 582H757"/>
   <path class="return" d="M444 582H368"/>
-  <text x="600" y="680" text-anchor="middle" class="subtitle">就绪标记覆盖页面和本地鉴权。Guest 到模型服务的 HTTPS 请求需要另测。</text>
+  <text x="600" y="680" text-anchor="middle" class="subtitle">网页显示后，可发送一条对话消息，检查助手能否取得模型回复。</text>
 </svg>

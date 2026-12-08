@@ -1,13 +1,21 @@
-# Agent OS R2 实机验收手册
+# Agent OS 实机验收手册
 
-本手册适用于麒麟 100 普通版 `pd2508-bp4a-userdebug` 的 XHyper Agent OS 安装项。R2 有双入口和单入口两种 ISO，XHyper 系统载荷相同。双入口还可以安装冻结的 pKVM 对照。以下命令以已安装的 `10.42.27.18:5555` 为例，复测其他设备时用 `adb devices -l` 确认对应序列号。[方案与 SVG](README.md) · [R2 镜像校验](../artifacts/integrated-iso-20261208/mac-fix/SHA256SUMS)
+麒麟 100 电脑启动后，Android 负责显示桌面和管理本机网络。打开桌面上的 **Agent OS** 应用，系统会启动一台使用 x-kernel 内核的虚拟机。DeepSeek Harness 是在这台虚拟机内运行的智能助手服务，简称 DSH。Agent OS 应用会显示 DSH 提供的对话页面。
 
-## 1. 安装与初始检查
+同一台电脑还可以运行 V10 虚拟机。V10 是麒麟 100 原有的 Linux 桌面虚拟机，可以从 Android 的 **OS 之 OS** 打开。实机验收需要观察 Agent OS 能否打开对话页面、两台虚拟机能否同时联网，以及关闭 V10 后 Agent OS 能否继续联网。[项目说明](README.md)
 
-在 Ventoy 中启动文件名带 `AgentOS-R2` 的 ISO，然后选择 `Install Kylin 100 (XHyper with Agent OS)`。安装后，Android 可以照常配置办公网的静态 IP、默认网关和 DNS。Android 为 Guest 另建 `avf_br0`，并在它上面发放内部 DHCP 租约。
+## 1. 确认设备已安装修订后的镜像
+
+使用 2026 年 12 月 8 日交付的修订安装镜像。通过 Ventoy 启动安装盘后，选择 `Install Kylin 100 (XHyper with Agent OS)`。该选项会安装麒麟 100 普通版工程镜像，其中已包含 Agent OS。单入口和双入口安装镜像都提供这个选项。[安装镜像及校验值](../artifacts/integrated-iso-20261208/mac-fix/README.md)
+
+进入 Android 桌面后，按办公网要求为电脑配置 IP 地址、默认网关和 DNS 服务器。电脑可以使用静态 IP。Android 会为两台虚拟机另建内部网络，并在其中通过 DHCP 自动分配地址。虚拟机在一定期限内使用获分配的地址，这项分配记录称为 DHCP 租约。
+
+需要查看设备内部状态时，在工作电脑上使用 Android 调试桥（ADB）。ADB 可以在已授权调试的设备上执行命令。先运行 `adb devices -l`，确认目标设备列为 `device`。以下示例的 `10.42.27.18` 是 Android 的管理地址，`5555` 是 ADB 连接端口。复测其他设备时，把 `serial` 的值换成列表中对应的设备标识。示例中的 `su 0` 用于在已允许该调试方式的工程镜像上取得设备管理员权限。
 
 ```sh
+adb devices -l
 serial=10.42.27.18:5555
+
 adb -s "$serial" shell getprop sys.boot_completed
 adb -s "$serial" shell getprop init.svc.xkernel_vm_service
 adb -s "$serial" shell pm path com.kylinos.agentos
@@ -16,13 +24,13 @@ adb -s "$serial" shell getenforce
 adb -s "$serial" shell su 0 /system_ext/bin/xkernel_vmctl status
 ```
 
-开机完成后应看到 `1`，管理服务应为 `running`，两个 APK 都应有实际路径。首次打开 App 前，实例通常为 `STOPPED`。本次实机记录来自普通工程镜像的 `Permissive` 环境。命令中的 `su 0` 需要设备允许该调试方式。[初版启动记录](../artifacts/integrated-iso-20261208/board-start-20261208/board-observation.txt) · [R2 板测记录](../artifacts/integrated-iso-20261208/board-fix-20261208/README.md)
+Android 启动完成时，第一项应返回 `1`，虚拟机管理服务应为 `running`，两个应用包都应返回安装路径。首次打开 Agent OS 前，虚拟机通常为 `STOPPED`。本次实机的 SELinux 输出为 `Permissive`。[装机后的系统与应用检查记录](../artifacts/integrated-iso-20261208/board-r2-install-20261208/first-boot.txt)
 
-## 2. Agent OS 冷启动
+## 2. 首次打开 Agent OS
 
-1. 从 Android 桌面打开 **Agent OS**，记录点击时间。等待内嵌 WebView 显示 DSH 的真实页面。
-2. 读取 `xkernel_vmctl status` 和串口。串口先出现 `AGENT_OS_GUEST_IPV4=<租约>`，然后出现 `AGENT_OS_GUEST_READY`，实例随后显示 `READY`。
-3. 在 DSH 页面手动配置模型凭据，打开新会话并发送一条简短请求。记录应答是否流式到达并结束。使用同一会话刷新或重新打开 App 时，核对 Guest 的 CID 和会话状态。
+1. 从 Android 桌面打开 **Agent OS**，等待应用内显示 DSH 对话页面。
+2. 如需核对启动过程，在工作电脑上执行下列命令。第一条读取虚拟机当前状态。第二条读取虚拟机通过串口输出的启动日志。
+3. 使用有效的模型访问凭据完成推理验收时，在 DSH 页面配置模型服务，发出一条简短的测试请求。确认回复逐步显示并正常结束。重新打开应用后，可以核对会话内容及虚拟机编号，确认是否回到了同一个会话和实例。
 
 ```sh
 adb -s "$serial" shell su 0 /system_ext/bin/xkernel_vmctl status
@@ -30,11 +38,13 @@ adb -s "$serial" shell su 0 /system_ext/bin/xkernel_vmctl console |
   grep -E 'udhcpc:|AGENT_OS_GUEST_(IPV4|READY|[A-Z_]*FAILED)'
 ```
 
-在 R2 临时部署的实机样本中，x-kernel 获得 `10.181.99.12` 后约在启动 19 秒时可观察到 `READY`。设备负载和首次实例盘复制会影响冷启动耗时。未配置模型凭据时，可先验收 DSH 页面和匿名 HTTP `401`。这一步证明本机回环、AVF vsock 和 Guest Web 服务已经连成完整路径。[R2 冷启动状态](../artifacts/integrated-iso-20261208/board-fix-20261208/verify-agent-os-ready.txt) · [匿名网页探测](../artifacts/integrated-iso-20261208/board-fix-20261208/agent-os-vsock-and-http.txt)
+正常启动时，串口先出现 `AGENT_OS_GUEST_IPV4`，表示虚拟机取得了 IPv4 地址，随后出现 `AGENT_OS_GUEST_READY`，状态命令应返回 `READY`。装机实测从管理服务发起创建到报告 DSH 就绪约 **17 秒**。首次复制虚拟磁盘以及设备负载都会影响耗时。[首次启动计时](../artifacts/integrated-iso-20261208/board-r2-install-20261208/agent-os-first-ready-timing.txt)
 
-## 3. 两台虚拟机同时联网
+应用能显示页面，说明 Android 应用已能访问虚拟机内的网页服务。测试时，向 Android 侧的网页转发接口发起匿名请求，收到 HTTP `401`，表示网页服务已接收请求并要求提供身份凭据。模型推理的验收依据是使用有效凭据发出请求后，收到完整的模型回复。[网页转发探测](../artifacts/integrated-iso-20261208/board-r2-install-20261208/android-web-anonymous.txt)
 
-通过 **OS 之 OS** 的电源按钮启动 V10 Linux 虚拟机。具备设备调试权限时，也可以使用系统安装的启动器。此操作会打开 V10 窗口。
+## 3. 验证两台虚拟机同时联网
+
+保持 Agent OS 的虚拟机运行，从 Android 打开 **OS 之 OS**，用其中的电源按钮启动 V10。具备设备调试权限时，也可用下列命令打开同一个 V10 启动窗口。
 
 ```sh
 adb -s "$serial" shell su 0 am start -W --user 0 \
@@ -42,7 +52,22 @@ adb -s "$serial" shell su 0 am start -W --user 0 \
   -n com.android.virtualization.vmlauncher/.MainActivity
 ```
 
-以下命令在 Android 的有权限 shell 中执行。核对实际运行中的 crosvm 参数和父进程。每次启动分配的 CID 和 DHCP 租约会变化。
+等 V10 进入 Linux 桌面后，在其终端执行下列命令。前两条核对 IPv4 地址和路由，最后一条访问 DeepSeek 的模型列表接口。匿名访问预期返回 `HTTPS_STATUS=401`，说明虚拟机完成了域名解析、建立了加密连接，并收到了服务端要求身份凭据的 HTTP 响应。[两台虚拟机的实测记录](../artifacts/integrated-iso-20261208/board-r2-install-20261208/r2-cold-bridge-dual-and-exit.txt)
+
+```sh
+ip -4 -br addr
+ip -4 route
+curl --noproxy '*' --max-time 15 -sS -o /dev/null \
+  -w 'HTTPS_STATUS=%{http_code}\n' https://api.deepseek.com/models
+```
+
+V10 运行期间，可在 Agent OS 的 DSH 页面发起一条已配置凭据的模型请求，同时检查另一台虚拟机的实际出网。既有实测使用了一次独立的无凭据 HTTPS 查询，在 x-kernel 虚拟机内查询 GitHub 上一个不存在的发布标签。记录中的 `MISSING_RELEASE` 说明此次收到了 GitHub 的 HTTP 响应，已启用的发行版本仍为 `seed`。若探测返回 `DOWNLOAD_FAILED`，应结合地址、路由和域名解析结果定位原因。[x-kernel 无凭据联网探测](../artifacts/integrated-iso-20261208/board-r2-install-20261208/xkernel-https-first.txt) · [并行联网记录](../artifacts/integrated-iso-20261208/board-r2-install-20261208/r2-cold-bridge-dual-and-exit.txt)
+
+### 如果需要核对虚拟网卡与网桥
+
+两台虚拟机各有一张虚拟网卡。Android 为每张虚拟网卡建立一个对应的 TAP 接口，相当于把该虚拟机接入 Android 网桥 `avf_br0` 的一个端口。MAC 地址用于在同一段网络中识别接口。这里需要记录两台虚拟机各自的网卡 MAC，以及网桥接口自己的 MAC。关闭其中一台虚拟机后，可以据此判断剩余虚拟机的网关地址是否发生变化。
+
+先在工作电脑运行 `adb -s "$serial" shell`，在设备终端内用 `su 0` 取得管理员权限，再执行以下命令。`crosvm_agent_os` 和 `crosvm_kylinos` 分别是 Agent OS 与 V10 对应的虚拟机进程名。`--cid` 后的数值是当前虚拟机的实例编号，`--mem` 后的数值是配置的内存大小。
 
 ```sh
 for vm_name in crosvm_agent_os crosvm_kylinos; do
@@ -57,36 +82,25 @@ cat /sys/class/net/avf_br0/address /sys/class/net/avf_br0/addr_assign_type
 dumpsys tethering | grep -E 'avf_br0 -|Current upstream interface|IpServer.*client:'
 ```
 
-通过时，crosvm 的 `--net` 参数含两组不同的 MAC，`brif` 有两个 TAP，Tethering 显示两笔不同的租约。R2 的 `virtmgr` 散列可从 ISO 的 `build-info/BUILD-IDENTITY.txt` 获取。网桥地址类型 `3` 表示其 MAC 已由程序显式设置。记录启停前后的网桥 MAC，用于核对其生命周期。[R2 文件身份](../artifacts/integrated-iso-20261208/mac-fix/iso-dual/BUILD-IDENTITY.txt) · [双 VM 实测](../artifacts/integrated-iso-20261208/board-fix-20261208/dual-fixed-https.txt)
+两台虚拟机的 `--net` 参数应显示不同的 MAC。`brif` 列出网桥的端口，应有两个 TAP。Android 网络共享服务的状态信息应显示两笔不同的 DHCP 租约。桥的地址类型 `3` 表示程序已显式设置桥 MAC。可以将管理进程的 SHA-256 校验值与镜像构建清单中的 `virtmgr` 条目核对，以确认运行的是哪个安装产物。[安装产物清单](../artifacts/integrated-iso-20261208/mac-fix/iso-dual/BUILD-IDENTITY.txt) · [实装网桥与租约回读](../artifacts/integrated-iso-20261208/board-r2-install-20261208/r2-cold-bridge-dual-and-exit.txt)
 
-在 V10 的终端验证网络时，可直接执行下列命令。无凭据访问 `/models` 预期返回 `401`，表示 Guest 完成了 DNS、TLS 和 HTTP 访问。[V10 HTTPS 日志](../artifacts/integrated-iso-20261208/board-fix-20261208/dual-fixed-https.txt)
+## 4. 确认 V10 退出后 Agent OS 仍可联网
 
-```sh
-ip -4 -br addr
-ip -4 route
-curl --noproxy '*' --max-time 15 -sS -o /dev/null \
-  -w 'HTTPS_STATUS=%{http_code}\n' https://api.deepseek.com/models
-```
+1. 记下两台虚拟机的进程编号（PID）、实例编号（CID）、TAP 名称和网桥 MAC。在 V10 终端执行 `poweroff`。
+2. 等待 V10 的虚拟机进程以状态 `0` 正常退出，再确认它的 TAP 已离开网桥。V10 桌面消失后，Android 可能还在回收虚拟机资源。
+3. 核对 Agent OS 的进程编号、实例编号和网桥 MAC 与退出前一致，虚拟机状态仍为 `READY`。重做并行测试中使用的 Agent OS 联网检查，确认请求能够完成。
 
-在 Agent OS 中用 WebView 发送一条模型请求，记录 DSH 是否收到并完成应答。此次板测的无凭据证据来自 Guest 的 GitHub 发布查询，`MISSING_RELEASE` 表示已经得到 GitHub 的 HTTP 响应，激活版本仍为 `seed`。`DOWNLOAD_FAILED` 表示获取失败，需要结合实际链路定位。`probe-guest-control.c` 的 `status` 模式经 Host 原生 vsock 读取运行状态，可用于定位 WebView 之前的控制通道。便携式安装验收使用 App 本身的模型请求。[x-kernel 并行 HTTPS 日志](../artifacts/integrated-iso-20261208/board-fix-20261208/xkernel-https-during-v10.txt) · [Guest 控制探针源码](../artifacts/integrated-iso-20261208/board-fix-20261208/probe-guest-control.c)
+修订镜像的装机实测覆盖了 Agent OS 首次启动、V10 配置 6 GiB 内存时两台虚拟机并行发出 HTTPS 请求，以及 V10 退出后原有 x-kernel 实例继续联网。使用实际模型凭据的推理测试和反向退出测试仍待完成。反向退出测试需要保持 V10 运行，通过 Agent OS 工具栏停止 x-kernel，随后复测 V10 的租约、路由和 HTTPS。完成后可再退出最后一台虚拟机，以确认网桥及其网络共享状态已被回收。[装机后的完整实测记录](../artifacts/integrated-iso-20261208/board-r2-install-20261208/README.md)
 
-## 4. 停止其中一台虚拟机
+## 5. 根据现象查找故障位置
 
-1. 记下两台 crosvm 的 PID、CID、桥成员和 `avf_br0` 的 MAC。通过 V10 终端执行 `poweroff`。
-2. 等其 crosvm 以状态 `0` 正常退出，并确认 V10 的 TAP 已从 `brif` 移除。资源回收期间，Guest 可能已停止而 Host 进程仍在退出。
-3. 比较 x-kernel 的 PID、CID、租约和 `READY` 状态，确认共享桥仍使用原 MAC。重新从 Agent OS 发起同样的网络请求，并确认它完成。
-4. 若要覆盖反向顺序，重新启动 V10，然后从 Agent OS 工具栏正常停止 x-kernel。检查 V10 的租约、路由和 HTTPS。完成后再测试最后一台 VM 退出，确认共享桥和 Tethering 下游都被回收。
+| 观察到的现象 | 下一步查看什么 |
+| --- | --- |
+| Agent OS 长时间停留在启动界面。 | 先查虚拟机进程是否已创建，再检查最近的串口消息。如果最后反复出现 `udhcpc: broadcasting discover`，虚拟机正在尝试自动获取 IP 地址。 |
+| 网卡已发出 DHCP 请求，虚拟机仍拿不到地址。 | 在同一时间段对照 TAP 与网桥上的请求。若 TAP 上的源 MAC 为全零，网桥会丢弃该帧。修订镜像为每台虚拟机的网卡提供有效的单播 MAC。[首次故障抓包](../artifacts/integrated-iso-20261208/board-start-20261208/tap-dhcp.txt) |
+| 虚拟机已拿到地址，启动仍超时。 | 对照串口中的地址取得与服务就绪时间，同时核对日志设置。首版的 `loglevel=4` 会启用大量调试日志，修订镜像采用 `loglevel=warn`。[启动超时记录](../artifacts/integrated-iso-20261208/board-fix-20261208/timed-start-2049.txt) |
+| V10 退出后，Agent OS 页面仍在，外部请求却失败。 | 对照网桥 MAC、地址类型与虚拟机发包时使用的网关 MAC。排查时曾发现网桥自动更换地址，而虚拟机仍使用旧地址。固定网桥 MAC 后恢复了联网。[网桥故障复现](../artifacts/integrated-iso-20261208/board-fix-20261208/xkernel-bridge-mac-recovery.txt) · [网桥隔离复测](../artifacts/integrated-iso-20261208/board-fix-20261208/check-bridge-cold-address.sh) |
+| Agent OS 页面可见，模型请求却失败。 | 先确认虚拟机能解析模型服务域名并完成 HTTPS，再检查模型访问凭据、所选模型和实际响应。需要确认虚拟机内服务是否就绪时，可用控制探针的 `status` 模式从 Android 查询。[控制探针源码](../artifacts/integrated-iso-20261208/board-fix-20261208/probe-guest-control.c) |
+| V10 进程以状态 `33` 退出。 | 保存日志并按虚拟机崩溃调查。在先前对照和临时部署中曾记录偶发内存映射失败 `ENOMEM`。修订镜像的实装复测记录了 V10 以状态 `0` 正常退出。[早期崩溃日志](../artifacts/integrated-iso-20261208/board-fix-20261208/v10-exit-detail.txt) · [装机后的退出记录](../artifacts/integrated-iso-20261208/board-r2-install-20261208/r2-cold-bridge-dual-and-exit.txt) |
 
-R2 正式 ISO 重装已验证 Agent OS 冷启动、V10 默认 6 GiB 与 x-kernel 并发 HTTPS，以及 V10 正常退出后原 x-kernel 继续联网。反向退出顺序和使用实际模型凭据的推理仍需实测。V10 在冻结基线上出现过偶发 `ENOMEM`，临时部署首轮也记录到相同类型的退出，其后两轮和 R2 实装复测均通过。遇到 crosvm 退出码 `33` 时，应保留该次日志并按 VM 崩溃记录。[固定 MAC 后成员变化复测](../artifacts/integrated-iso-20261208/board-fix-20261208/pinned-bridge-membership-retest.txt) · [首轮 V10 退出证据](../artifacts/integrated-iso-20261208/board-fix-20261208/v10-exit-detail.txt) · [R2 实装复测](../artifacts/integrated-iso-20261208/board-r2-install-20261208/r2-cold-bridge-dual-and-exit.txt)
-
-## 5. 按证据定位故障
-
-| 表现 | 下一条直接证据 | 本次实例 |
-| --- | --- | --- |
-| App 一直显示启动中 | 查 VM 是否已创建，再看串口的最后一条启动标记。 | 找到运行中的 crosvm 与 `udhcpc: broadcasting discover` 后，按 DHCP 路径排查。 |
-| TAP 已有 DHCP Discover，网桥收不到 | 对比同一时间窗的 TAP 和网桥 DHCP 帧头及源 MAC。 | 源 MAC 全零时，Linux 网桥在入口丢弃。AVF 显式传入 CID 派生的单播 MAC 后，Guest 成功取得租约。 |
-| Guest 已拿到地址，120 秒又报失败 | 看开启的日志级别，以及 DHCP、vsock 和 DSH 各自完成的时间。 | `loglevel=4` 启用 debug，串口影响启动。`loglevel=warn` 的板测在 19 秒内达到 `READY`。 |
-| 第二台退出后 DSH 页面仍在，模型网络失败 | 比较网桥当前 MAC 和 Guest 报文内的网关目的 MAC，同时检查桥地址类型。 | 旧版网桥自动换 MAC，DNS 请求继续发给旧地址。固定网桥地址后原实例恢复。 |
-| App 可显示页面，模型请求失败 | 分别核对 Guest 的 DNS、TLS、模型 HTTP 响应，以及 DSH 的模型配置。 | `READY` 与匿名 `401` 已覆盖应用通道，完整模型请求仍需验证 Key、模型和流式输出。 |
-
-分析时优先使用限制到 DHCP、DNS 帧头的抓包，避免记录模型请求、入口令牌或会话内容。冷网桥的受控复测可运行归档的隔离脚本，对照相同 MAC 写入和不同 MAC 写入的单播表现。[首轮 DHCP 抓包](../artifacts/integrated-iso-20261208/board-start-20261208/tap-dhcp.txt) · [网关 MAC 恢复证据](../artifacts/integrated-iso-20261208/board-fix-20261208/xkernel-bridge-mac-recovery.txt) · [冷网桥隔离脚本](../artifacts/integrated-iso-20261208/board-fix-20261208/check-bridge-cold-address.sh)
+若需抓包定位地址分配或名称解析问题，保留 DHCP、DNS 报文的必要头部信息即可。这样既能核对请求经过了哪个接口，也能让模型凭据和会话内容留在用户应用中。
