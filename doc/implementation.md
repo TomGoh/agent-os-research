@@ -11,11 +11,11 @@
 | Agent OS 应用 | `/system_ext/app/AgentOs/AgentOs.apk`，包名 `com.kylinos.agentos`。提供操作入口和内嵌网页。 |
 | Agent OS 运行时 | `/system_ext/priv-app/AgentOsRuntime/AgentOsRuntime.apk`，包名 `com.kylinos.agentos.runtime`。转发网页流量，查询状态和执行更新请求。 |
 | 虚拟机管理服务 | `/system_ext/bin/xkernel_vm_service`。Android 初始化程序在系统启动完成时启动它，它随后等待应用发出请求。 |
-| 虚拟机配置 | `/system_ext/etc/agent_os/xkernel_vm.json`。选择 `backend=avf` 和 `protection=none`，分配 2 个虚拟 CPU、2 GiB 内存并请求大页。 |
+| 虚拟机配置 | `/system_ext/etc/agent_os/xkernel_vm.json`。选择 `backend=avf` 和 `protection=none`，分配 2 个虚拟 CPU、2 GiB 内存并请求大页。包含共享存储的镜像设置 `share_android_storage: true`。 |
 
 镜像审计从 Android 分区中读出了两份应用安装包。两者的签名证书与系统的 `framework-res.apk` 一致。管理服务根据上次启动记录与进程身份检查旧实例是否退出，再决定是否创建新实例。[Android 产品清单](../android/product/agent-os.mk) · [分区审计程序](../artifacts/integrated-iso-20261208/audit-android.sh) · [虚拟机配置](../android/product/xkernel_vm.json)
 
-启动时，虚拟机内的 BusyBox 初始化程序运行 `start.sh`。脚本最多等待 35 秒取得网络租约，再最多等待 10 秒建立与宿主系统的套接字连接。随后脚本清除历史环境中用于代理访问的变量并启动 DSH，域名解析和模型请求使用虚拟机的系统网络。`udhcpc` 会持续按租约期限续租。[启动脚本](../guest/start.sh) · [网络配置脚本](../guest/dhcp-hook.sh)
+启动时，虚拟机内的 BusyBox 初始化程序运行 `start.sh`。脚本先根据 x-kernel 的挂载结果设置共享工作区，最多等待 35 秒取得网络租约，再最多等待 10 秒建立与宿主系统的套接字连接。随后脚本清除历史环境中用于代理访问的变量并启动 DSH，域名解析和模型请求使用虚拟机的系统网络。`udhcpc` 会持续按租约期限续租。[启动脚本](../guest/start.sh) · [网络配置脚本](../guest/dhcp-hook.sh)
 
 虚拟机管理服务在 120 秒内等待串口就绪标记，停止超时为 30 秒，资源回收观察窗口为 10 秒。修订后的安装镜像使用内核启动参数 `panic=-1 console=ttyS0 loglevel=warn`。此前的 `loglevel=4` 在 x-kernel 中会开启调试日志，同步输出大量串口日志曾使启动超过就绪期限。Android 开启的透明大页策略为 `enabled=madvise`、`shmem_enabled=advise`，并让 2 MiB 共享内存大页继承该设置。是否实际分配了大页，需要读运行时的内存统计。[成品启动配置](../artifacts/integrated-iso-20261208/build-evidence/receipts/android/xkernel_vm_service.rc) · [宿主内核的大页设置](../artifacts/integrated-iso-20261208/build-evidence/receipts/android/init.pd2508.rc) · [启动超时记录](../artifacts/integrated-iso-20261208/board-fix-20261208/timed-start-2049.txt)
 
@@ -62,6 +62,20 @@ Android 把网桥登记为网络共享服务（Tethering）的内部接口。服
 
 `vmnic` 通过 ioctl 把网络控制命令交给 Linux 内核。Linux 的网络管理能力 `CAP_NET_ADMIN` 允许它管理网卡，Android 的强制访问控制机制 SELinux 还会逐项检查相应的 ioctl。原有规则已覆盖普通 TAP 管理和改变接口状态。共享网桥需要额外的四项操作，用于建立和删除网桥，以及加入和移出 TAP。固定桥地址需要两项操作，用于读取和写入桥 MAC。配套策略仅在虚拟机网络和共享桥功能均启用时，向 `vmnic` 自己的 UDP 控制套接字授权这六个 ioctl。[固定桥地址的代码评审](https://code.kylinos.cn/c/2030/kylin100/platform/packages/modules/Virtualization/+/363013) · [配套权限评审](https://code.kylinos.cn/c/2030/kylin100/platform/system/sepolicy/+/363012) · [编译后权限回读](../artifacts/integrated-iso-20261208/bridge-gerrit/build-summary.txt)
 
+## Android 共享目录怎样接入虚拟机
+
+### Android 侧导出
+
+`share_android_storage` 缺省为 `false`。安装镜像的实例配置显式设为 `true`，虚拟机服务只在 `backend=avf` 且 `protection=none` 时接受这个设置。创建虚拟机时，服务通过 AVF 的 `crosvmExtraArgs` 传入 `--shared-dir=/storage/emulated/0:sl-shared:type=p9`。路径固定为用户 0 的内部共享存储，导出标签为 `sl-shared`。Android 初始化程序将 `everybody` 加入虚拟机服务的附加组，使启动链能够通过 Android 现有的 FUSE 存储入口访问 `/storage`。文件操作由 `crosvm` 的 9P 服务端在 Android 上执行。[服务与初始化组补丁](../android/product/patches/xkernel-vm-service-android-share.patch) · [成品实例配置](../artifacts/xhyper-shared-workspace-iso-20261209/xkernel_vm.json) · [权限实测](../artifacts/xkernel-shared-storage-20261209/android-storage-permission.txt)
+
+### x-kernel 侧挂载和 DSH 入口
+
+1. `agentos` 分支的 ARM64 配置解析出 `KFEAT_FS_9P=y` 与 `KFEAT_DRIVER_VIRTIO_9P=y`。x-kernel 初始化文件系统时，用 Virtio-9P 客户端把 Android 导出挂载在 `/mnt/hostshare`。普通文件创建使用 9P2000.L 的 `TLCREATE`，并保留父目录的文件句柄。早期实现以 `TMKNOD` 创建普通文件，Android 侧 9P 服务端拒绝这类请求，因此当时能读写已有文件，无法新建普通文件。[x-kernel 分支](https://gitee.com/jose47/x-kernel/tree/agentos) · [创建文件的测试记录](../artifacts/xkernel-shared-storage-20261209/README.md#x-kernel-的实现)
+2. `guest/start.sh` 从 `/proc/mounts` 检查 `/mnt/hostshare` 是否确实挂载了 `9p`，再将它绑定挂载到 `/mnt/sl-shared`。脚本在 Guest 主目录 `/root` 创建 `Android` 符号链接，指向这个挂载点。DSH 目录选择器从 Guest 主目录打开，因此能从列表进入同一份共享存储。`AGENTOS_WORKSPACE` 未设置时，脚本将它设为 `/mnt/sl-shared`，供 DSH 管理器启动初始版本时选作工作区。[启动脚本](../guest/start.sh) · [DSH 管理器](../guest/agentos-dsh.mjs) · [目录选择器实测](../artifacts/xkernel-shared-storage-20261209/workspace-picker.txt)
+3. 共享设备缺失或内核挂载失败时，内核记录原因并继续启动。启动程序只有在检测到有效共享挂载时才设置共享工作区。未指定其他路径时，DSH 初始版本使用实例盘中的 `/root/dsh-workspace`。正常共享启动可检查串口的 `AGENT_OS_GUEST_SHARED_PICKER_ENTRY` 和 `AGENT_OS_GUEST_SHARED_WORKSPACE`，后者对应由启动程序设置默认路径的情况。[无共享设备的启动测试](../artifacts/xkernel-shared-storage-20261209/without-share.txt) · [共享目录验收步骤](validation.md#检查-android-共享工作区)
+
+从 DSH 读取或写入共享文件时，请求沿 Guest 文件系统、Virtio-9P 设备和 Android 上的 9P 服务端双向传递。网页和控制请求使用各自的 vsock 端口，外部 HTTPS 使用虚拟网卡和共享网桥。V10 通过独立的 Virtio-FS 导出访问 Android 的部分目录。两台虚拟机在共享范围重叠处访问的是同一份 Android 文件。[系统数据流](README.md#android-文件怎样成为工作区) · [V10 实际挂载点](../artifacts/xkernel-shared-storage-20261209/v10-shared-mounts.txt)
+
 ## 磁盘和软件更新
 
 虚拟机使用两块虚拟盘。第一块是 `8 MiB` 的只读占位盘 `/system_ext/etc/agent_os/dummy.img`。第二块是可写的系统盘。首次创建时，管理服务把 `/system_ext/etc/agent_os/rootfs.img` 复制到 `/data/misc/agent_os_vm/rootfs.img`，写完后通过重命名启用该文件。启动后的虚拟机使用第二块盘上的文件系统。更新 Android 后能否重用实例盘，取决于安装流程是否保留数据分区。[虚拟机配置](../android/product/xkernel_vm.json)
@@ -72,7 +86,7 @@ Android 把网桥登记为网络共享服务（Tethering）的内部接口。服
 | `/opt/deepseek-harness` | 随安装镜像交付的初始 DSH 软件。 |
 | `/root/.dsh` | 初始版本的 DSH 用户状态及配置，包括用户后来录入的模型配置。 |
 | `/root/dsh-workspace` | 未开启 Android 存储共享时的默认工作目录。 |
-| `/mnt/sl-shared`、`~/Android` | 开启共享后，DSH 以共享挂载点作为默认工作目录。在「添加工作区」的主目录列表中，选择 `Android` 进入同一份共享存储。 |
+| `/mnt/sl-shared`、`~/Android` | 同一份 Android 共享存储的两个访问路径。文件保存在宿主系统的 `/storage/emulated/0`。 |
 | `/run/agent-os` | 本次启动期间使用的就绪标记和控制套接字。 |
 | `/var/lib/agent-os` | 下载的发行包、版本专用的数据目录以及 `active.json` 中的激活版本记录。 |
 
@@ -80,7 +94,7 @@ Android 把网桥登记为网络共享服务（Tethering）的内部接口。服
 
 ## 兼容性与复现资料
 
-x-kernel 虚拟机内核采用 ARM64。源码以上游提交 `3652798b5c1d` 为基础，叠加适配提交 `fa9445c2e` 和 `7745e7a57`。后一提交调整虚拟设备使用的共享内存映射，保持宿主系统与虚拟设备对共享数据的缓存一致性。内核配置包含 PCI 虚拟块设备、网卡和虚拟套接字。根盘从 `starry-test-harness` 发布的 Debian/glibc 镜像派生，构建时加入 Node.js、DSH 及本项目的启动程序。[内核源码与构建配置](../artifacts/xkernel-dsh-npvm-20261208/rebase/README.md) · [根盘的来源与生成步骤](README.md#x-kernel-虚拟机的系统盘和内核)
+x-kernel 虚拟机内核采用 ARM64。源码以上游提交 `3652798b5c1d` 为基础，叠加适配提交 `fa9445c2e` 和 `7745e7a57`。后一提交调整虚拟设备使用的共享内存映射，保持宿主系统与虚拟设备对共享数据的缓存一致性。包含共享存储的镜像从此基础上的 `agentos` 分支提交 `c91881093bf4` 构建，内核配置包含 PCI 虚拟块设备、网卡、虚拟套接字和 9P 文件设备。根盘从 `starry-test-harness` 发布的 Debian/glibc 镜像派生，构建时加入 Node.js、DSH 及本项目的启动程序。[DMA 适配与内核构建](../artifacts/xkernel-dsh-npvm-20261208/rebase/README.md) · [共享存储镜像输入](../artifacts/xhyper-shared-workspace-iso-20261209/README.md#固定构建输入) · [根盘的来源与生成步骤](README.md#x-kernel-虚拟机的系统盘和内核)
 
 历史测试已验证基础 Bash、伪终端输入和缩放、文件监听及 DSH 内置搜索。x-kernel 对 Linux 调用接口的支持仍在完善。下表保留各项限制产生的实际影响。[Linux 接口核查与原始证据](../artifacts/xkernel-dsh-npvm-20261208/dsh-abi-audit/README.md)
 
@@ -93,4 +107,4 @@ x-kernel 虚拟机内核采用 ARM64。源码以上游提交 `3652798b5c1d` 为�
 
 编译机以 `pt-pd2508-starkylin2.0_dev` 的固定源码清单为起点，使用 XFS 的写时复制能力建立独立工作树，复用原 Android 编译输出，以 `pd2508-bp4a-userdebug` 为构建目标。修订版的 XHyper 安装项使用新 Android 动态分区镜像 `super.img`，其中打包应用、管理服务和虚拟机所需文件。XHyper 启动文件、Android 宿主内核、`crosvm` 二进制和 V10 虚拟磁盘均与选定基线核对过。双入口同时携带原 pKVM 对照安装包。进行性能对比时，以固定的对照安装介质作为基线来源。[固定源码清单](../artifacts/integrated-iso-20261208/frozen-aosp-manifest.xml) · [镜像来源](../artifacts/integrated-iso-20261208/frozen-android-provenance.json) · [构建与重构记录](../artifacts/integrated-iso-20261208/mac-fix/README.md)
 
-两种修订安装镜像的文件名、大小和 SHA-256 在交付记录中给出。在装机后，已从实机读回 `virtmgr`、`vmnic` 和虚拟机配置的散列，确认与安装镜像一致。冷启动、两台虚拟机并发 HTTPS、V10 正常退出后原 x-kernel 持续联网均已取得实装证据。反向退出顺序、强制 SELinux 环境中的实机运行以及使用正式模型凭据的端到端交流仍待验收。[安装镜像校验](../artifacts/integrated-iso-20261208/mac-fix/SHA256SUMS) · [实装验收记录](../artifacts/integrated-iso-20261208/board-r2-install-20261208/README.md) · [验收手册](validation.md)
+原网络验收镜像已有冷启动、两台虚拟机并发 HTTPS 和 V10 退出后 x-kernel 持续联网的实装证据。共享存储镜像在保留这些网络组件的单入口基底上，只在 `super.img` 内更新 `system_ext_a`，随后读回核对服务、内核、配置、根盘和引导菜单。共享功能已有临时部署的实机读写证据，成品 ISO 的装机复测另行记录。[网络实装验收记录](../artifacts/integrated-iso-20261208/board-r2-install-20261208/README.md) · [共享存储镜像的校验与交付](../artifacts/xhyper-shared-workspace-iso-20261209/README.md) · [验收手册](validation.md)

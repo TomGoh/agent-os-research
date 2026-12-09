@@ -1,6 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1240" height="706" viewBox="0 0 1240 706" role="img" aria-labelledby="title desc">
+<svg xmlns="http://www.w3.org/2000/svg" width="1240" height="776" viewBox="0 0 1240 776" role="img" aria-labelledby="title desc">
   <title id="title">Agent OS 在麒麟 100 上的系统结构</title>
-  <desc id="desc">麒麟 100 电脑运行 Android 宿主系统。用户打开 Agent OS 桌面应用，Android 的虚拟化组件在 XHyper 上启动 x-kernel 虚拟机。虚拟机里的 DeepSeek Harness 提供智能助手服务，桌面应用通过本机通信通道显示它的网页。</desc>
+  <desc id="desc">麒麟 100 电脑运行 Android 宿主系统。用户打开 Agent OS 桌面应用，Android 的虚拟化组件在 XHyper 上启动 x-kernel 虚拟机。桌面应用通过本机通信通道显示 DeepSeek Harness 的网页。crosvm 通过独立的 Virtio-9P 文件通道将 Android 的 /storage/emulated/0 提供给虚拟机，智能助手通过 /mnt/sl-shared 双向读写共享文件。会话和模型配置保存在虚拟机的可写磁盘中。</desc>
   <defs>
     <style>
       text { font-family: "Noto Sans CJK SC", "Microsoft YaHei", "PingFang SC", sans-serif; fill: #17283f; }
@@ -13,15 +13,18 @@
       .arrow { fill: none; stroke: #27616d; stroke-width: 2; marker-end: url(#arrow); }
       .purple { stroke: #6853a0; marker-end: url(#purple); }
       .purple-text { fill: #564186; }
+      .storage { fill: none; stroke: #8a6438; stroke-width: 2; marker-start: url(#storage); marker-end: url(#storage); }
+      .storage-text { fill: #78552c; }
     </style>
     <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" fill="#27616d"/></marker>
     <marker id="purple" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" fill="#6853a0"/></marker>
+    <marker id="storage" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" fill="#8a6438"/></marker>
   </defs>
-  <rect width="1240" height="706" rx="22" fill="#f7f9fc"/>
+  <rect width="1240" height="776" rx="22" fill="#f7f9fc"/>
   <text x="38" y="56" class="title">Agent OS 在麒麟 100 上的系统结构</text>
   <text x="40" y="86" class="subtitle">Android 桌面应用显示智能助手网页，智能助手服务运行在同一台电脑的虚拟机里。</text>
 
-  <rect x="36" y="111" width="1168" height="229" rx="16" fill="#eaf5f6" stroke="#b2ced3"/>
+  <rect x="36" y="111" width="1168" height="302" rx="16" fill="#eaf5f6" stroke="#b2ced3"/>
   <text x="62" y="150" class="section">麒麟 100 的 Android 宿主系统</text>
   <g fill="#ffffff" stroke="#b2ced3">
     <rect x="62" y="173" width="210" height="111" rx="10"/>
@@ -49,35 +52,43 @@
   <text x="900" y="213" class="edge" text-anchor="middle">启动</text>
   <path class="arrow purple" d="M166 284V310H447V285"/>
   <text x="186" y="327" class="edge purple-text">应用读取本机网页</text>
+  <rect x="932" y="307" width="246" height="86" rx="10" fill="#fff8eb" stroke="#d8c299"/>
+  <text x="950" y="333" class="name">Android 共享存储</text>
+  <text x="950" y="357" class="detail">/storage/emulated/0</text>
+  <text x="950" y="380" class="detail">crosvm 导出用户 0 的共享目录</text>
 
-  <rect x="36" y="410" width="1168" height="215" rx="16" fill="#f2eef9" stroke="#c9bce0"/>
-  <text x="62" y="449" class="section">运行智能助手的 x-kernel 虚拟机</text>
+  <rect x="36" y="468" width="1168" height="234" rx="16" fill="#f2eef9" stroke="#c9bce0"/>
+  <text x="62" y="507" class="section">运行智能助手的 x-kernel 虚拟机</text>
   <g fill="#ffffff" stroke="#c9bce0">
-    <rect x="62" y="473" width="220" height="115" rx="10"/>
-    <rect x="342" y="473" width="222" height="115" rx="10"/>
-    <rect x="624" y="473" width="246" height="115" rx="10"/>
-    <rect x="932" y="473" width="246" height="115" rx="10"/>
+    <rect x="62" y="530" width="220" height="115" rx="10"/>
+    <rect x="342" y="530" width="222" height="115" rx="10"/>
+    <rect x="624" y="530" width="246" height="115" rx="10"/>
   </g>
-  <text x="80" y="505" class="name">虚拟机的可写磁盘</text>
-  <text x="80" y="533" class="detail">保存会话、文件和配置</text>
-  <text x="80" y="558" class="detail">保存已安装的助手版本</text>
-  <text x="360" y="505" class="name">智能助手服务</text>
-  <text x="360" y="533" class="detail">DeepSeek Harness（DSH）</text>
-  <text x="360" y="558" class="detail">提供网页并调用模型</text>
-  <text x="642" y="505" class="name">虚拟机内的转发程序</text>
-  <text x="642" y="533" class="detail">传送网页内容和运行状态</text>
-  <text x="642" y="558" class="detail">通信方式为 vsock</text>
-  <text x="950" y="505" class="name">虚拟机资源</text>
-  <text x="950" y="533" class="detail">两个虚拟 CPU 和 2 GiB 内存</text>
-  <text x="950" y="558" class="detail">虚拟网卡和磁盘设备</text>
-  <path class="arrow purple" d="M515 285V376H745V470" stroke-dasharray="7 5"/>
-  <text x="543" y="364" class="edge purple-text">本机通信通道（vsock）</text>
-  <path class="arrow" d="M1055 284V470"/>
-  <text x="1040" y="380" class="edge" text-anchor="end">创建虚拟机和设备</text>
-  <path class="arrow purple" d="M623 537H566"/>
-  <path class="arrow" d="M341 537H284"/>
-  <text x="312" y="523" class="edge" text-anchor="middle">读写</text>
+  <rect x="932" y="530" width="246" height="115" rx="10" fill="#fff8eb" stroke="#d8c299"/>
+  <text x="80" y="562" class="name">虚拟机的可写磁盘</text>
+  <text x="80" y="590" class="detail">保存会话和模型配置</text>
+  <text x="80" y="615" class="detail">也可承载虚拟机内的工作区</text>
+  <text x="360" y="562" class="name">智能助手服务</text>
+  <text x="360" y="590" class="detail">DeepSeek Harness（DSH）</text>
+  <text x="360" y="615" class="detail">提供网页并调用模型</text>
+  <text x="642" y="562" class="name">虚拟机内的转发程序</text>
+  <text x="642" y="590" class="detail">传送网页内容和运行状态</text>
+  <text x="642" y="615" class="detail">通信方式为 vsock</text>
+  <text x="950" y="562" class="name">Android 共享工作区</text>
+  <text x="950" y="590" class="detail">/mnt/sl-shared</text>
+  <text x="950" y="615" class="detail">主目录中的 Android 入口</text>
+  <path class="arrow purple" d="M515 285V440H745V527" stroke-dasharray="7 5"/>
+  <text x="543" y="428" class="edge purple-text">本机通信通道（vsock）</text>
+  <path class="arrow" d="M950 285V295H898V524"/>
+  <text x="884" y="449" class="edge" text-anchor="end">创建虚拟机和设备</text>
+  <path class="storage" d="M1055 396V527"/>
+  <text x="1068" y="448" class="edge storage-text">Virtio-9P 文件通道</text>
+  <path class="arrow purple" d="M623 594H566"/>
+  <path class="arrow" d="M341 594H284"/>
+  <text x="312" y="580" class="edge" text-anchor="middle">读写</text>
+  <path class="storage" d="M453 648V677H1055V648"/>
+  <text x="754" y="669" class="edge storage-text" text-anchor="middle">读写共享文件</text>
 
-  <rect x="36" y="648" width="1168" height="38" rx="10" fill="#253b54"/>
-  <text x="620" y="672" fill="#ffffff" style="fill:#ffffff;font-size:16px" text-anchor="middle">XHyper 利用这台电脑的硬件运行虚拟机。</text>
+  <rect x="36" y="725" width="1168" height="38" rx="10" fill="#253b54"/>
+  <text x="620" y="749" fill="#ffffff" style="fill:#ffffff;font-size:16px" text-anchor="middle">XHyper 利用这台电脑的硬件运行虚拟机。x-kernel 使用两个虚拟 CPU 和 2 GiB 内存。</text>
 </svg>

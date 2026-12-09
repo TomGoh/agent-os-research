@@ -2,11 +2,11 @@
 
 麒麟 100 电脑启动后，Android 负责显示桌面和管理本机网络。打开桌面上的 **Agent OS** 应用，系统会启动一台使用 x-kernel 内核的虚拟机。DeepSeek Harness 是在这台虚拟机内运行的智能助手服务，简称 DSH。Agent OS 应用会显示 DSH 提供的对话页面。
 
-同一台电脑还可以运行 V10 虚拟机。V10 是麒麟 100 原有的 Linux 桌面虚拟机，可以从 Android 的 **OS 之 OS** 打开。实机验收需要观察 Agent OS 能否打开对话页面、两台虚拟机能否同时联网，以及关闭 V10 后 Agent OS 能否继续联网。[项目说明](README.md)
+同一台电脑还可以运行 V10 虚拟机。V10 是麒麟 100 原有的 Linux 桌面虚拟机，可以从 Android 的 **OS 之 OS** 打开。实机验收覆盖 Agent OS 打开对话页面、DSH 访问 Android 工作区、两台虚拟机同时联网，以及关闭 V10 后 Agent OS 继续联网。[项目说明](README.md)
 
-## 1. 确认设备已安装修订后的镜像
+## 1. 确认设备已安装目标镜像
 
-使用 2026 年 12 月 8 日交付的修订安装镜像。通过 Ventoy 启动安装盘后，选择 `Install Kylin 100 (XHyper with Agent OS)`。该选项会安装麒麟 100 普通版工程镜像，其中已包含 Agent OS。单入口和双入口安装镜像都提供这个选项。[安装镜像及校验值](../artifacts/integrated-iso-20261208/mac-fix/README.md)
+要验收共享工作区，使用 2026 年 12 月 9 日交付的单 XHyper 入口共享存储镜像。通过 Ventoy 启动后，选择 `Install Kylin 100 (XHyper with Agent OS)`。该选项会安装带 Agent OS 的麒麟 100 普通版工程镜像。复测原联网结果时，也可使用 2026 年 12 月 8 日网络验收镜像中的同名选项。[共享存储镜像及校验值](../artifacts/xhyper-shared-workspace-iso-20261209/README.md) · [原网络验收镜像](../artifacts/integrated-iso-20261208/mac-fix/README.md)
 
 进入 Android 桌面后，按办公网要求为电脑配置 IP 地址、默认网关和 DNS 服务器。电脑可以使用静态 IP。Android 会为两台虚拟机另建内部网络，并在其中通过 DHCP 自动分配地址。虚拟机在一定期限内使用获分配的地址，这项分配记录称为 DHCP 租约。
 
@@ -41,6 +41,21 @@ adb -s "$serial" shell su 0 /system_ext/bin/xkernel_vmctl console |
 正常启动时，串口先出现 `AGENT_OS_GUEST_IPV4`，表示虚拟机取得了 IPv4 地址，随后出现 `AGENT_OS_GUEST_READY`，状态命令应返回 `READY`。装机实测从管理服务发起创建到报告 DSH 就绪约 **17 秒**。首次复制虚拟磁盘以及设备负载都会影响耗时。[首次启动计时](../artifacts/integrated-iso-20261208/board-r2-install-20261208/agent-os-first-ready-timing.txt)
 
 应用能显示页面，说明 Android 应用已能访问虚拟机内的网页服务。测试时，向 Android 侧的网页转发接口发起匿名请求，收到 HTTP `401`，表示网页服务已接收请求并要求提供身份凭据。模型推理的验收依据是使用有效凭据发出请求后，收到完整的模型回复。[网页转发探测](../artifacts/integrated-iso-20261208/board-r2-install-20261208/android-web-anonymous.txt)
+
+### 检查 Android 共享工作区
+
+1. 用 Android 文件管理器在 `Documents` 下创建一个用于验收的子目录，并放入一个有已知内容的文本文件。打开 Agent OS 的 DSH 页面，在「添加工作区」的「主目录」下进入 **Android**，确认可看到 `Documents` 及测试文件，选中测试子目录。
+2. 通过 DSH 的工具读取测试文件，在同一子目录新建一个文本文件并写入可核对的内容。再从 Android 文件管理器打开新文件，核对文件名和内容。需要单独确认文件系统读写时，也可以在具备调试条件的 Guest 终端操作 `/mnt/sl-shared/Documents` 下的测试子目录。
+3. 如需确认安装版本和挂载状态，用 ADB 核对成品配置、Guest 内核散列和串口记录。如果 DSH 页面已打开却没有 **Android** 入口，先核对 `share_android_storage` 是否启用、串口是否报告挂载失败，以及启动程序是否输出选择器入口。共享文件与 DSH 会话通过不同的路径验收。
+
+```sh
+adb -s "$serial" shell su 0 grep share_android_storage /system_ext/etc/agent_os/xkernel_vm.json
+adb -s "$serial" shell su 0 sha256sum /system_ext/etc/agent_os/kernel.bin
+adb -s "$serial" shell su 0 /system_ext/bin/xkernel_vmctl console |
+  grep -E 'optional 9P host share|AGENT_OS_GUEST_SHARED_'
+```
+
+`share_android_storage` 应为 `true`，内核散列应与当前镜像构建清单的 `xkernel_kernel_sha256` 一致。默认配置下，串口应显示 `/root/Android` 选择器入口和 `/mnt/sl-shared` 工作区。确认为同一份文件时，以 Android 和 Guest 两端的实际读写结果为准。此前的读写和选择器验证来自临时部署，安装此 ISO 后应重复上述检查。[镜像构建清单](../artifacts/xhyper-shared-workspace-iso-20261209/BUILD-IDENTITY.txt) · [共享目录实机记录](../artifacts/xkernel-shared-storage-20261209/README.md)
 
 ## 3. 验证两台虚拟机同时联网
 
@@ -101,6 +116,7 @@ dumpsys tethering | grep -E 'avf_br0 -|Current upstream interface|IpServer.*clie
 | 虚拟机已拿到地址，启动仍超时。 | 对照串口中的地址取得与服务就绪时间，同时核对日志设置。首版的 `loglevel=4` 会启用大量调试日志，修订镜像采用 `loglevel=warn`。[启动超时记录](../artifacts/integrated-iso-20261208/board-fix-20261208/timed-start-2049.txt) |
 | V10 退出后，Agent OS 页面仍在，外部请求却失败。 | 对照网桥 MAC、地址类型与虚拟机发包时使用的网关 MAC。排查时曾发现网桥自动更换地址，而虚拟机仍使用旧地址。固定网桥 MAC 后恢复了联网。[网桥故障复现](../artifacts/integrated-iso-20261208/board-fix-20261208/xkernel-bridge-mac-recovery.txt) · [网桥隔离复测](../artifacts/integrated-iso-20261208/board-fix-20261208/check-bridge-cold-address.sh) |
 | Agent OS 页面可见，模型请求却失败。 | 先确认虚拟机能解析模型服务域名并完成 HTTPS，再检查模型访问凭据、所选模型和实际响应。需要确认虚拟机内服务是否就绪时，可用控制探针的 `status` 模式从 Android 查询。[控制探针源码](../artifacts/integrated-iso-20261208/board-fix-20261208/probe-guest-control.c) |
+| Agent OS 已就绪，添加工作区时看不到 **Android**。 | 核对共享开关、Guest 的 9P 挂载和 `/root/Android` 的创建日志。[共享目录验收步骤](#检查-android-共享工作区) · [挂载和回退实现](implementation.md#android-共享目录怎样接入虚拟机) |
 | V10 进程以状态 `33` 退出。 | 保存日志并按虚拟机崩溃调查。在先前对照和临时部署中曾记录偶发内存映射失败 `ENOMEM`。修订镜像的实装复测记录了 V10 以状态 `0` 正常退出。[早期崩溃日志](../artifacts/integrated-iso-20261208/board-fix-20261208/v10-exit-detail.txt) · [装机后的退出记录](../artifacts/integrated-iso-20261208/board-r2-install-20261208/r2-cold-bridge-dual-and-exit.txt) |
 
 若需抓包定位地址分配或名称解析问题，保留 DHCP、DNS 报文的必要头部信息即可。这样既能核对请求经过了哪个接口，也能让模型凭据和会话内容留在用户应用中。

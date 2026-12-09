@@ -2,7 +2,7 @@
 
 用户在麒麟 100 的 Android 桌面打开 **Agent OS**，就能看到 DeepSeek Harness 的对话界面。DeepSeek Harness（简称 DSH）是一个可以调用模型、读写工作区文件和执行工具的助手。它的服务和工具都在一台运行 x-kernel 的虚拟机里执行。用户在界面中配置有效的模型密钥后，可以向模型发起对话。电脑上原有的 V10 Linux 桌面虚拟机也可以同时联网。
 
-这项实验要验证两件事。第一，x-kernel 能否在麒麟 100 上提供 DSH 所需的运行环境，并把虚拟机里的网页呈现在 Android 桌面。第二，两台虚拟机能否共用电脑的外部网络，关闭其中一台时，另一台还能继续访问网络。
+项目验证三项能力。第一，用 x-kernel 运行 DSH，并把虚拟机里的网页呈现在 Android 桌面。第二，让两台虚拟机共用电脑的外部网络，并独立启停。第三，让 DSH 直接以 Android 的共享存储作为工作区，在两个系统中读写同一份文件。
 
 ## 电脑上运行了哪些系统
 
@@ -15,15 +15,15 @@
 
 ![麒麟 100 电脑、Android 宿主系统、Agent OS 和虚拟机的关系](architecture.svg)
 
-这次验证采用 XHyper 的**非保护虚拟机**配置。验证 Agent OS 时，在安装菜单选择 `Install Kylin 100 (XHyper with Agent OS)`。使用双入口安装介质时，还可以选择由 Android 的 pKVM 虚拟化后端运行的原有对照系统，供基线比较使用。[安装与实机验收](validation.md)
+Agent OS 采用 XHyper 的**非保护虚拟机**配置。包含共享存储的安装镜像提供唯一的 `Install Kylin 100 (XHyper with Agent OS)` 安装项。原有双入口对照镜像另带 pKVM 安装项，供基线比较使用。[共享存储镜像交付记录](../artifacts/xhyper-shared-workspace-iso-20261209/README.md) · [安装与实机验收](validation.md)
 
 ## 打开应用后发生什么
 
 1. Android 开机完成时启动虚拟机管理服务。用户第一次打开 **Agent OS** 时，应用才请求这个服务启动 x-kernel 虚拟机。若同一台虚拟机已经运行，应用会查询它的状态。
-2. 虚拟机启动后，先取得上网所需的地址，再准备与 Android 通信的本机通道，随后启动 DSH。DSH 服务通过本地网页及登录检查后，虚拟机向 Android 报告就绪。
+2. x-kernel 在启动时挂载可用的共享存储。虚拟机启动程序设置工作区入口，取得上网所需的地址，准备与 Android 通信的本机通道，然后启动 DSH。DSH 服务通过本地网页及登录检查后，虚拟机向 Android 报告就绪。
 3. Agent OS 使用内嵌的网页显示组件（WebView）打开 DSH。用户在这个窗口里录入模型密钥、创建会话或选择工作区。关闭窗口时，Android 的管理服务继续运行虚拟机。需要回收虚拟机内存时，可以在应用中选择停止。
 
-![从打开 Agent OS 到显示 DSH 网页的过程](startup.svg)
+![从打开 Agent OS 到准备共享工作区和显示 DSH 网页的过程](startup.svg)
 
 ## 一条对话怎样到达模型并返回
 
@@ -33,9 +33,19 @@
 2. **DSH 通过虚拟网卡访问模型。** DSH 在虚拟机内向配置的模型服务发起 HTTPS 请求。数据从虚拟机的网卡进入 Android，再经 Android 的网络共享服务和电脑的物理网卡送到外部网络。模型密钥由用户在 DSH 中配置，DSH 使用它向模型服务认证。
 3. **模型回复沿两段路径返回。** 外部服务的回复先经过 Android 的物理网卡和网络共享服务，再回到发出请求那台虚拟机里的 DSH。DSH 生成网页可以显示的回复，应用窗口通过原来的本机通道收到内容并显示。
 
-![一次对话经过的本机网页通道和模型网络通道](data-flow.svg)
+![对话往返经过的网页和网络通道、DSH 读写工作区经过的共享文件通道](data-flow.svg)
 
 Android 还通过另一条套接字连接查询 DSH 是否就绪、取得网页登录入口和请求更新。网页打开说明本机通道与 DSH 服务可以工作。模型回复成功还需要虚拟机能访问模型服务，并且用户配置的凭据有效。[端口、登录与数据保存细节](implementation.md#网页和控制请求怎样传递)
+
+## Android 文件怎样成为工作区
+
+Android 文件管理器中的内部共享存储对应用户 0 的 `/storage/emulated/0`。包含共享存储的镜像会把这一整棵目录交给 Agent OS 实例，包括其中的 `Documents`、`Download` 和 `DCIM`。范围以这个路径为边界，Android 应用的私有数据目录位于其他路径。
+
+Android 的虚拟机程序 `crosvm` 通过 Virtio-9P 文件设备提供这个目录。DSH 在 x-kernel 虚拟机里访问 `/mnt/sl-shared` 时，x-kernel 把文件操作交给 `crosvm`，由它访问 Android 上的原文件。比如在 DSH 中保存 `/mnt/sl-shared/Documents/notes.txt`，Android 文件管理器可直接在 `Documents` 中打开该文件。上图中的共享文件通道由这个虚拟设备提供。[挂载、权限与回退配置](implementation.md#android-共享目录怎样接入虚拟机)
+
+在 DSH 的「添加工作区」界面，从「主目录」点开 **Android**，选择共享根目录或子目录。这个入口指向虚拟机内的 `/mnt/sl-shared`。共享可用且未另行指定工作区时，DSH 默认使用这个挂载点。共享不可用时，软件仍可使用实例盘中的本地工作目录。[选择器实机记录](../artifacts/xkernel-shared-storage-20261209/workspace-picker.txt)
+
+V10 通过另一套名为 Virtio-FS 的文件设备共享若干 Android 目录。在实机上，V10 的 `/mnt/sk-shared/文档` 与 Agent OS 的 `/mnt/sl-shared/Documents` 对应 Android 上的同一个 `Documents` 目录。实测中，V10 从自己的挂载点读回了 Android 和 x-kernel 创建的文件。[V10 挂载点](../artifacts/xkernel-shared-storage-20261209/v10-shared-mounts.txt) · [文件读回](../artifacts/xkernel-shared-storage-20261209/v10-read-shared-files.txt)
 
 ## 两台虚拟机怎样同时联网
 
@@ -56,7 +66,7 @@ Android 为每台虚拟机创建一个独立的宿主机虚拟网口（TAP）。
 
 ## 会话、工作区和更新保存在哪里
 
-安装镜像提供一份虚拟机磁盘模板。首次启动时，Android 从模板创建一个可写的磁盘文件。DSH 使用这个磁盘保存用户会话、工作区、模型配置和软件版本。重新打开应用或正常重启电脑时，管理服务继续使用这个磁盘。重新安装系统时，数据能否保留取决于安装方式是否保留 Android 的数据分区。
+安装镜像提供一份虚拟机磁盘模板。首次启动时，Android 从模板创建一个可写的磁盘文件。DSH 使用这个磁盘保存用户会话、模型配置、软件版本和虚拟机内的本地工作区文件。共享工作区内的文件保存在 Android 的原目录。重新打开应用或正常重启电脑时，管理服务继续使用原实例盘。重新安装系统时，数据能否保留取决于安装方式是否保留相应的 Android 用户数据。
 
 在更新界面选择兼容的 DSH 发行包后，虚拟机会先在单独的目录安装并试运行。通过网页检查后，管理程序将当前设置复制到新版本的数据目录，再切换活动版本。更新过程中网页服务会重启，原工作区路径继续沿用。换用一个兼容的发行包通常可以继续使用现有 Android 应用。[磁盘路径及发行包要求](implementation.md#磁盘和软件更新)
 
@@ -70,16 +80,16 @@ Android 为每台虚拟机创建一个独立的宿主机虚拟网口（TAP）。
 2. **装入 DSH 和运行环境。** Node.js 使用官方 Linux ARM64 glibc 发行包 `24.22.3`。DSH 使用 npm 上发布的 `@deepseek-ai/dsh@0.2.3-alpha.4`，按 Linux ARM64/glibc 安装依赖并保留锁文件。本仓库的 DSH 子模块固定在 fork 的同版本源码提交 `da0d9842537f`。组装完成后，构建机在该磁盘的库环境中实际运行 Node.js 和 DSH，核对版本。[运行环境清单](../artifacts/xkernel-dsh-npvm-20261208/rootfs/runtime-manifest.toml) · [组装日志](../artifacts/xkernel-dsh-npvm-20261208/rootfs/output/assemble.log)
 3. **生成供 Android 安装的模板。** 在上一步的磁盘副本中加入本仓库 `guest/` 内的启动脚本、DHCP 配置脚本和 DSH 管理程序，并让 BusyBox 启动时运行这些程序。虚拟套接字中继的源码是 `guest/vsock-relay.c`。当次构建传入预先编译的 ARM64 静态中继，重建脚本也可以用交叉编译器直接生成它。脚本写盘后逐文件读回，并通过 ext4 一致性检查。Android 将这份模板装进 `system_ext` 分区，首次启动虚拟机时据此创建可写的实例盘。[中继源码](../guest/vsock-relay.c) · [模板生成脚本](../tools/prepare-android-payload.sh) · [当次构建调用](../artifacts/integrated-iso-20261208/build-evidence/payload-build.sh)
 
-虚拟机启动用的 `kernel.bin` 单独从 x-kernel 源码编译。上游基点为 `3652798b5c1d`，加上两笔虚拟设备 DMA 适配后，编译的提交是 `7745e7a57ec2`。安装镜像还带一个脚本生成的 8 MiB 全零占位盘 `dummy.img`，系统盘接在占位盘之后。修订镜像的审计从 Android 分区读回这三个文件，并核对了生成时的 SHA-256。[内核源码与构建命令](../artifacts/xkernel-dsh-npvm-20261208/rebase/README.md) · [三个安装文件的读回校验](../artifacts/integrated-iso-20261208/mac-fix/compiler/receipts/android/guest-payload.sha256)
+虚拟机启动用的 `kernel.bin` 单独从 x-kernel 源码编译。用于网络验收的镜像基于上游 `3652798b5c1d` 和两笔 DMA 适配，编译提交为 `7745e7a57ec2`。包含共享存储的镜像进一步采用 `agentos` 分支提交 `c91881093bf4`，包含 9P 文件创建修复、可选挂载和 ARM64 配置。该镜像从前一版的干净根盘模板生成新模板，加入共享工作区启动程序。安装镜像还带一个脚本生成的 8 MiB 全零占位盘 `dummy.img`，系统盘接在占位盘之后。[原内核构建记录](../artifacts/xkernel-dsh-npvm-20261208/rebase/README.md) · [共享存储镜像的构建输入与读回校验](../artifacts/xhyper-shared-workspace-iso-20261209/README.md#固定构建输入)
 
 ### Android、XHyper 和 V10 虚拟机
 
-安装镜像以已冻结的麒麟 100 普通版双入口对照 ISO 为底座。Android 源码固定在 `pt-pd2508-starkylin2.0_dev` 的一份版本清单上。编译机建立独立检出并复用原构建缓存，叠加应用、虚拟机服务和网络补丁，按 `pd2508-bp4a-userdebug` 构建。集成结果进入 `super.img`，这个镜像容纳 Android 的多个系统分区。新的 `super.tar.gz` 装入 XHyper 安装项，双入口镜像仍保留原来的 pKVM 安装载荷。[固定源码清单](../artifacts/integrated-iso-20261208/frozen-aosp-manifest.xml) · [产品集成脚本](../artifacts/integrated-iso-20261208/stage-product.sh) · [安装镜像重构记录](../artifacts/integrated-iso-20261208/mac-fix/README.md)
+最初的集成镜像以已冻结的麒麟 100 普通版双入口对照 ISO 为底座。Android 源码固定在 `pt-pd2508-starkylin2.0_dev` 的一份版本清单上。编译机建立独立检出并复用原构建缓存，叠加应用、虚拟机服务和网络补丁，按 `pd2508-bp4a-userdebug` 构建。集成结果进入 `super.img`，这个镜像容纳 Android 的多个系统分区。包含共享存储的镜像复用已校验的单入口版本，更新 `super.img` 中的 `system_ext_a`，其中包含支持共享的虚拟机服务、启动配置、x-kernel 内核和根盘模板。[固定源码清单](../artifacts/integrated-iso-20261208/frozen-aosp-manifest.xml) · [产品集成脚本](../artifacts/integrated-iso-20261208/stage-product.sh) · [共享存储镜像构建](../artifacts/xhyper-shared-workspace-iso-20261209/README.md#在-wsl-重建-iso)
 
 | 产物 | 来源 |
 | --- | --- |
 | `AgentOs.apk` 和 `AgentOsRuntime.apk` | 从本仓库的 Android 应用和运行时代码随系统编译，由 Android 平台密钥签名。应用显示网页，运行时提供网页转发和状态查询。[产品清单](../android/product/agent-os.mk) · [应用读回校验](../artifacts/integrated-iso-20261208/mac-fix/compiler/receipts/android/app-apk.sha256) |
-| `xkernel_vm_service` | 从已有的 x-kernel 虚拟机服务源码 `5251ae1ee93f` 加上本仓库的 Agent OS 适配补丁后构建，负责创建虚拟机并打开网页和控制通道。[服务构建输入](../android/product/README.md) · [Agent OS 适配补丁](../android/product/patches/xkernel-vm-service-agent-os.patch) |
+| `xkernel_vm_service` | 基于已有的 x-kernel 虚拟机服务源码 `5251ae1ee93f` 构建，加入 Agent OS 适配，负责创建虚拟机并打开网页和控制通道。包含共享存储的版本再叠加 9P 导出配置和 Android 初始化组的修改。[服务构建输入](../android/product/README.md) · [Agent OS 适配补丁](../android/product/patches/xkernel-vm-service-agent-os.patch) · [共享存储补丁](../android/product/patches/xkernel-vm-service-android-share.patch) |
 | `virtmgr`、`vmnic` 和 `crosvm` | 前两个随 Android 虚拟化框架重新构建，加入每台虚拟机的网卡地址配置和共享网桥修复。XHyper 安装项使用基线中已适配 XHyper 的 `crosvm`，源码提交为 `0c0fadc1e672`。修订分区读回的 `crosvm` 与基线的散列一致。[基线的 Android 产物来源](../artifacts/integrated-iso-20261208/frozen-android-provenance.json) · [修订分区读回记录](../artifacts/integrated-iso-20261208/mac-fix/compiler/r2-inputs.txt) |
 | Android 宿主内核和 `xhyper.img` | 沿用冻结基线的启动载荷。两个安装项使用同一份来自麒麟 Linux 内核仓库（`klinux`）提交 `7afaa6ce029f` 的宿主内核。XHyper 安装项的启动包由 XHyper `754de935f46b`、飞腾 D3000M 平台的资源管理器 `7e035206d746` 和该宿主内核组成。[宿主内核来源](../artifacts/integrated-iso-20261208/frozen-host-provenance.json) · [XHyper 打包来源](../artifacts/integrated-iso-20261208/frozen-xhyper-provenance.json) |
 | V10 虚拟机磁盘 | 沿用冻结对照 ISO 中的 `images/kylinos-desktop.tar.gz` 和原虚拟机配置。两个安装项引用同一份桌面磁盘归档。已有记录可追溯至冻结 ISO 和归档内 QCOW2 磁盘的散列，更早的下载地址尚未找到可核对的记录。[基线磁盘散列](../artifacts/integrated-iso-20261208/frozen-BUILD-IDENTITY.txt) · [镜像内的路径回读](../artifacts/integrated-iso-20261208/mac-fix/iso-dual/v10-links.txt) |
@@ -90,4 +100,4 @@ Android 为每台虚拟机创建一个独立的宿主机虚拟网口（TAP）。
 
 上述网络验收使用了无凭据的 HTTPS 请求。要验证模型功能，还需要在 DSH 中填入有效凭据，提交一条消息并确认收到完整回复。x-kernel 对 Linux 接口的支持也有边界，部分命令隔离和终端状态检测仍需单独验证。[验收步骤](validation.md) · [Linux 接口兼容性](implementation.md#兼容性与复现资料)
 
-[具体实现与配置](implementation.md)中列出了端口、权限、磁盘路径、源码版本和构建校验。安装介质有双入口和单入口两种，两者中的 XHyper 系统载荷一致。文件名、大小和校验值见[交付记录](../artifacts/integrated-iso-20261208/mac-fix/README.md)。
+2026 年 12 月 9 日，在已安装的设备上临时替换虚拟机服务、内核和启动程序后，验证了 Android 与 x-kernel 之间的读取、新建、覆盖和重命名，以及 DSH 目录选择器中的 **Android** 入口。装入新版内核的单入口共享存储 ISO 已完成构建及镜像读回，使用该 ISO 重新安装后的启动和共享路径需要实装复测。[共享目录实机记录](../artifacts/xkernel-shared-storage-20261209/README.md) · [单入口 ISO 与校验值](../artifacts/xhyper-shared-workspace-iso-20261209/README.md)

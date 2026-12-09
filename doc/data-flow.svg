@@ -1,6 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1240" height="584" viewBox="0 0 1240 584" role="img" aria-labelledby="title desc">
-  <title id="title">从发送消息到看到模型回复</title>
-  <desc id="desc">用户在 Agent OS 桌面应用中发送消息。应用请求 Android 的本机网页入口 127.0.0.1:13080，转发程序通过虚拟套接字 vsock 的 3091 端口连接 x-kernel 虚拟机中的助手服务，助手在虚拟机内监听 127.0.0.1:3090。助手通过虚拟网卡和 Android 网络共享向外部模型服务发起 HTTPS 请求。回复经原有路径返回助手和桌面应用。助手也会在可写虚拟磁盘中保存会话、工作区和模型配置。</desc>
+<svg xmlns="http://www.w3.org/2000/svg" width="1240" height="702" viewBox="0 0 1240 702" role="img" aria-labelledby="title desc">
+  <title id="title">对话消息和工作区文件如何传递</title>
+  <desc id="desc">用户在 Agent OS 桌面应用中发送消息。应用请求 Android 的本机网页入口 127.0.0.1:13080，转发程序通过虚拟套接字 vsock 的 3091 端口连接 x-kernel 虚拟机中的助手服务，助手在虚拟机内监听 127.0.0.1:3090。助手通过虚拟网卡和 Android 网络共享向外部模型服务发起 HTTPS 请求，回复经原有路径返回。助手在可写虚拟磁盘中保存会话和模型配置，也可以使用盘内工作区。访问 Android 文件时，助手从 /mnt/sl-shared 或虚拟机主目录的 Android 入口访问共享工作区，由独立的 Virtio-9P 文件通道双向访问 Android 的 /storage/emulated/0。</desc>
   <defs>
     <style>
       text { font-family: "Noto Sans CJK SC", "Microsoft YaHei", "PingFang SC", sans-serif; fill: #17283f; }
@@ -12,6 +12,7 @@
       .edge { font-size: 13px; }
       .local-label { fill: #564186; }
       .network-label { fill: #275c66; }
+      .disk-label { fill: #78552c; }
       .local { stroke: #6853a0; stroke-width: 2; fill: none; marker-end: url(#local); }
       .network { stroke: #27616d; stroke-width: 2; fill: none; marker-end: url(#network); }
       .disk { stroke: #8a6438; stroke-width: 2; fill: none; marker-start: url(#disk); marker-end: url(#disk); }
@@ -20,15 +21,15 @@
     <marker id="network" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#27616d"/></marker>
     <marker id="disk" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" fill="#8a6438"/></marker>
   </defs>
-  <rect width="1240" height="584" rx="22" fill="#f7f9fc"/>
-  <text x="38" y="56" class="title">从发送消息到看到模型回复</text>
-  <text x="40" y="86" class="subtitle">用户在 Android 桌面应用中发送消息，虚拟机里的智能助手调用模型，再把回复传回应用。</text>
+  <rect width="1240" height="702" rx="22" fill="#f7f9fc"/>
+  <text x="38" y="56" class="title">对话消息和工作区文件如何传递</text>
+  <text x="40" y="86" class="subtitle">智能助手通过网络调用模型，并通过独立的文件通道读写 Android 共享存储。</text>
 
   <rect x="36" y="118" width="520" height="249" rx="14" fill="#f2eef9" stroke="#c9bce0"/>
   <text x="55" y="154" class="section">Android 宿主系统</text>
   <text x="55" y="181" class="detail">桌面应用通过本机通道收发网页消息</text>
 
-  <rect x="574" y="118" width="250" height="420" rx="14" fill="#eef3f9" stroke="#bfcee0"/>
+  <rect x="574" y="118" width="250" height="548" rx="14" fill="#eef3f9" stroke="#bfcee0"/>
   <text x="596" y="154" class="section">x-kernel 虚拟机</text>
   <text x="596" y="181" class="detail">在同一台麒麟 100 电脑内运行</text>
 
@@ -75,14 +76,29 @@
   <path class="network" d="M1014 270H1043"/>
   <path class="network" d="M1043 291H1014"/>
 
-  <path class="disk" d="M699 343V432"/>
-  <text x="714" y="390" class="edge" style="fill:#78552c">读写数据</text>
-  <rect x="594" y="436" width="210" height="78" rx="9" fill="#fff8eb" stroke="#d8c299"/>
-  <text x="610" y="466" class="name">可写虚拟磁盘</text>
-  <text x="610" y="493" class="detail">保存会话、工作区和模型配置</text>
+  <path class="disk" d="M699 343V399"/>
+  <text x="713" y="376" class="edge disk-label">读写数据</text>
+  <rect x="594" y="403" width="210" height="94" rx="9" fill="#fff8eb" stroke="#d8c299"/>
+  <text x="610" y="430" class="name">可写虚拟磁盘</text>
+  <text x="610" y="455" class="detail">保存会话和模型配置</text>
+  <text x="610" y="478" class="detail">也可存放虚拟机内的工作区</text>
 
   <text x="55" y="450" class="name">网页回复沿本机通道返回</text>
   <text x="55" y="476" class="detail">助手通过原有网页连接逐步传回新内容。</text>
   <text x="861" y="450" class="name">模型回复沿网络连接返回</text>
   <text x="861" y="476" class="detail">虚拟机里的助手接收回复并更新网页。</text>
+
+  <rect x="36" y="521" width="520" height="145" rx="14" fill="#fff8eb" stroke="#d8c299"/>
+  <text x="55" y="551" class="section">Android 宿主系统</text>
+  <rect x="55" y="565" width="272" height="80" rx="9" fill="#fff" stroke="#d8c299"/>
+  <text x="70" y="595" class="name">Android 共享存储</text>
+  <text x="70" y="622" class="detail">/storage/emulated/0</text>
+
+  <rect x="594" y="544" width="210" height="101" rx="9" fill="#fff8eb" stroke="#d8c299"/>
+  <text x="610" y="574" class="name">DSH 的共享工作区</text>
+  <text x="610" y="599" class="detail">/mnt/sl-shared</text>
+  <text x="610" y="623" class="detail">主目录中的 Android 入口</text>
+  <path class="disk" d="M614 343V356H584V526H614V541"/>
+  <path class="disk" d="M330 605H591"/>
+  <text x="458" y="590" class="edge disk-label" text-anchor="middle">Virtio-9P 双向读写文件</text>
 </svg>

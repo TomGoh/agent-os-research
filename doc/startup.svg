@@ -1,6 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="710" viewBox="0 0 1200 710" role="img" aria-labelledby="title desc">
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="814" viewBox="0 0 1200 814" role="img" aria-labelledby="title desc">
   <title id="title">从打开 Agent OS 到看到智能助手网页</title>
-  <desc id="desc">Android 开机后启动虚拟机管理服务。首次打开 Agent OS 时，服务启动 x-kernel 虚拟机。虚拟机取得内部网络地址，建立本机通信通道，再启动 DeepSeek Harness 并检查网页服务。桌面应用确认网页就绪后显示智能助手。</desc>
+  <desc id="desc">Android 开机后启动虚拟机管理服务。首次打开 Agent OS 时，服务启动 x-kernel 虚拟机。内核尝试挂载 Android 的 9P 共享存储。挂载成功时，Guest 为工作区提供 Android 入口。共享不可用时仍继续启动。虚拟机取得内部网络地址，建立本机通信通道，再启动 DeepSeek Harness 并检查网页服务。桌面应用确认网页就绪后显示智能助手。</desc>
   <defs>
     <style>
       text { font-family: "Noto Sans CJK SC", "Microsoft YaHei", "PingFang SC", sans-serif; fill: #17283f; }
@@ -15,13 +15,13 @@
     <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#27616d"/></marker>
     <marker id="return" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#6853a0"/></marker>
   </defs>
-  <rect width="1200" height="710" rx="22" fill="#f7f9fc"/>
+  <rect width="1200" height="814" rx="22" fill="#f7f9fc"/>
   <text x="38" y="56" class="title">从打开 Agent OS 到看到智能助手网页</text>
   <text x="40" y="85" class="subtitle">管理服务随 Android 启动。用户首次打开桌面应用时，管理服务启动虚拟机。</text>
 
-  <rect x="36" y="110" width="350" height="532" rx="16" fill="#eaf5f6" stroke="#b2ced3"/>
-  <rect x="425" y="110" width="350" height="532" rx="16" fill="#eef3f9" stroke="#bfcee0"/>
-  <rect x="814" y="110" width="350" height="532" rx="16" fill="#f2eef9" stroke="#c9bce0"/>
+  <rect x="36" y="110" width="350" height="636" rx="16" fill="#eaf5f6" stroke="#b2ced3"/>
+  <rect x="425" y="110" width="350" height="636" rx="16" fill="#eef3f9" stroke="#bfcee0"/>
+  <rect x="814" y="110" width="350" height="636" rx="16" fill="#f2eef9" stroke="#c9bce0"/>
   <text x="57" y="145" class="lane">Android 桌面</text>
   <text x="446" y="145" class="lane">Android 后台服务</text>
   <text x="835" y="145" class="lane">x-kernel 虚拟机</text>
@@ -29,51 +29,56 @@
   <g fill="#ffffff" stroke="#b2ced3">
     <rect x="56" y="166" width="310" height="54" rx="9"/>
     <rect x="56" y="245" width="310" height="70" rx="9"/>
-    <rect x="56" y="552" width="310" height="66" rx="9"/>
+    <rect x="56" y="656" width="310" height="66" rx="9"/>
   </g>
   <text x="72" y="189" class="name">Android 启动完成</text>
   <text x="72" y="209" class="detail">sys.boot_completed=1</text>
   <text x="72" y="272" class="name">用户打开 Agent OS</text>
   <text x="72" y="295" class="detail">桌面应用发出启动请求</text>
-  <text x="72" y="579" class="name">应用显示智能助手网页</text>
-  <text x="72" y="602" class="detail">通过应用内的浏览组件显示</text>
+  <text x="72" y="683" class="name">应用显示智能助手网页</text>
+  <text x="72" y="706" class="detail">通过应用内的浏览组件显示</text>
 
   <g fill="#ffffff" stroke="#bfcee0">
     <rect x="445" y="166" width="310" height="54" rx="9"/>
     <rect x="445" y="245" width="310" height="70" rx="9"/>
-    <rect x="445" y="552" width="310" height="66" rx="9"/>
+    <rect x="445" y="656" width="310" height="66" rx="9"/>
   </g>
   <text x="461" y="189" class="name">系统启动虚拟机管理服务</text>
   <text x="461" y="209" class="detail">服务等待桌面应用发出请求</text>
   <text x="461" y="272" class="name">后台服务创建虚拟机</text>
   <text x="461" y="295" class="detail">准备可写磁盘和独立网络接口</text>
-  <text x="461" y="579" class="name">后台服务取得网页入口</text>
-  <text x="461" y="602" class="detail">通过本机通道确认助手已就绪</text>
+  <text x="461" y="683" class="name">后台服务取得网页入口</text>
+  <text x="461" y="706" class="detail">通过本机通道确认助手已就绪</text>
 
   <g fill="#ffffff" stroke="#c9bce0">
     <rect x="834" y="245" width="310" height="70" rx="9"/>
-    <rect x="834" y="341" width="310" height="55" rx="9"/>
-    <rect x="834" y="423" width="310" height="55" rx="9"/>
-    <rect x="834" y="505" width="310" height="113" rx="9"/>
+    <rect x="834" y="445" width="310" height="55" rx="9"/>
+    <rect x="834" y="527" width="310" height="55" rx="9"/>
+    <rect x="834" y="609" width="310" height="113" rx="9"/>
   </g>
   <text x="850" y="272" class="name">虚拟机启动内部系统</text>
-  <text x="850" y="295" class="detail">x-kernel 启动后运行初始化脚本</text>
-  <text x="850" y="364" class="name">虚拟网卡取得内部地址</text>
-  <text x="850" y="385" class="detail">Android 自动分配地址和网关</text>
-  <text x="850" y="446" class="name">虚拟机开放本机通信通道</text>
-  <text x="850" y="467" class="detail">用于传送网页和运行状态</text>
-  <text x="850" y="530" class="name">智能助手启动并检查网页</text>
-  <text x="850" y="553" class="detail">确认未授权请求被拒绝</text>
-  <text x="850" y="580" class="detail">确认通过身份核验后可读到网页</text>
-  <text x="850" y="602" class="detail">串口输出 AGENT_OS_GUEST_READY</text>
+  <text x="850" y="295" class="detail">x-kernel 启动并挂载根盘</text>
+  <rect x="834" y="341" width="310" height="77" rx="9" fill="#fff8eb" stroke="#d8c299"/>
+  <text x="850" y="364" class="name">准备 Android 共享工作区</text>
+  <text x="850" y="385" class="detail">内核挂载 9P 后，Guest 提供 Android 入口</text>
+  <text x="850" y="406" class="detail">共享不可用时继续启动</text>
+  <text x="850" y="468" class="name">虚拟网卡取得内部地址</text>
+  <text x="850" y="489" class="detail">Android 自动分配地址和网关</text>
+  <text x="850" y="550" class="name">虚拟机开放本机通信通道</text>
+  <text x="850" y="571" class="detail">用于传送网页和运行状态</text>
+  <text x="850" y="634" class="name">智能助手启动并检查网页</text>
+  <text x="850" y="657" class="detail">确认未授权请求被拒绝</text>
+  <text x="850" y="684" class="detail">确认通过身份核验后可读到网页</text>
+  <text x="850" y="706" class="detail">串口输出 AGENT_OS_GUEST_READY</text>
 
   <path class="path" d="M367 193H443"/>
   <path class="path" d="M367 283H443"/>
   <path class="path" d="M756 283H832"/>
   <path class="path" d="M989 316V339"/>
-  <path class="path" d="M989 397V421"/>
-  <path class="path" d="M989 479V503"/>
-  <path class="return" d="M833 582H757"/>
-  <path class="return" d="M444 582H368"/>
-  <text x="600" y="680" text-anchor="middle" class="subtitle">网页显示后，可发送一条对话消息，检查助手能否取得模型回复。</text>
+  <path class="path" d="M989 419V443"/>
+  <path class="path" d="M989 501V525"/>
+  <path class="path" d="M989 583V607"/>
+  <path class="return" d="M833 686H757"/>
+  <path class="return" d="M444 686H368"/>
+  <text x="600" y="784" text-anchor="middle" class="subtitle">网页显示后，可发送一条对话消息，检查助手能否取得模型回复。</text>
 </svg>
