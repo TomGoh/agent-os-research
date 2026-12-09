@@ -1,0 +1,5 @@
+Documents /mnt/sk-shared/\xe6\x96\x87\xe6\xa1\xa3 virtiofs
+Pictures /mnt/sk-shared/\xe5\x9b\xbe\xe7\x89\x87 virtiofs
+Music /mnt/sk-shared/\xe9\x9f\xb3\xe4\xb9\x90 virtiofs
+Movies /mnt/sk-shared/\xe8\xa7\x86\xe9\xa2\x91 virtiofs
+Download /mnt/sk-shared/\xe4\xb8\x8b\xe8\xbd\xbd virtiofs

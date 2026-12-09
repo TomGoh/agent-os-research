@@ -1,0 +1,82 @@
+diff --git a/etc/init/xkernel_vm_service.rc b/etc/init/xkernel_vm_service.rc
+index 8ecf5f3..5034e79 100644
+--- a/etc/init/xkernel_vm_service.rc
++++ b/etc/init/xkernel_vm_service.rc
+@@ -9,7 +9,8 @@ service xkernel_vm_service /system_ext/bin/xkernel_vm_service --config /system_e
+     # file capability SYS_RESOURCE, so without this group the service cannot see the VM's crosvm in /proc:
+     # the reclaim check would confirm a crosvm it cannot see as gone and the monitoring interface would
+     # report no VM CPU time.
+-    group system virtualmachine readproc
++    # everybody: allows crosvm to traverse /storage to reach Android's shared storage.
++    group system virtualmachine readproc everybody
+     # The hypervisor driver pins the guest's memory against the locked-memory limit (8 MiB by
+     # default; a 256 MiB guest then fails at its first run). crosvm inherits this one.
+     rlimit memlock unlimited unlimited
+diff --git a/src/avf.rs b/src/avf.rs
+index 4aae413..ea18b20 100644
+--- a/src/avf.rs
++++ b/src/avf.rs
+@@ -112,6 +112,11 @@ impl AvfBackend {
+             protectedVm: config.protection.is_protected(),
+             networkSupported: config.network_supported,
+             hugePages: config.huge_pages,
++            crosvmExtraArgs: if config.share_android_storage {
++                "--shared-dir=/storage/emulated/0:sl-shared:type=p9".into()
++            } else {
++                String::new()
++            },
+             memoryMib: config.memory_mib.try_into().context("memory_mib")?,
+             cpuOptions: CpuOptions {
+                 cpuTopology: CpuTopology::CpuCount(config.cpus.try_into().context("cpus")?),
+diff --git a/src/config.rs b/src/config.rs
+index ce735b7..6751c10 100644
+--- a/src/config.rs
++++ b/src/config.rs
+@@ -284,6 +284,9 @@ pub struct VmConfig {
+     /// Request transparent huge page advice for guest RAM.
+     #[serde(default)]
+     pub huge_pages: bool,
++    /// Export Android user 0's shared storage to the guest as a VirtIO 9P device.
++    #[serde(default)]
++    pub share_android_storage: bool,
+     #[serde(default)]
+     pub disks: Vec<DiskConfig>,
+     /// Where the service keeps the instance ID and the record of running processes.
+@@ -426,6 +429,11 @@ impl VmConfig {
+                 || (self.backend == BackendKind::Avf && self.protection == Protection::None),
+             "network_supported requires a non-protected AVF VM"
+         );
++        ensure!(
++            !self.share_android_storage
++                || (self.backend == BackendKind::Avf && self.protection == Protection::None),
++            "share_android_storage requires a non-protected AVF VM"
++        );
+         match (self.backend, &self.direct) {
+             (BackendKind::Avf, None) => {}
+             (BackendKind::Avf, Some(_)) => bail!("a direct section needs \"backend\": \"direct\""),
+@@ -561,6 +569,25 @@ mod tests {
+         assert_eq!(c.protection.property(), PROP_PROTECTED_VM_WITHOUT_FIRMWARE);
+     }
+ 
++    #[test]
++    fn android_storage_requires_opt_in_and_non_protected_avf() {
++        let base = example(Path::new("/x"));
++        assert!(!VmConfig::parse(&base).unwrap().share_android_storage);
++        let protected =
++            base.replace(r#""state_dir""#, r#""share_android_storage": true, "state_dir""#);
++        let allowed = protected.replace(r#""without_firmware""#, r#""none""#);
++        assert!(VmConfig::parse(&allowed).unwrap().share_android_storage);
++
++        let direct = allowed.replace(
++            r#""state_dir""#,
++            r#""backend": "direct", "direct": {"crosvm": "/x/crosvm"}, "state_dir""#,
++        );
++        for rejected in [protected, direct] {
++            let error = VmConfig::parse(&rejected).unwrap_err();
++            assert_eq!(error.to_string(), "share_android_storage requires a non-protected AVF VM");
++        }
++    }
++
+     #[test]
+     fn existence_is_checked_without_stat() {
+         let dir = std::env::temp_dir().join(format!("xkvm-exists-{}", std::process::id()));

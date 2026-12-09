@@ -1,0 +1,9 @@
+Starting: Intent { cmp=com.kylinos.agentos/.MainActivity }
+Status: ok
+LaunchState: COLD
+Activity: com.kylinos.agentos/.MainActivity
+TotalTime: 131
+WaitTime: 133
+Complete
+Android WebView relay, anonymous GET /: 401
+      topResumedActivity=ActivityRecord{244350457 u0 com.kylinos.agentos/.MainActivity t21}

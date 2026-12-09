@@ -1,0 +1,11 @@
+Active Agent OS crosvm PID: 4322
+Uid:	1000	1000	1000	1000
+Gid:	1000	1000	1000	1000
+Groups:	3009 3013
+710 2000:9997 /storage
+uid=1000(system) gid=1000(system) groups=1000(system),3009(readproc),3013(virtualmachine) context=u:r:su:s0
+read=no
+write=no
+uid=1000(system) gid=1000(system) groups=1000(system),3009(readproc),3013(virtualmachine),9997(everybody) context=u:r:su:s0
+read=yes
+write=yes

@@ -1,0 +1,2 @@
+[  0.149465 0:18446462600893970480 kruntime:428] optional 9P host share was not mounted: KErrorKind::NoSuchDevice
+AGENTOS_NO_SHARE_BOOT_OK

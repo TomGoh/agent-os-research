@@ -10,6 +10,12 @@
 4. 由仓库脚本生成 ARM64 `kernel.bin`、`dummy.img` 和带 Guest 启动程序的 `rootfs.img`。在产品 makefile 中设定 `AGENT_OS_VM_SERVICE_DIR` 和 `AGENT_OS_PAYLOAD_DIR`，再继承 `agent-os.mk`。根盘模板只在可写实例盘缺失时复制。默认 Guest 启动参数设为 `loglevel=warn`，避免内核调试日志阻塞 DSH 冷启动。
 5. 按 `pd2508-bp4a-userdebug` 普通版目标构建并核对 `system_ext`、Virtualization APEX 和最终的动态分区布局。当前原始根盘约 3 GB，实际镜像体积以普通版 target-files 与 super 镜像的结果为准。
 
+## 共享 Android 工作目录
+
+在非保护 AVF 配置中，可以用 `share_android_storage` 显式开启共享。先在虚拟机服务的 Agent OS 适配上叠加[共享补丁](patches/xkernel-vm-service-android-share.patch)，再用开启 Virtio-9P 的 x-kernel 构建虚拟机载荷。该开关缺省关闭。开启后，服务以 `sl-shared` 标签导出 Android 用户 0 的 `/storage/emulated/0`。Android 初始化程序给该服务添加现有的 `everybody` 组，以经过原有 FUSE 存储入口。[内核构建与实机记录](../../artifacts/xkernel-shared-storage-20261209/README.md)
+
+x-kernel 将共享目录挂载到 `/mnt/hostshare`。Guest 启动程序把同一个挂载呈现在 `/mnt/sl-shared`，并将整个共享目录作为 DSH 的默认工作目录。此时 Guest 可以访问 Android 允许访问的共享存储内容，DSH 的会话和模型配置仍保存在其虚拟机实例盘中。[Guest 启动程序](../../guest/start.sh)
+
 ## 网络和生命周期
 
 | 接口 | 用途 |

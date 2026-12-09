@@ -29,6 +29,25 @@ finish() {
 trap finish EXIT
 trap 'exit 0' HUP INT TERM
 
+has_9p_mount() {
+    /bin/busybox awk -v path="$1" '$2 == path && $3 == "9p" { found = 1 } END { exit !found }' /proc/mounts
+}
+
+if has_9p_mount /mnt/hostshare; then
+    shared=/mnt/sl-shared
+    if has_9p_mount "$shared" || {
+        /bin/busybox mkdir -p "$shared" &&
+        /bin/busybox mount -o bind /mnt/hostshare "$shared"
+    }; then
+        if [ -z "${AGENTOS_WORKSPACE+x}" ]; then
+            export AGENTOS_WORKSPACE="$shared"
+            echo "AGENT_OS_GUEST_SHARED_WORKSPACE=$shared"
+        fi
+    else
+        echo 'AGENT_OS_GUEST_SHARED_MOUNT_FAILED' >&2
+    fi
+fi
+
 if [ "${AGENTOS_PRECONFIGURED_NETWORK:-0}" != 1 ]; then
     rm -f "$state/dhcp-ready"
     /usr/sbin/ip link set dev eth0 up

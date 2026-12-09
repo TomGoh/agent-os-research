@@ -1,0 +1,209 @@
+diff --git a/core/kruntime/src/lib.rs b/core/kruntime/src/lib.rs
+index df3549a89..c76086eb9 100644
+--- a/core/kruntime/src/lib.rs
++++ b/core/kruntime/src/lib.rs
+@@ -424,7 +424,9 @@ fn late_init_main(cpu_id: kcpu_id_map::LogicalCpuId) {
+     }
+ 
+     #[cfg(all(feature = "fs9p", not(unittest)))]
+-    fs_boot::mount_host_share("/mnt/hostshare");
++    if let Err(error) = fs_boot::mount_host_share("/mnt/hostshare") {
++        warn!("optional 9P host share was not mounted: {error:?}");
++    }
+ 
+     #[cfg(feature = "net")]
+     #[expect(
+diff --git a/fs/boot/src/lib.rs b/fs/boot/src/lib.rs
+index a4b98da29..5bacf407d 100644
+--- a/fs/boot/src/lib.rs
++++ b/fs/boot/src/lib.rs
+@@ -581,31 +581,24 @@ fn select_root_block(devs: &mut Vec<Arc<block::BlockDevice>>) -> Arc<block::Bloc
+     }
+ }
+ 
+-/// Mounts the host-share 9P filesystem into the initial namespace.
++/// Mounts the optional host-share 9P filesystem into the initial namespace.
++///
++/// # Errors
++///
++/// Returns the underlying VFS error if the mountpoint or device is unavailable.
+ #[cfg(feature = "fs9p")]
+-pub fn mount_host_share(mount_path: &str) {
++pub fn mount_host_share(mount_path: &str) -> kvfs::VfsResult<()> {
+     let boot = BootVfs::initial();
+-    #[expect(
+-        clippy::expect_used,
+-        reason = "CG-021-no-panic-on-reachable-failure: Fatal boot: failed to create the 9P \
+-                  host-share mountpoint; filesystem startup has no error return or recovery"
+-    )]
+-    boot.ensure_directory_path(mount_path)
+-        .expect("Failed to create 9P mountpoint path");
+-    #[expect(
+-        clippy::expect_used,
+-        reason = "CG-021-no-panic-on-reachable-failure: Fatal boot: failed to mount the 9P host \
+-                  share; filesystem startup has no error return or recovery"
+-    )]
++    boot.ensure_directory_path(mount_path)?;
+     boot.mount_at(
+         mount_path,
+         &HOST_9P_TYPE,
+         None,
+         SuperBlockFlags::empty(),
+         MountFlags::RELATIME,
+-    )
+-    .expect("Failed to mount 9P filesystem");
++    )?;
+     info!("  mounted at: {:?}", mount_path);
++    Ok(())
+ }
+ 
+ fn for_each_lexical_component<E>(
+diff --git a/fs/filesystems/9p/src/inode.rs b/fs/filesystems/9p/src/inode.rs
+index 7f5b4239a..f94f2d8f9 100644
+--- a/fs/filesystems/9p/src/inode.rs
++++ b/fs/filesystems/9p/src/inode.rs
+@@ -291,7 +291,7 @@ impl InodeDirOperations for V9fsInode {
+         }
+ 
+         self.fid
+-            .mknod(dentry.name(), u32::from(mode.bits()), 0, 0, gid)?;
++            .create_file(dentry.name(), u32::from(mode.permission().bits()), gid)?;
+         let inode = self.lookup_child(&dir.super_block()?, dentry.name())?;
+         dentry.instantiate(inode)
+     }
+diff --git a/net/9p/src/client.rs b/net/9p/src/client.rs
+index b94da0058..ce637ac0b 100644
+--- a/net/9p/src/client.rs
++++ b/net/9p/src/client.rs
+@@ -350,6 +350,22 @@ impl P9Fid {
+         Ok(())
+     }
+ 
++    /// Creates a regular file with the given permission bits and group.
++    ///
++    /// `TLCREATE` replaces its directory fid with an open file fid. An
++    /// independent fid owns that transition and is clunked before returning.
++    ///
++    /// # Errors
++    ///
++    /// Returns an error for an invalid name, an unusable directory fid, a
++    /// pre-existing file, or a protocol/transport failure.
++    pub fn create_file(self: &Arc<Self>, name: &str, mode: u32, gid: u32) -> KResult<()> {
++        validate_name(name)?;
++        let create_fid = self.walk(&[])?;
++        let mut state = create_fid.client.state.lock();
++        state.lcreate(create_fid.fid, name, mode, gid)
++    }
++
+     /// Creates a child directory and returns its qid.
+     ///
+     /// # Errors
+@@ -726,6 +742,22 @@ impl P9ClientState {
+         Ok((qid, iounit))
+     }
+ 
++    fn lcreate(&mut self, fid: u32, name: &str, mode: u32, gid: u32) -> KResult<()> {
++        let tag = self.alloc_tag();
++        let flags = P9OpenFlags::CREATE | P9OpenFlags::EXCLUSIVE;
++        let mut message = Message::new(TLCREATE, tag);
++        message.push_u32(fid);
++        message.push_str(name);
++        message.push_u32(P9OpenMode::Write.flags() | flags.bits());
++        message.push_u32(mode);
++        message.push_u32(gid);
++        let response = self.send_recv(message.finish(), RLCREATE, tag)?;
++        let mut offset = 0;
++        read_qid(&response, &mut offset)?;
++        read_u32(&response, &mut offset)?;
++        Ok(())
++    }
++
+     fn mkdir(&mut self, fid: u32, name: &str, mode: u32, gid: u32) -> KResult<Qid> {
+         let tag = self.alloc_tag();
+         let mut message = Message::new(TMKDIR, tag);
+diff --git a/net/9p/src/protocol.rs b/net/9p/src/protocol.rs
+index 0d2e413f4..61244dd1f 100644
+--- a/net/9p/src/protocol.rs
++++ b/net/9p/src/protocol.rs
+@@ -44,6 +44,8 @@ pub(crate) const TSETATTR: u8 = 26;
+ pub(crate) const RSETATTR: u8 = 27;
+ pub(crate) const TLOPEN: u8 = 12;
+ pub(crate) const RLOPEN: u8 = 13;
++pub(crate) const TLCREATE: u8 = 14;
++pub(crate) const RLCREATE: u8 = 15;
+ pub(crate) const TGETATTR: u8 = 24;
+ pub(crate) const RGETATTR: u8 = 25;
+ pub(crate) const TRENAME: u8 = 20;
+diff --git a/net/9p/ut-tests/client.rs b/net/9p/ut-tests/client.rs
+index 4438f0c10..ed0d3a14a 100644
+--- a/net/9p/ut-tests/client.rs
++++ b/net/9p/ut-tests/client.rs
+@@ -149,6 +149,21 @@ impl P9Transport for NegotiationTransport {
+                 packet.extend_from_slice(&0u32.to_le_bytes());
+                 packet.extend_from_slice(&1u64.to_le_bytes());
+             }
++            TWALK => {
++                packet.extend_from_slice(&9u32.to_le_bytes());
++                packet.push(RWALK);
++                packet.extend_from_slice(&request[5..7]);
++                packet.extend_from_slice(&0u16.to_le_bytes());
++            }
++            TLCREATE => {
++                packet.extend_from_slice(&24u32.to_le_bytes());
++                packet.push(RLCREATE);
++                packet.extend_from_slice(&request[5..7]);
++                packet.push(0);
++                packet.extend_from_slice(&0u32.to_le_bytes());
++                packet.extend_from_slice(&2u64.to_le_bytes());
++                packet.extend_from_slice(&0u32.to_le_bytes());
++            }
+             TCLUNK => {
+                 packet.extend_from_slice(&7u32.to_le_bytes());
+                 packet.push(RCLUNK);
+@@ -199,6 +214,46 @@ fn test_negotiate_uses_linux_default_attach_identity() {
+     drop(root);
+ }
+ 
++#[def_test]
++fn test_create_file_clunks_only_the_independent_fid() {
++    let requests = Arc::new(Mutex::new(Vec::new()));
++    let client = P9Client::new(
++        KBox::new_nowait(NegotiationTransport {
++            requests: requests.clone(),
++        })
++        .unwrap(),
++    );
++    let parent = client.negotiate().unwrap();
++    parent.create_file("new", 0o640, 42).unwrap();
++    assert_eq!(parent.ensure_unopened(), Ok(()));
++    assert_eq!(client.state.lock().live_fids.len(), 1);
++
++    let requests = requests.lock();
++    let walk = &requests[2];
++    let create = &requests[3];
++    let clunk = &requests[4];
++    assert_eq!(walk[4], TWALK);
++    assert_eq!(
++        u32::from_le_bytes(walk[7..11].try_into().unwrap()),
++        parent.fid
++    );
++    assert_eq!(u16::from_le_bytes(walk[15..17].try_into().unwrap()), 0);
++    assert_eq!(create[4], TLCREATE);
++    assert_eq!(&create[7..11], &walk[11..15]);
++    assert_eq!(&create[13..16], b"new");
++    assert_eq!(
++        u32::from_le_bytes(create[16..20].try_into().unwrap()),
++        P9_DOTL_WRONLY | P9OpenFlags::CREATE.bits() | P9OpenFlags::EXCLUSIVE.bits(),
++    );
++    assert_eq!(
++        u32::from_le_bytes(create[20..24].try_into().unwrap()),
++        0o640
++    );
++    assert_eq!(u32::from_le_bytes(create[24..28].try_into().unwrap()), 42);
++    assert_eq!(clunk[4], TCLUNK);
++    assert_eq!(&clunk[7..11], &walk[11..15]);
++}
++
+ #[def_test]
+ fn test_send_recv_rejects_transport_length_beyond_buffer() {
+     let client = test_client(Vec::new(), 9);

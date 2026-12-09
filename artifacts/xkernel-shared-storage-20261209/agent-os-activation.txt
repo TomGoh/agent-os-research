@@ -1,0 +1,23 @@
+state=READY seq=4 op=1 instance=1 cid=2048 reclaim_confirmed=false protected=false without_firmware=false dice=false memory_mib=2048 cpus=2 readiness=true via_avf=true uptime=42876s reason="" last_exit="" session=afbc568d-5c86-43d2-8e92-813297c9db65/2306/51298
+state=READY seq=4 op=1 instance=1 cid=2048 reclaim_confirmed=false protected=false without_firmware=false dice=false memory_mib=2048 cpus=2 readiness=true via_avf=true uptime=42876s reason="" last_exit="" session=afbc568d-5c86-43d2-8e92-813297c9db65/2306/51298
+operation=2
+state=STOPPING seq=5 op=2 instance=1 cid=2048 reclaim_confirmed=false protected=false without_firmware=false dice=false memory_mib=2048 cpus=2 readiness=true via_avf=true uptime=42876s reason="" last_exit="" session=afbc568d-5c86-43d2-8e92-813297c9db65/2306/51298
+state=STOPPING seq=6 op=2 instance=1 cid=-1 reclaim_confirmed=false protected=false without_firmware=false dice=false memory_mib=2048 cpus=2 readiness=true via_avf=true reason="" last_exit="stopped on request" session=afbc568d-5c86-43d2-8e92-813297c9db65/2306/51298
+state=STOPPING seq=7 op=2 instance=1 cid=-1 reclaim_confirmed=true protected=false without_firmware=false dice=false memory_mib=2048 cpus=2 readiness=true via_avf=true reason="" last_exit="stopped on request" session=afbc568d-5c86-43d2-8e92-813297c9db65/2306/51298
+state=STOPPED seq=8 op=2 instance=1 cid=-1 reclaim_confirmed=true protected=false without_firmware=false dice=false memory_mib=2048 cpus=2 readiness=true via_avf=true reason="" last_exit="stopped on request" session=afbc568d-5c86-43d2-8e92-813297c9db65/2306/51298
+727e0c8d26bf0841b1ba41cd27f54046ae65ebff160c2fd9ead5b53d74ce9766  /system_ext/bin/xkernel_vm_service
+1abc71af7faafd067bc41ec50ef6a606ce0c7dd14ad64767177009ee40ad0878  /system_ext/etc/agent_os/xkernel_vm.json
+fd0717dcc49ac7ab7e3e545dd742568916b68b4c820359d1780b57bf29498f64  /system_ext/etc/agent_os/kernel.bin
+Uid:	1000	1000	1000	1000
+Gid:	1000	1000	1000	1000
+Groups:	3009 3013 9997
+state=STOPPED seq=1 op=0 instance=0 cid=-1 reclaim_confirmed=true protected=false without_firmware=false dice=false memory_mib=2048 cpus=2 readiness=true via_avf=true reason="" last_exit="" session=afbc568d-5c86-43d2-8e92-813297c9db65/22152/43129347
+operation=1
+state=STARTING seq=2 op=1 instance=1 cid=-1 reclaim_confirmed=false protected=false without_firmware=false dice=false memory_mib=2048 cpus=2 readiness=true via_avf=true reason="" last_exit="" session=afbc568d-5c86-43d2-8e92-813297c9db65/22152/43129347
+state=RUNNING_NOT_READY seq=3 op=1 instance=1 cid=2051 reclaim_confirmed=false protected=false without_firmware=false dice=false memory_mib=2048 cpus=2 readiness=true via_avf=true uptime=0s reason="" last_exit="" session=afbc568d-5c86-43d2-8e92-813297c9db65/22152/43129347
+state=READY seq=4 op=1 instance=1 cid=2051 reclaim_confirmed=false protected=false without_firmware=false dice=false memory_mib=2048 cpus=2 readiness=true via_avf=true uptime=53s reason="" last_exit="" session=afbc568d-5c86-43d2-8e92-813297c9db65/22152/43129347
+--shared-dir=/storage/emulated/0:sl-shared:type=p9
+AGENT_OS_GUEST_SHARED_WORKSPACE=/mnt/sl-shared
+AGENT_OS_GUEST_READY
+V10 process preserved: 15730
+AGENT_OS_SHARED_STORAGE_READY
