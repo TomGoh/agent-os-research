@@ -68,3 +68,5 @@ python3 "$record/package-iso.py" "$base" "$work" "$host_bin" "$kernel" "$bundle"
 外层封装通过了 12 GiB `super.img` 内 `system_ext_a` 之外的逐字节对照。归档解出的 `super.img` 与回填后的原始镜像一致。封装脚本逐项读回 ISO 并核对散列，核验了 UEFI El Torito 启动记录、唯一 XHyper 安装项和 V10 镜像与配置的链接。[安装项](install-entry.txt) · [UEFI 启动记录](el-torito.txt) · [V10 链接](v10-links.txt) · [ISO 文件散列](iso-members.tsv) · [构建身份](BUILD-IDENTITY.txt) · [安装载荷清单](flash-images.tsv) · [封装日志](package-iso.log)
 
 此前共享实测使用已安装设备上的临时替换。Guest 能从 Android 读取文件，并能新建、重命名和覆盖普通文件，Android 与 V10 读回了相同内容。实测中 Agent OS 服务二进制与本次打包的服务一致，Guest 使用当时的验证内核 `fd0717dcc49ac7ab7e3e545dd742568916b68b4c820359d1780b57bf29498f64`。板端还确认 DSH 目录选择器可以进入 **Android** 入口并浏览共享子目录。本次 ISO 使用来自 Gitee 发布分支的内核，验收范围为镜像、引导结构和载荷的静态回读。[实机激活记录](../xkernel-shared-storage-20261209/agent-os-activation.txt) · [V10 文件读回](../xkernel-shared-storage-20261209/v10-read-shared-files.txt) · [DSH 选择器实测](../xkernel-shared-storage-20261209/workspace-picker.txt)
+
+安装本镜像后的首次检查已确认 Agent OS 就绪、共享工作区初始化和 Guest 获取地址。V10 并行运行时触发了此前对比基线也出现过的 Guest 缺页错误，随后退出。[装机初检与 V10 退出记录](board-first-use/README.md)

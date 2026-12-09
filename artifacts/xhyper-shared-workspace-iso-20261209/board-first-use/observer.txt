@@ -1,0 +1,128 @@
+2026-12-09T10:53:31+08:00
+carrier=1
+state=READY seq=4 op=1 instance=1 cid=2048 reclaim_confirmed=false protected=false without_firmware=false dice=false memory_mib=2048 cpus=2 readiness=true via_avf=true uptime=433s reason="" last_exit="" session=e6a73906-f812-4f66-9c34-7b799e7bd7a7/2299/51800
+eth0 rx=20185389 tx=5577054 rx_errors=0 tx_errors=0
+avf_br0 rx=3629022 tx=15416514 rx_errors=0 tx_errors=0
+ 5100 crosvm_agent_os
+ 6517 crosvm_kylinos
+2026-12-09T10:53:41+08:00
+carrier=1
+state=READY seq=4 op=1 instance=1 cid=2048 reclaim_confirmed=false protected=false without_firmware=false dice=false memory_mib=2048 cpus=2 readiness=true via_avf=true uptime=443s reason="" last_exit="" session=e6a73906-f812-4f66-9c34-7b799e7bd7a7/2299/51800
+eth0 rx=21563343 tx=5598551 rx_errors=0 tx_errors=0
+avf_br0 rx=3644327 tx=16781555 rx_errors=0 tx_errors=0
+ 5100 crosvm_agent_os
+ 6517 crosvm_kylinos
+2026-12-09T10:53:52+08:00
+carrier=1
+state=READY seq=4 op=1 instance=1 cid=2048 reclaim_confirmed=false protected=false without_firmware=false dice=false memory_mib=2048 cpus=2 readiness=true via_avf=true uptime=454s reason="" last_exit="" session=e6a73906-f812-4f66-9c34-7b799e7bd7a7/2299/51800
+eth0 rx=21734916 tx=6025218 rx_errors=0 tx_errors=0
+avf_br0 rx=4061684 tx=16963222 rx_errors=0 tx_errors=0
+ 5100 crosvm_agent_os
+ 6517 crosvm_kylinos
+2026-12-09T10:54:02+08:00
+carrier=1
+state=READY seq=4 op=1 instance=1 cid=2048 reclaim_confirmed=false protected=false without_firmware=false dice=false memory_mib=2048 cpus=2 readiness=true via_avf=true uptime=464s reason="" last_exit="" session=e6a73906-f812-4f66-9c34-7b799e7bd7a7/2299/51800
+eth0 rx=21958099 tx=6444260 rx_errors=0 tx_errors=0
+avf_br0 rx=4470821 tx=17196445 rx_errors=0 tx_errors=0
+ 5100 crosvm_agent_os
+ 6517 crosvm_kylinos
+2026-12-09T10:54:12+08:00
+carrier=1
+state=READY seq=4 op=1 instance=1 cid=2048 reclaim_confirmed=false protected=false without_firmware=false dice=false memory_mib=2048 cpus=2 readiness=true via_avf=true uptime=474s reason="" last_exit="" session=e6a73906-f812-4f66-9c34-7b799e7bd7a7/2299/51800
+eth0 rx=21999203 tx=6451628 rx_errors=0 tx_errors=0
+avf_br0 rx=4473998 tx=17233684 rx_errors=0 tx_errors=0
+ 5100 crosvm_agent_os
+ 6517 crosvm_kylinos
+2026-12-09T10:54:22+08:00
+carrier=1
+state=READY seq=4 op=1 instance=1 cid=2048 reclaim_confirmed=false protected=false without_firmware=false dice=false memory_mib=2048 cpus=2 readiness=true via_avf=true uptime=484s reason="" last_exit="" session=e6a73906-f812-4f66-9c34-7b799e7bd7a7/2299/51800
+eth0 rx=22004206 tx=6454887 rx_errors=0 tx_errors=0
+avf_br0 rx=4473998 tx=17233684 rx_errors=0 tx_errors=0
+ 5100 crosvm_agent_os
+ 6517 crosvm_kylinos
+2026-12-09T10:54:32+08:00
+carrier=1
+state=READY seq=4 op=1 instance=1 cid=2048 reclaim_confirmed=false protected=false without_firmware=false dice=false memory_mib=2048 cpus=2 readiness=true via_avf=true uptime=494s reason="" last_exit="" session=e6a73906-f812-4f66-9c34-7b799e7bd7a7/2299/51800
+eth0 rx=22007206 tx=6457800 rx_errors=0 tx_errors=0
+avf_br0 rx=4473998 tx=17233684 rx_errors=0 tx_errors=0
+ 5100 crosvm_agent_os
+ 6517 crosvm_kylinos
+2026-12-09T10:54:42+08:00
+carrier=1
+state=READY seq=4 op=1 instance=1 cid=2048 reclaim_confirmed=false protected=false without_firmware=false dice=false memory_mib=2048 cpus=2 readiness=true via_avf=true uptime=504s reason="" last_exit="" session=e6a73906-f812-4f66-9c34-7b799e7bd7a7/2299/51800
+eth0 rx=22015272 tx=6460618 rx_errors=0 tx_errors=0
+avf_br0 rx=4473998 tx=17233684 rx_errors=0 tx_errors=0
+ 5100 crosvm_agent_os
+ 6517 crosvm_kylinos
+2026-12-09T10:54:53+08:00
+carrier=1
+state=READY seq=4 op=1 instance=1 cid=2048 reclaim_confirmed=false protected=false without_firmware=false dice=false memory_mib=2048 cpus=2 readiness=true via_avf=true uptime=515s reason="" last_exit="" session=e6a73906-f812-4f66-9c34-7b799e7bd7a7/2299/51800
+eth0 rx=22021724 tx=6464021 rx_errors=0 tx_errors=0
+avf_br0 rx=4473998 tx=17233972 rx_errors=0 tx_errors=0
+ 5100 crosvm_agent_os
+2026-12-09T10:55:03+08:00
+carrier=1
+state=READY seq=4 op=1 instance=1 cid=2048 reclaim_confirmed=false protected=false without_firmware=false dice=false memory_mib=2048 cpus=2 readiness=true via_avf=true uptime=525s reason="" last_exit="" session=e6a73906-f812-4f66-9c34-7b799e7bd7a7/2299/51800
+eth0 rx=22201508 tx=7316134 rx_errors=0 tx_errors=0
+avf_br0 rx=5307803 tx=17423301 rx_errors=0 tx_errors=0
+ 5100 crosvm_agent_os
+2026-12-09T10:55:13+08:00
+carrier=1
+state=READY seq=4 op=1 instance=1 cid=2048 reclaim_confirmed=false protected=false without_firmware=false dice=false memory_mib=2048 cpus=2 readiness=true via_avf=true uptime=535s reason="" last_exit="" session=e6a73906-f812-4f66-9c34-7b799e7bd7a7/2299/51800
+eth0 rx=22699521 tx=7332682 rx_errors=0 tx_errors=0
+avf_br0 rx=5318060 tx=17917550 rx_errors=0 tx_errors=0
+ 5100 crosvm_agent_os
+2026-12-09T10:55:23+08:00
+carrier=1
+state=READY seq=4 op=1 instance=1 cid=2048 reclaim_confirmed=false protected=false without_firmware=false dice=false memory_mib=2048 cpus=2 readiness=true via_avf=true uptime=545s reason="" last_exit="" session=e6a73906-f812-4f66-9c34-7b799e7bd7a7/2299/51800
+eth0 rx=25886871 tx=7400893 rx_errors=0 tx_errors=0
+avf_br0 rx=5367260 tx=21117792 rx_errors=0 tx_errors=0
+ 5100 crosvm_agent_os
+2026-12-09T10:55:33+08:00
+carrier=1
+state=READY seq=4 op=1 instance=1 cid=2048 reclaim_confirmed=false protected=false without_firmware=false dice=false memory_mib=2048 cpus=2 readiness=true via_avf=true uptime=555s reason="" last_exit="" session=e6a73906-f812-4f66-9c34-7b799e7bd7a7/2299/51800
+eth0 rx=28933095 tx=7475767 rx_errors=0 tx_errors=0
+avf_br0 rx=5418228 tx=24185074 rx_errors=0 tx_errors=0
+ 5100 crosvm_agent_os
+2026-12-09T10:55:43+08:00
+carrier=1
+state=READY seq=4 op=1 instance=1 cid=2048 reclaim_confirmed=false protected=false without_firmware=false dice=false memory_mib=2048 cpus=2 readiness=true via_avf=true uptime=565s reason="" last_exit="" session=e6a73906-f812-4f66-9c34-7b799e7bd7a7/2299/51800
+eth0 rx=32146936 tx=9945033 rx_errors=0 tx_errors=0
+avf_br0 rx=5466484 tx=27379566 rx_errors=0 tx_errors=0
+ 5100 crosvm_agent_os
+2026-12-09T10:55:54+08:00
+carrier=1
+state=READY seq=4 op=1 instance=1 cid=2048 reclaim_confirmed=false protected=false without_firmware=false dice=false memory_mib=2048 cpus=2 readiness=true via_avf=true uptime=576s reason="" last_exit="" session=e6a73906-f812-4f66-9c34-7b799e7bd7a7/2299/51800
+eth0 rx=34958097 tx=11631877 rx_errors=0 tx_errors=0
+avf_br0 rx=5512168 tx=30188522 rx_errors=0 tx_errors=0
+ 5100 crosvm_agent_os
+2026-12-09T10:56:04+08:00
+carrier=1
+state=READY seq=4 op=1 instance=1 cid=2048 reclaim_confirmed=false protected=false without_firmware=false dice=false memory_mib=2048 cpus=2 readiness=true via_avf=true uptime=586s reason="" last_exit="" session=e6a73906-f812-4f66-9c34-7b799e7bd7a7/2299/51800
+eth0 rx=38105184 tx=11702139 rx_errors=0 tx_errors=0
+avf_br0 rx=5562120 tx=33342490 rx_errors=0 tx_errors=0
+ 5100 crosvm_agent_os
+2026-12-09T10:56:14+08:00
+carrier=1
+state=READY seq=4 op=1 instance=1 cid=2048 reclaim_confirmed=false protected=false without_firmware=false dice=false memory_mib=2048 cpus=2 readiness=true via_avf=true uptime=596s reason="" last_exit="" session=e6a73906-f812-4f66-9c34-7b799e7bd7a7/2299/51800
+eth0 rx=39383296 tx=12422951 rx_errors=0 tx_errors=0
+avf_br0 rx=6258971 tx=34610828 rx_errors=0 tx_errors=0
+ 5100 crosvm_agent_os
+2026-12-09T10:56:24+08:00
+carrier=1
+state=READY seq=4 op=1 instance=1 cid=2048 reclaim_confirmed=false protected=false without_firmware=false dice=false memory_mib=2048 cpus=2 readiness=true via_avf=true uptime=606s reason="" last_exit="" session=e6a73906-f812-4f66-9c34-7b799e7bd7a7/2299/51800
+eth0 rx=39629511 tx=13154311 rx_errors=0 tx_errors=0
+avf_br0 rx=6971184 tx=34860272 rx_errors=0 tx_errors=0
+ 5100 crosvm_agent_os
+2026-12-09T10:56:34+08:00
+carrier=1
+state=READY seq=4 op=1 instance=1 cid=2048 reclaim_confirmed=false protected=false without_firmware=false dice=false memory_mib=2048 cpus=2 readiness=true via_avf=true uptime=616s reason="" last_exit="" session=e6a73906-f812-4f66-9c34-7b799e7bd7a7/2299/51800
+eth0 rx=39862846 tx=14281946 rx_errors=0 tx_errors=0
+avf_br0 rx=8080136 tx=35107864 rx_errors=0 tx_errors=0
+ 5100 crosvm_agent_os
+2026-12-09T10:56:44+08:00
+carrier=1
+state=READY seq=4 op=1 instance=1 cid=2048 reclaim_confirmed=false protected=false without_firmware=false dice=false memory_mib=2048 cpus=2 readiness=true via_avf=true uptime=626s reason="" last_exit="" session=e6a73906-f812-4f66-9c34-7b799e7bd7a7/2299/51800
+eth0 rx=40248260 tx=14307036 rx_errors=0 tx_errors=0
+avf_br0 rx=8096908 tx=35516240 rx_errors=0 tx_errors=0
+ 5100 crosvm_agent_os

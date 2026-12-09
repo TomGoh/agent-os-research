@@ -1,0 +1,3 @@
+12-08 15:56:07.360  4336  4370 E crosvm  : guest memory fault: vcpu=3 gpa=0x000000019e3ae000 attempt=-12 errno=Some(Os { code: 12, kind: OutOfMemory, message: "Out of memory" }) resume_action=1
+12-08 15:56:07.360  4336  4336 I crosvm  : vcpu crashed
+12-08 15:56:09.814  4279  4338 I virtmgr : virtualizationmanager::crosvm: crosvm(4336) exited with status exit status: 33

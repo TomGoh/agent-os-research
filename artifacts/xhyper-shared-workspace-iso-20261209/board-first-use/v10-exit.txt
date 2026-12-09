@@ -1,0 +1,5 @@
+12-09 10:54:06.836  6517  6547 E crosvm  : guest memory fault: vcpu=3 gpa=0x00000001f3200000 attempt=-12 errno=Some(Os { code: 12, kind: OutOfMemory, message: "Out of memory" }) resume_action=1
+12-09 10:54:06.836  6517  6517 I crosvm  : vcpu crashed
+12-09 10:54:53.109  6517  6517 I crosvm  : exiting with crash
+12-09 10:54:53.143  6428  6518 I virtmgr : virtualizationmanager::crosvm: crosvm(6517) exited with status exit status: 33
+12-09 10:54:53.185  5090  5090 I Vmnic   : vmnic::aidl: Removed TAP interface avf_tap_2049 from bridge avf_br0

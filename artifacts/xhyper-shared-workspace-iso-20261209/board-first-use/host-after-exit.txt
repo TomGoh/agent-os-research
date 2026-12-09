@@ -1,0 +1,35 @@
+Wed Dec  9 10:57:10 CST 2026
+6.6.103kylin6.6-fortest-4k-g7afaa6ce029f
+lo               UNKNOWN        127.0.0.1/8
+eth0             UP             10.42.27.18/24
+avf_br0          UP             10.92.191.233/24
+default via 10.42.27.253 dev eth0 proto static
+10.42.27.0/24 dev eth0 proto static scope link
+state=READY seq=4 op=1 instance=1 cid=2048 reclaim_confirmed=false protected=false without_firmware=false dice=false memory_mib=2048 cpus=2 readiness=true via_avf=true uptime=651s reason="" last_exit="" session=e6a73906-f812-4f66-9c34-7b799e7bd7a7/2299/51800
+AGENT_OS_GUEST_SHARED_PICKER_ENTRY=/root/Android
+AGENT_OS_GUEST_SHARED_WORKSPACE=/mnt/sl-shared
+AGENT_OS_GUEST_IPV4=10.92.191.10
+AGENT_OS_GUEST_READY
+beb813aa0fb37531c4bffdbf1d309d007b9b1300c011353b8e8f94c7106892ec  /proc/5100/exe
+ac9696a379261e69c63205d61c6aabf201be5e2e286a6bf5bc320a0f9d533d95  /proc/5067/exe
+075c9294f9c6b24ac89391f7e9a740b66414b5aedaa6ac388f7023c86ae38c3f  /proc/5090/exe
+9fea137c337acfaf581b9cedc6f7c4a4a5ec4fb6344bc1e843766c63ead9e6a4  /system_ext/etc/agent_os/kernel.bin
+727e0c8d26bf0841b1ba41cd27f54046ae65ebff160c2fd9ead5b53d74ce9766  /system_ext/bin/xkernel_vm_service
+1abc71af7faafd067bc41ec50ef6a606ce0c7dd14ad64767177009ee40ad0878  /system_ext/etc/agent_os/xkernel_vm.json
+1
+1a:0a:48:87:09:61
+3
+avf_tap_2048
+    avf_br0 - TetheredState - lastError = 0
+    Current upstream interface(s): [eth0]
+always [madvise] never
+always within_size [advise] never deny force
+some avg10=0.00 avg60=0.00 avg300=0.07 total=1154738
+full avg10=0.00 avg60=0.00 avg300=0.07 total=1101559
+MemTotal:       13261652 kB
+MemAvailable:    8971268 kB
+  "memory_mib": 6144,
+  "memory_mib_greatwall_n80f3": 6144,
+  "memory_mib_greatwall_n90f3": 6144,
+  "auto_memory_balloon": false,
+  "crosvm_extra_args": "--battery type=goldfish --hugepages"
