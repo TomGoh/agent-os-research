@@ -1,0 +1,38 @@
+# The x-kernel VM control service. It owns no VM until a client asks for a start, so it runs
+# from boot completion on; it is small and idle while the VM is stopped.
+service xkernel_vm_service /system_ext/bin/xkernel_vm_service --config /system_ext/etc/agent_os/xkernel_vm.json
+    class main
+    # crosvm runs with this service's identity and opens /dev/xhyper, which xkernel_vm_loader
+    # makes 0666 like /dev/kvm; SELinux lets only the crosvm domain open it. No capabilities.
+    user system
+    # readproc: /proc is mounted hidepid=invisible, and the platform crosvm (com.android.virt) carries the
+    # file capability SYS_RESOURCE, so without this group the service cannot see the VM's crosvm in /proc:
+    # the reclaim check would confirm a crosvm it cannot see as gone and the monitoring interface would
+    # report no VM CPU time.
+    # everybody: allows crosvm to traverse /storage to reach Android's shared storage.
+    group system virtualmachine readproc everybody
+    # The hypervisor driver pins the guest's memory against the locked-memory limit (8 MiB by
+    # default; a 256 MiB guest then fails at its first run). crosvm inherits this one.
+    rlimit memlock unlimited unlimited
+    disabled
+
+on post-fs-data
+    mkdir /data/misc/agent_os_vm 0770 root system
+
+# Loads the hypervisor's host driver when the service asks: a start that finds /dev/xhyper
+# missing (the first one after boot) writes a new request number (src/driver.rs). The loader
+# loads /system_ext/etc/xkernel_vm/modules in the order of its modules.load, makes /dev/xhyper
+# 0666 root root and /proc/xcore_stats 0660 root system, and writes the result to
+# xkernel_vm.driver_status (loader/main.rs).
+service xkernel_vm_loader /system_ext/bin/xkernel_vm_loader
+    user root
+    group root
+    capabilities SYS_MODULE CHOWN
+    disabled
+    oneshot
+
+on property:xkernel_vm.load_driver=*
+    start xkernel_vm_loader
+
+on property:sys.boot_completed=1
+    start xkernel_vm_service

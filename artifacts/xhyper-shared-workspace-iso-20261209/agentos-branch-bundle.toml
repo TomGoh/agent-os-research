@@ -1,0 +1,34 @@
+format-version = 8
+package = "entry"
+guest-ip = "10.0.2.15"
+gateway = "10.0.2.2"
+unittest = false
+coverage-enabled = false
+build-id = "dadb3f9f2aafc4f9b9c12a999177353dfac4f115cd1de642c75726d64a928cb7"
+
+[build-info]
+arch = "aarch64"
+platform = "kplat-aarch64"
+target = "aarch64-unknown-none-softfloat"
+build-mode = "release"
+build-machine = "haoze@Zephyrus"
+default-log-level = "warn"
+backtrace = false
+nr-cpus-max = 2
+vmm-enabled = false
+config-sha256 = "6bc0c0ab1bf70e689f643b93be61c2e959fb980d9fca5380d90222fa71719793"
+git-commit = "c91881093bf4bdc484883c6090a92c05612c90e9"
+git-dirty = "false"
+build-time = "2026-12-09T02:08:12.401049098Z"
+
+[kernel-elf]
+path = "kernel.elf"
+size = 12916552
+
+[kernel-debug-elf]
+path = "kernel.debug.elf"
+size = 355694440
+
+[kernel-image]
+path = "kernel.bin"
+size = 12787729

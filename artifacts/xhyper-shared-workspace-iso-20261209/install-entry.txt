@@ -1,0 +1,2 @@
+menuentry "Install Kylin 100 (XHyper with Agent OS)" {
+linux           /casper/vmlinuz boot=casper only-ubiquity rootwait ro locale=zh_CN KEYBOARDTYPE=pc KEYTABLE=us ignore_uuid quiet splash loglevel=0 audit=0 console=tty fsck.mode=skip security= automatic-ubiquity auti-mode edition=professional kylin100.install_profile=xhyper

@@ -12,6 +12,7 @@
 | 重新安装并正式验收 | 读回实装文件，验证首次启动、两台虚拟机并行访问外部 HTTPS，以及 V10 正常退出后 x-kernel 继续联网。[修订镜像装机验收](integrated-iso-20261208/board-r2-install-20261208/README.md) |
 | 提交共享网桥修复 | 保存 Gerrit 父子提交关系、构建验证和原评审下的留言。[评审记录](integrated-iso-20261208/bridge-gerrit/README.md) |
 | 共享 Android 工作目录 | 核对 V10 的文件共享方式，验证 x-kernel 读写 Android 目录并修复普通文件创建。[共享测试与构建记录](xkernel-shared-storage-20261209/README.md) |
+| 交付集成共享目录的安装镜像 | 使用 `agentos` 分支的 Guest 内核，集成 Android 共享存储和 DSH 目录入口，保留一个 XHyper 安装选项。[镜像构建与交付记录](xhyper-shared-workspace-iso-20261209/README.md) |
 
 ## 按需要取用证据
 

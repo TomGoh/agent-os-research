@@ -1,0 +1,383 @@
+Building x-kernel...
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.07s
+     Running `target/tools/xkmake/x86_64-unknown-linux-gnu/debug/xkmake build --target-dir /home/haoze/Kylin/xkernel-workspace/.wt-agentos-shared-dir-20261209/target --unittest --unittest-crate p9`
+📝 Generating Rust const definitions from resolved Kconfig...
+Output: /home/haoze/Kylin/xkernel-workspace/.wt-agentos-shared-dir-20261209/target/kbuild/kplat-aarch64
+📝 Generated config.rs at: /home/haoze/Kylin/xkernel-workspace/.wt-agentos-shared-dir-20261209/target/kbuild/kplat-aarch64/config.rs
+✅ Generated config.rs successfully
+✅ Generated .cargo/.xconfig.toml
+   Compiling cfg-if v1.0.5
+   Compiling log v0.4.34
+   Compiling linux_sysno v0.3.0-rc1 (/home/haoze/Kylin/xkernel-workspace/.wt-agentos-shared-dir-20261209/api/linux_sysno)
+   Compiling strum v0.27.2
+   Compiling unittest v0.3.0-rc1 (/home/haoze/Kylin/xkernel-workspace/.wt-agentos-shared-dir-20261209/util/unittest)
+   Compiling fwnode v0.3.0-rc1 (/home/haoze/Kylin/xkernel-workspace/.wt-agentos-shared-dir-20261209/drivers/firmware/fwnode)
+   Compiling lazyinit v0.2.2
+   Compiling kbuild_config v0.3.0-rc1 (/home/haoze/Kylin/xkernel-workspace/.wt-agentos-shared-dir-20261209/util/kbuild_config)
+   Compiling bitmaps v3.2.1
+   Compiling kaddr_layout v0.3.0-rc1 (/home/haoze/Kylin/xkernel-workspace/.wt-agentos-shared-dir-20261209/mm/kaddr_layout)
+   Compiling rs_fdtree v0.3.0-rc1 (/home/haoze/Kylin/xkernel-workspace/.wt-agentos-shared-dir-20261209/drivers/firmware/rs-fdtree)
+   Compiling tock-registers v0.9.0
+   Compiling bitflags v2.13.2
+   Compiling memoffset v0.9.1
+   Compiling aarch64-cpu v10.0.0
+   Compiling klazy v0.3.0-rc1 (/home/haoze/Kylin/xkernel-workspace/.wt-agentos-shared-dir-20261209/util/klazy)
+   Compiling memaddr v0.3.0-rc1 (/home/haoze/Kylin/xkernel-workspace/.wt-agentos-shared-dir-20261209/mm/memaddr)
+   Compiling cpumask v0.1.0
+   Compiling ktask-types v0.3.0-rc1 (/home/haoze/Kylin/xkernel-workspace/.wt-agentos-shared-dir-20261209/task/ktask-types)
+   Compiling kcpu_id_map v0.3.0-rc1 (/home/haoze/Kylin/xkernel-workspace/.wt-agentos-shared-dir-20261209/arch/kcpu_id_map)
+   Compiling intrusive-collections v0.10.2
+   Compiling kerrno v0.3.0-rc1 (/home/haoze/Kylin/xkernel-workspace/.wt-agentos-shared-dir-20261209/util/kerrno)
+   Compiling kiface-task-api v0.3.0-rc1 (/home/haoze/Kylin/xkernel-workspace/.wt-agentos-shared-dir-20261209/util/kiface/crates/task-api)
+   Compiling typenum v1.20.1
+   Compiling kiface-cpu-api v0.3.0-rc1 (/home/haoze/Kylin/xkernel-workspace/.wt-agentos-shared-dir-20261209/util/kiface/crates/cpu-api)
+   Compiling zeroize v1.9.1
+   Compiling kcpu_slot v0.3.0-rc1 (/home/haoze/Kylin/xkernel-workspace/.wt-agentos-shared-dir-20261209/arch/kcpu_slot)
+   Compiling subtle v2.6.1
+   Compiling const-default v1.0.0
+   Compiling page-meta v0.3.0-rc1 (/home/haoze/Kylin/xkernel-workspace/.wt-agentos-shared-dir-20261209/mm/page-meta)
+   Compiling rlsf v0.2.3
+   Compiling alloc-engine v0.3.0-rc1 (/home/haoze/Kylin/xkernel-workspace/.wt-agentos-shared-dir-20261209/mm/alloc-engine)
+   Compiling ktime_types v0.3.0-rc1 (/home/haoze/Kylin/xkernel-workspace/.wt-agentos-shared-dir-20261209/util/ktime_types)
+   Compiling scopeguard v1.2.0
+   Compiling lock_api v0.4.14
+   Compiling karch v0.3.0-rc1 (/home/haoze/Kylin/xkernel-workspace/.wt-agentos-shared-dir-20261209/arch/karch)
+   Compiling hybrid-array v0.4.15
+   Compiling byteorder v1.5.0
+   Compiling kspin v0.3.0-rc1 (/home/haoze/Kylin/xkernel-workspace/.wt-agentos-shared-dir-20261209/task/kspin)
+   Compiling rand_core v0.10.1
+   Compiling memacct v0.3.0-rc1 (/home/haoze/Kylin/xkernel-workspace/.wt-agentos-shared-dir-20261209/mm/memacct)
+   Compiling kalloc v0.3.0-rc1 (/home/haoze/Kylin/xkernel-workspace/.wt-agentos-shared-dir-20261209/mm/kalloc)
+   Compiling kcompletion v0.3.0-rc1 (/home/haoze/Kylin/xkernel-workspace/.wt-agentos-shared-dir-20261209/sync/kcompletion)
+   Compiling heapless v0.9.3
+   Compiling hash32 v0.3.1
+   Compiling stable_deref_trait v1.2.1
+   Compiling kmutex v0.3.0-rc1 (/home/haoze/Kylin/xkernel-workspace/.wt-agentos-shared-dir-20261209/sync/kmutex)
+   Compiling kalloc-types v0.3.0-rc1 (/home/haoze/Kylin/xkernel-workspace/.wt-agentos-shared-dir-20261209/mm/kalloc-types)
+   Compiling irq-types v0.3.0-rc1 (/home/haoze/Kylin/xkernel-workspace/.wt-agentos-shared-dir-20261209/arch/irq-types)
+   Compiling kiface-task-wait-api v0.3.0-rc1 (/home/haoze/Kylin/xkernel-workspace/.wt-agentos-shared-dir-20261209/util/kiface/crates/task-wait-api)
+   Compiling kiface-time-api v0.3.0-rc1 (/home/haoze/Kylin/xkernel-workspace/.wt-agentos-shared-dir-20261209/util/kiface/crates/time-api)
+   Compiling kiface-irq-context-api v0.3.0-rc1 (/home/haoze/Kylin/xkernel-workspace/.wt-agentos-shared-dir-20261209/util/kiface/crates/irq-context-api)
+   Compiling arrayvec v0.7.8
+   Compiling bit_field v0.10.3
+   Compiling pci_types v0.10.1
+   Compiling page_table v0.3.0-rc1 (/home/haoze/Kylin/xkernel-workspace/.wt-agentos-shared-dir-20261209/mm/page_table)
+   Compiling linkme v0.3.37
+   Compiling backtrace v0.3.0-rc1 (/home/haoze/Kylin/xkernel-workspace/.wt-agentos-shared-dir-20261209/util/backtrace)
+   Compiling crypto-common v0.2.2
+   Compiling krcu-core v0.3.0-rc1 (/home/haoze/Kylin/xkernel-workspace/.wt-agentos-shared-dir-20261209/sync/krcu/crates/krcu-core)
+   Compiling spinning_top v0.3.1
+   Compiling boot-info v0.3.0-rc1 (/home/haoze/Kylin/xkernel-workspace/.wt-agentos-shared-dir-20261209/boot/boot-info)
+   Compiling static_assertions v1.1.0
+   Compiling acpi v6.1.1 (/home/haoze/Kylin/xkernel-workspace/.wt-agentos-shared-dir-20261209/vendor/acpi)
+   Compiling krcu v0.3.0-rc1 (/home/haoze/Kylin/xkernel-workspace/.wt-agentos-shared-dir-20261209/sync/krcu)
+   Compiling pci-base v0.3.0-rc1 (/home/haoze/Kylin/xkernel-workspace/.wt-agentos-shared-dir-20261209/drivers/base/pci)
+   Compiling const-str v0.6.4
+   Compiling kxarray v0.3.0-rc1 (/home/haoze/Kylin/xkernel-workspace/.wt-agentos-shared-dir-20261209/util/kxarray)
+   Compiling linux-raw-sys v0.11.0
+   Compiling kirq v0.3.0-rc1 (/home/haoze/Kylin/xkernel-workspace/.wt-agentos-shared-dir-20261209/arch/kirq)
+   Compiling crossbeam-utils v0.8.23
+   Compiling acpi v0.3.0-rc1 (/home/haoze/Kylin/xkernel-workspace/.wt-agentos-shared-dir-20261209/drivers/firmware/acpi)
+   Compiling kplat v0.3.0-rc1 (/home/haoze/Kylin/xkernel-workspace/.wt-agentos-shared-dir-20261209/platforms/kplat)
+   Compiling kcpu v0.3.0-rc1 (/home/haoze/Kylin/xkernel-workspace/.wt-agentos-shared-dir-20261209/arch/kcpu)
+   Compiling kernel-boot v0.3.0-rc1 (/home/haoze/Kylin/xkernel-workspace/.wt-agentos-shared-dir-20261209/boot/kernel-boot)
+   Compiling kiface-console-api v0.3.0-rc1 (/home/haoze/Kylin/xkernel-workspace/.wt-agentos-shared-dir-20261209/util/kiface/crates/console-api)
+   Compiling firmware-handoff v0.3.0-rc1 (/home/haoze/Kylin/xkernel-workspace/.wt-agentos-shared-dir-20261209/boot/firmware-handoff)
+   Compiling pin-project-lite v0.2.17
+   Compiling smallvec v1.16.3
+   Compiling cmov v0.5.4
+   Compiling concurrent-queue v2.5.0
+   Compiling kpoll v0.3.0-rc1 (/home/haoze/Kylin/xkernel-workspace/.wt-agentos-shared-dir-20261209/task/kpoll)
+   Compiling block-buffer v0.12.1
+   Compiling ctutils v0.4.3
+   Compiling event-listener v5.4.1
+   Compiling futures-core v0.3.34
+   Compiling kfinalize v0.3.0-rc1 (/home/haoze/Kylin/xkernel-workspace/.wt-agentos-shared-dir-20261209/util/kfinalize)
+   Compiling kcred v0.3.0-rc1 (/home/haoze/Kylin/xkernel-workspace/.wt-agentos-shared-dir-20261209/process/kcred)
+   Compiling futures-task v0.3.34
+   Compiling slab v0.4.12
+   Compiling ksched v0.3.0-rc1 (/home/haoze/Kylin/xkernel-workspace/.wt-agentos-shared-dir-20261209/task/ksched)
+   Compiling futures-util v0.3.34
+   Compiling ktimer-core v0.3.0-rc1 (/home/haoze/Kylin/xkernel-workspace/.wt-agentos-shared-dir-20261209/task/ktimer-core)
+   Compiling kidentity v0.3.0-rc1 (/home/haoze/Kylin/xkernel-workspace/.wt-agentos-shared-dir-20261209/process/kidentity)
+   Compiling krtmutex v0.3.0-rc1 (/home/haoze/Kylin/xkernel-workspace/.wt-agentos-shared-dir-20261209/sync/krtmutex)
+   Compiling kbandwidth v0.3.0-rc1 (/home/haoze/Kylin/xkernel-workspace/.wt-agentos-shared-dir-20261209/task/kbandwidth)
+   Compiling const-oid v0.10.2
+   Compiling num-traits v0.2.19
+   Compiling khal v0.3.0-rc1 (/home/haoze/Kylin/xkernel-workspace/.wt-agentos-shared-dir-20261209/arch/khal)
+   Compiling block-padding v0.4.2
+   Compiling inout v0.2.5
+   Compiling cipher v0.5.2
+   Compiling cpubits v0.1.1
+   Compiling cpufeatures v0.3.1
+   Compiling kiface-mm-api v0.3.0-rc1 (/home/haoze/Kylin/xkernel-workspace/.wt-agentos-shared-dir-20261209/util/kiface/crates/mm-api)
+   Compiling vmobj v0.3.0-rc1 (/home/haoze/Kylin/xkernel-workspace/.wt-agentos-shared-dir-20261209/mm/vmobj)
+   Compiling ktime v0.3.0-rc1 (/home/haoze/Kylin/xkernel-workspace/.wt-agentos-shared-dir-20261209/core/ktime)
+   Compiling kipi v0.3.0-rc1 (/home/haoze/Kylin/xkernel-workspace/.wt-agentos-shared-dir-20261209/arch/kipi)
+   Compiling digest v0.11.3
+   Compiling driver_base v0.3.0-rc1 (/home/haoze/Kylin/xkernel-workspace/.wt-agentos-shared-dir-20261209/drivers/contracts/driver_base)
+   Compiling base64ct v1.8.3
+   Compiling ktask v0.3.0-rc1 (/home/haoze/Kylin/xkernel-workspace/.wt-agentos-shared-dir-20261209/task/ktask)
+   Compiling pem-rfc7468 v1.0.0
+   Compiling flagset v0.4.7
+   Compiling der v0.8.2
+   Compiling hmac v0.13.0
+   Compiling universal-hash v0.6.1
+   Compiling crypto-bigint v0.7.5
+   Compiling polyval v0.7.3
+   Compiling ctr v0.10.1
+   Compiling aead v0.6.1
+   Compiling memchr v2.8.3
+   Compiling spki v0.8.1
+   Compiling ksync v0.3.0-rc1 (/home/haoze/Kylin/xkernel-workspace/.wt-agentos-shared-dir-20261209/task/ksync)
+   Compiling zerocopy v0.8.63
+   Compiling ghash v0.6.0
+   Compiling pbkdf2 v0.13.0
+   Compiling sha2 v0.11.1
+   Compiling anon v0.3.0-rc1 (/home/haoze/Kylin/xkernel-workspace/.wt-agentos-shared-dir-20261209/mm/anon)
+   Compiling memspace v0.3.0-rc1 (/home/haoze/Kylin/xkernel-workspace/.wt-agentos-shared-dir-20261209/mm/memspace)
+   Compiling aes v0.9.3
+   Compiling salsa20 v0.11.0
+   Compiling driver-os-api v0.3.0-rc1 (/home/haoze/Kylin/xkernel-workspace/.wt-agentos-shared-dir-20261209/drivers/base/os-api)
+   Compiling scrypt v0.12.0
+   Compiling aes-gcm v0.11.1
+   Compiling cbc v0.2.1
+   Compiling ff v0.14.0
+   Compiling block v0.3.0-rc1 (/home/haoze/Kylin/xkernel-workspace/.wt-agentos-shared-dir-20261209/drivers/contracts/block)
+   Compiling pkcs5 v0.8.1
+   Compiling kdevice v0.3.0-rc1 (/home/haoze/Kylin/xkernel-workspace/.wt-agentos-shared-dir-20261209/drivers/base/kdevice)
+   Compiling thiserror v2.0.21
+   Compiling pkcs8 v0.11.0
+   Compiling group v0.14.0
+   Compiling base16ct v1.0.0
+   Compiling sec1 v0.8.1
+   Compiling hkdf v0.13.0
+   Compiling kio v0.3.0-rc1 (/home/haoze/Kylin/xkernel-workspace/.wt-agentos-shared-dir-20261209/io/kio)
+   Compiling elliptic-curve v0.14.1
+   Compiling bytemuck v1.25.2
+   Compiling iov_iter v0.3.0-rc1 (/home/haoze/Kylin/xkernel-workspace/.wt-agentos-shared-dir-20261209/io/iov_iter)
+   Compiling osvm v0.3.0-rc1 (/home/haoze/Kylin/xkernel-workspace/.wt-agentos-shared-dir-20261209/process/osvm)
+   Compiling generic-array v0.14.7
+   Compiling posix-types v0.3.0-rc1 (/home/haoze/Kylin/xkernel-workspace/.wt-agentos-shared-dir-20261209/posix/types)
+   Compiling primefield v0.14.0
+   Compiling signature v3.0.0
+   Compiling ksignal v0.3.0-rc1 (/home/haoze/Kylin/xkernel-workspace/.wt-agentos-shared-dir-20261209/process/ksignal)
+   Compiling wnaf v0.14.1
+   Compiling derive_more v2.1.1
+   Compiling rfc6979 v0.6.0
+   Compiling equivalent v1.0.3
+   Compiling allocator-api2 v0.2.21
+   Compiling primeorder v0.14.0
+   Compiling block-buffer v0.10.4
+   Compiling crypto-common v0.1.7
+   Compiling foldhash v0.1.5
+   Compiling hashbrown v0.15.5
+   Compiling digest v0.10.7
+   Compiling ecdsa v0.17.0
+   Compiling pagecache v0.3.0-rc1 (/home/haoze/Kylin/xkernel-workspace/.wt-agentos-shared-dir-20261209/mm/pagecache)
+   Compiling kquota v0.3.0-rc1 (/home/haoze/Kylin/xkernel-workspace/.wt-agentos-shared-dir-20261209/fs/quota)
+   Compiling serde_core v1.0.229
+   Compiling kvfs v0.3.0-rc1 (/home/haoze/Kylin/xkernel-workspace/.wt-agentos-shared-dir-20261209/fs/kvfs)
+   Compiling chrono v0.4.45
+   Compiling ppv-lite86 v0.2.21
+   Compiling keccak v0.2.2
+   Compiling sponge-cursor v0.1.0
+   Compiling rand_core v0.6.4
+   Compiling zmij v1.0.23
+   Compiling radium v0.7.0
+   Compiling shake v0.1.0
+   Compiling curve25519-dalek v4.1.3
+   Compiling signature v2.2.0
+   Compiling hash2curve v0.14.0
+   Compiling tap v1.0.1
+   Compiling cpufeatures v0.2.17
+   Compiling serde_json v1.0.154
+   Compiling sha2 v0.10.9
+   Compiling wyz v0.5.1
+   Compiling ed448-goldilocks v0.14.0-pre.15
+   Compiling ed25519 v2.2.3
+   Compiling crypto-primes v0.7.2
+   Compiling pkcs1 v0.8.0-rc.5
+   Compiling sm3 v0.5.0
+   Compiling num-integer v0.1.47
+   Compiling dbl v0.5.0
+   Compiling fiat-crypto v0.3.0
+   Compiling minimal-lexical v0.2.1
+   Compiling itoa v1.0.18
+   Compiling funty v2.0.0
+   Compiling bitvec v1.1.1
+   Compiling nom v7.1.3
+   Compiling num-bigint v0.4.8
+   Compiling snafu v0.8.9
+   Compiling cmac v0.8.0
+   Compiling rsa v0.10.0-rc.19
+   Compiling ed25519-dalek v2.2.0
+   Compiling x448 v0.14.0-pre.12
+   Compiling rand_chacha v0.10.0
+   Compiling p256 v0.14.0
+   Compiling p384 v0.14.0
+   Compiling p224 v0.14.0-rc.15
+   Compiling p192 v0.14.0-rc.15
+   Compiling sm2 v0.14.0
+   Compiling p521 v0.14.0
+   Compiling x509-cert v0.3.0
+   Compiling ccm v0.6.1
+   Compiling sha1 v0.11.0
+   Compiling md-5 v0.11.0
+   Compiling des v0.9.0
+   Compiling sm4 v0.6.0
+   Compiling xml-no-std v0.8.26
+   Compiling either v1.19.0
+   Compiling once_cell v1.21.4
+   Compiling bytes v1.12.1
+   Compiling rasn v0.28.15
+   Compiling tee_crypto v0.1.5
+   Compiling anon_inodefs v0.3.0-rc1 (/home/haoze/Kylin/xkernel-workspace/.wt-agentos-shared-dir-20261209/fs/filesystems/anon_inodefs)
+   Compiling scroll v0.12.0
+   Compiling plain v0.2.3
+   Compiling zero v0.1.3
+   Compiling xmas-elf v0.9.1
+   Compiling goblin v0.9.3
+   Compiling tasign v0.2.4
+   Compiling fs_context v0.3.0-rc1 (/home/haoze/Kylin/xkernel-workspace/.wt-agentos-shared-dir-20261209/process/fs_context)
+   Compiling krlimit v0.3.0-rc1 (/home/haoze/Kylin/xkernel-workspace/.wt-agentos-shared-dir-20261209/process/krlimit)
+   Compiling foldhash v0.2.0
+   Compiling base64 v0.22.1
+   Compiling hashbrown v0.16.1
+   Compiling kfd v0.3.0-rc1 (/home/haoze/Kylin/xkernel-workspace/.wt-agentos-shared-dir-20261209/process/kfd)
+   Compiling tee_raw_sys v0.3.0-rc1 (/home/haoze/Kylin/xkernel-workspace/.wt-agentos-shared-dir-20261209/tee/tee_raw_sys)
+   Compiling kcgroup v0.3.0-rc1 (/home/haoze/Kylin/xkernel-workspace/.wt-agentos-shared-dir-20261209/process/kcgroup)
+   Compiling kiface-logging-api v0.3.0-rc1 (/home/haoze/Kylin/xkernel-workspace/.wt-agentos-shared-dir-20261209/util/kiface/crates/logging-api)
+   Compiling uuid v0.8.2
+   Compiling rasn-pkix v0.28.15
+   Compiling klogger v0.3.0-rc1 (/home/haoze/Kylin/xkernel-workspace/.wt-agentos-shared-dir-20261209/util/klogger)
+   Compiling rasn-cms v0.28.15
+   Compiling kns v0.3.0-rc1 (/home/haoze/Kylin/xkernel-workspace/.wt-agentos-shared-dir-20261209/process/kns)
+   Compiling tee_task_iface v0.3.0-rc1 (/home/haoze/Kylin/xkernel-workspace/.wt-agentos-shared-dir-20261209/tee/tee_task_iface)
+   Compiling kresources v0.3.0-rc1 (/home/haoze/Kylin/xkernel-workspace/.wt-agentos-shared-dir-20261209/process/kresources)
+   Compiling ktimer v0.3.0-rc1 (/home/haoze/Kylin/xkernel-workspace/.wt-agentos-shared-dir-20261209/process/ktimer)
+   Compiling tipc_handle v0.3.0-rc1 (/home/haoze/Kylin/xkernel-workspace/.wt-agentos-shared-dir-20261209/tee/tipc_handle)
+   Compiling kseccomp v0.3.0-rc1 (/home/haoze/Kylin/xkernel-workspace/.wt-agentos-shared-dir-20261209/core/kseccomp)
+   Compiling weak-map v0.1.2
+   Compiling kprocess v0.3.0-rc1 (/home/haoze/Kylin/xkernel-workspace/.wt-agentos-shared-dir-20261209/process/kprocess)
+   Compiling tock-registers v0.10.1
+   Compiling safe-mmio v0.3.2
+   Compiling kvirtiodrivers v0.13.5 (/home/haoze/Kylin/xkernel-workspace/.wt-agentos-shared-dir-20261209/vendor/kvirtiodrivers)
+   Compiling net v0.3.0-rc1 (/home/haoze/Kylin/xkernel-workspace/.wt-agentos-shared-dir-20261209/drivers/contracts/net)
+   Compiling vsock v0.3.0-rc1 (/home/haoze/Kylin/xkernel-workspace/.wt-agentos-shared-dir-20261209/drivers/contracts/vsock)
+   Compiling hwrng v0.3.0-rc1 (/home/haoze/Kylin/xkernel-workspace/.wt-agentos-shared-dir-20261209/drivers/contracts/hwrng)
+   Compiling char_driver v0.3.0-rc1 (/home/haoze/Kylin/xkernel-workspace/.wt-agentos-shared-dir-20261209/drivers/contracts/char)
+   Compiling input v0.3.0-rc1 (/home/haoze/Kylin/xkernel-workspace/.wt-agentos-shared-dir-20261209/drivers/contracts/input)
+   Compiling display v0.3.0-rc1 (/home/haoze/Kylin/xkernel-workspace/.wt-agentos-shared-dir-20261209/drivers/contracts/display)
+   Compiling kworkerpool_ng v0.3.0-rc1 (/home/haoze/Kylin/xkernel-workspace/.wt-agentos-shared-dir-20261209/task/kworkng/crates/kworkerpool_ng)
+   Compiling pci v0.3.0-rc1 (/home/haoze/Kylin/xkernel-workspace/.wt-agentos-shared-dir-20261209/drivers/platform/pci)
+   Compiling virtio v0.3.0-rc1 (/home/haoze/Kylin/xkernel-workspace/.wt-agentos-shared-dir-20261209/drivers/devices/virtio)
+   Compiling kclass v0.3.0-rc1 (/home/haoze/Kylin/xkernel-workspace/.wt-agentos-shared-dir-20261209/drivers/base/kclass)
+   Compiling kworkqueue_ng v0.3.0-rc1 (/home/haoze/Kylin/xkernel-workspace/.wt-agentos-shared-dir-20261209/task/kworkng/crates/kworkqueue_ng)
+   Compiling kworkng v0.3.0-rc1 (/home/haoze/Kylin/xkernel-workspace/.wt-agentos-shared-dir-20261209/task/kworkng)
+   Compiling ringbuf v0.4.8
+   Compiling console-driver v0.3.0-rc1 (/home/haoze/Kylin/xkernel-workspace/.wt-agentos-shared-dir-20261209/drivers/platform/console)
+   Compiling aarch64-cpu v11.2.0
+   Compiling arm_pl031 v0.2.1
+   Compiling int_ratio v0.1.2
+   Compiling timer-driver v0.3.0-rc1 (/home/haoze/Kylin/xkernel-workspace/.wt-agentos-shared-dir-20261209/drivers/platform/timer)
+   Compiling arm-gic-driver v0.17.13 (/home/haoze/Kylin/xkernel-workspace/.wt-agentos-shared-dir-20261209/vendor/arm-gic-driver)
+   Compiling rtc-driver v0.3.0-rc1 (/home/haoze/Kylin/xkernel-workspace/.wt-agentos-shared-dir-20261209/drivers/platform/rtc)
+   Compiling unittest_support v0.3.0-rc1 (/home/haoze/Kylin/xkernel-workspace/.wt-agentos-shared-dir-20261209/util/unittest_support)
+   Compiling aarch64-pmuv3 v0.1.0 (/home/haoze/Kylin/xkernel-workspace/.wt-agentos-shared-dir-20261209/drivers/platform/aarch64-pmuv3)
+   Compiling rand_chacha v0.3.1
+   Compiling smoltcp v0.13.0
+   Compiling tipc v0.3.0-rc1 (/home/haoze/Kylin/xkernel-workspace/.wt-agentos-shared-dir-20261209/tee/tipc)
+warning: unused variable: `property_table_phys`
+   --> vendor/arm-gic-driver/src/version/v3/mod.rs:539:9
+    |
+539 |         property_table_phys: u64,
+    |         ^^^^^^^^^^^^^^^^^^^ help: if this is intentional, prefix it with an underscore: `_property_table_phys`
+    |
+    = note: `#[warn(unused_variables)]` (part of `#[warn(unused)]`) on by default
+
+warning: unused variable: `property_id_bits`
+   --> vendor/arm-gic-driver/src/version/v3/mod.rs:540:9
+    |
+540 |         property_id_bits: u8,
+    |         ^^^^^^^^^^^^^^^^ help: if this is intentional, prefix it with an underscore: `_property_id_bits`
+
+warning: `arm-gic-driver` (lib) generated 2 warnings (run `cargo fix --lib -p arm-gic-driver` to apply 2 suggestions)
+   Compiling irq-driver v0.3.0-rc1 (/home/haoze/Kylin/xkernel-workspace/.wt-agentos-shared-dir-20261209/drivers/platform/irq)
+   Compiling memfs v0.3.0-rc1 (/home/haoze/Kylin/xkernel-workspace/.wt-agentos-shared-dir-20261209/fs/filesystems/memfs)
+   Compiling kplat-aarch64 v0.3.0-rc1 (/home/haoze/Kylin/xkernel-workspace/.wt-agentos-shared-dir-20261209/platforms/kplat-aarch64)
+   Compiling event-listener-strategy v0.5.4
+   Compiling bitflags v1.3.2
+   Compiling managed v0.8.0
+   Compiling entropy v0.3.0-rc1 (/home/haoze/Kylin/xkernel-workspace/.wt-agentos-shared-dir-20261209/util/entropy)
+   Compiling async-channel v2.5.0
+   Compiling etherparse v0.20.3
+   Compiling filemap v0.3.0-rc1 (/home/haoze/Kylin/xkernel-workspace/.wt-agentos-shared-dir-20261209/mm/filemap)
+   Compiling knet v0.3.0-rc1 (/home/haoze/Kylin/xkernel-workspace/.wt-agentos-shared-dir-20261209/net/knet)
+   Compiling xdice v0.1.0 (/home/haoze/Kylin/xkernel-workspace/.wt-agentos-shared-dir-20261209/tee/xdice)
+   Compiling aliasable v0.1.3
+   Compiling ouroboros v0.18.5
+   Compiling dice-driver v0.3.0-rc1 (/home/haoze/Kylin/xkernel-workspace/.wt-agentos-shared-dir-20261209/drivers/platform/dice)
+   Compiling kernel-elf-parser v0.3.0-rc1 (/home/haoze/Kylin/xkernel-workspace/.wt-agentos-shared-dir-20261209/boot/kernel_elf_parser)
+   Compiling kdma v0.3.0-rc1 (/home/haoze/Kylin/xkernel-workspace/.wt-agentos-shared-dir-20261209/io/kdma)
+   Compiling serde v1.0.229
+   Compiling kexec v0.3.0-rc1 (/home/haoze/Kylin/xkernel-workspace/.wt-agentos-shared-dir-20261209/process/kexec)
+   Compiling ktty v0.3.0-rc1 (/home/haoze/Kylin/xkernel-workspace/.wt-agentos-shared-dir-20261209/io/ktty)
+   Compiling kfd_objects v0.3.0-rc1 (/home/haoze/Kylin/xkernel-workspace/.wt-agentos-shared-dir-20261209/process/kfd_objects)
+   Compiling kuaccess v0.3.0-rc1 (/home/haoze/Kylin/xkernel-workspace/.wt-agentos-shared-dir-20261209/core/kuaccess)
+   Compiling cobs v0.3.0
+   Compiling kbpf v0.3.0-rc1 (/home/haoze/Kylin/xkernel-workspace/.wt-agentos-shared-dir-20261209/core/kbpf)
+   Compiling tp-lexer v0.5.5
+   Compiling static-keys v0.8.2
+   Compiling ktracepoint v0.5.5
+   Compiling bpffs v0.3.0-rc1 (/home/haoze/Kylin/xkernel-workspace/.wt-agentos-shared-dir-20261209/fs/filesystems/bpffs)
+   Compiling postcard v1.1.3
+   Compiling kdevice-uevent v0.3.0-rc1 (/home/haoze/Kylin/xkernel-workspace/.wt-agentos-shared-dir-20261209/drivers/integration/kdevice-uevent)
+   Compiling dmabuf v0.3.0-rc1 (/home/haoze/Kylin/xkernel-workspace/.wt-agentos-shared-dir-20261209/io/dmabuf)
+   Compiling posix-ipc v0.3.0-rc1 (/home/haoze/Kylin/xkernel-workspace/.wt-agentos-shared-dir-20261209/posix/ipc)
+   Compiling cgroup2fs v0.3.0-rc1 (/home/haoze/Kylin/xkernel-workspace/.wt-agentos-shared-dir-20261209/fs/filesystems/cgroup2fs)
+   Compiling smccc v0.2.3
+   Compiling cty v0.2.2
+   Compiling hex v0.4.3
+   Compiling tee_kernel v0.3.0-rc1 (/home/haoze/Kylin/xkernel-workspace/.wt-agentos-shared-dir-20261209/tee/tee_kernel)
+   Compiling drmdevice v0.3.0-rc1 (/home/haoze/Kylin/xkernel-workspace/.wt-agentos-shared-dir-20261209/io/drmdevice)
+   Compiling ktracing v0.3.0-rc1 (/home/haoze/Kylin/xkernel-workspace/.wt-agentos-shared-dir-20261209/core/ktracing)
+   Compiling kfutex v0.3.0-rc1 (/home/haoze/Kylin/xkernel-workspace/.wt-agentos-shared-dir-20261209/process/kfutex)
+   Compiling pipefs v0.3.0-rc1 (/home/haoze/Kylin/xkernel-workspace/.wt-agentos-shared-dir-20261209/fs/filesystems/pipefs)
+   Compiling posix-fs v0.3.0-rc1 (/home/haoze/Kylin/xkernel-workspace/.wt-agentos-shared-dir-20261209/posix/fs)
+   Compiling inputdev v0.3.0-rc1 (/home/haoze/Kylin/xkernel-workspace/.wt-agentos-shared-dir-20261209/io/inputdev)
+   Compiling fbdevice v0.3.0-rc1 (/home/haoze/Kylin/xkernel-workspace/.wt-agentos-shared-dir-20261209/io/fbdevice)
+   Compiling p9 v0.3.0-rc1 (/home/haoze/Kylin/xkernel-workspace/.wt-agentos-shared-dir-20261209/net/9p)
+   Compiling v9fs v0.3.0-rc1 (/home/haoze/Kylin/xkernel-workspace/.wt-agentos-shared-dir-20261209/fs/filesystems/9p)
+   Compiling devfs v0.3.0-rc1 (/home/haoze/Kylin/xkernel-workspace/.wt-agentos-shared-dir-20261209/fs/filesystems/devfs)
+   Compiling posix-process v0.3.0-rc1 (/home/haoze/Kylin/xkernel-workspace/.wt-agentos-shared-dir-20261209/posix/process)
+   Compiling procfs v0.3.0-rc1 (/home/haoze/Kylin/xkernel-workspace/.wt-agentos-shared-dir-20261209/fs/filesystems/procfs)
+   Compiling sysfs v0.3.0-rc1 (/home/haoze/Kylin/xkernel-workspace/.wt-agentos-shared-dir-20261209/fs/filesystems/sysfs)
+   Compiling driver-os-api-xkernel v0.3.0-rc1 (/home/haoze/Kylin/xkernel-workspace/.wt-agentos-shared-dir-20261209/drivers/adapters/xkernel/provider)
+   Compiling crc-catalog v2.5.0
+   Compiling crc v3.4.0
+   Compiling portable-atomic v1.15.0
+   Compiling num_enum v0.7.6
+   Compiling kdriver v0.3.0-rc1 (/home/haoze/Kylin/xkernel-workspace/.wt-agentos-shared-dir-20261209/drivers/integration/kdriver)
+   Compiling fs_boot v0.3.0-rc1 (/home/haoze/Kylin/xkernel-workspace/.wt-agentos-shared-dir-20261209/fs/boot)
+   Compiling kasyncio v0.3.0-rc1 (/home/haoze/Kylin/xkernel-workspace/.wt-agentos-shared-dir-20261209/process/kasyncio)
+   Compiling posix-bpf v0.3.0-rc1 (/home/haoze/Kylin/xkernel-workspace/.wt-agentos-shared-dir-20261209/posix/bpf)
+   Compiling posix-net v0.3.0-rc1 (/home/haoze/Kylin/xkernel-workspace/.wt-agentos-shared-dir-20261209/posix/net)
+   Compiling posix-mm v0.3.0-rc1 (/home/haoze/Kylin/xkernel-workspace/.wt-agentos-shared-dir-20261209/posix/mm)
+   Compiling kpm v0.3.0-rc1 (/home/haoze/Kylin/xkernel-workspace/.wt-agentos-shared-dir-20261209/core/kpm)
+   Compiling krcu-list v0.3.0-rc1 (/home/haoze/Kylin/xkernel-workspace/.wt-agentos-shared-dir-20261209/util/krcu-list)
+   Compiling krcu-list-kernel-tests v0.3.0-rc1 (/home/haoze/Kylin/xkernel-workspace/.wt-agentos-shared-dir-20261209/util/krcu-list/crates/kernel-tests)
+   Compiling ksyscall v0.3.0-rc1 (/home/haoze/Kylin/xkernel-workspace/.wt-agentos-shared-dir-20261209/core/ksyscall)
+   Compiling kruntime v0.3.0-rc1 (/home/haoze/Kylin/xkernel-workspace/.wt-agentos-shared-dir-20261209/core/kruntime)
+   Compiling kext4 v0.3.0-rc1 (/home/haoze/Kylin/xkernel-workspace/.wt-agentos-shared-dir-20261209/fs/filesystems/kext4)
+   Compiling devpts v0.3.0-rc1 (/home/haoze/Kylin/xkernel-workspace/.wt-agentos-shared-dir-20261209/fs/filesystems/devpts)
+   Compiling kxarray-kernel-tests v0.3.0-rc1 (/home/haoze/Kylin/xkernel-workspace/.wt-agentos-shared-dir-20261209/util/kxarray/crates/kernel-tests)
+   Compiling kfeat v0.3.0-rc1 (/home/haoze/Kylin/xkernel-workspace/.wt-agentos-shared-dir-20261209/api/kfeat)
+   Compiling xcover v0.1.3 (/home/haoze/Kylin/xkernel-workspace/.wt-agentos-shared-dir-20261209/util/xcover)
+   Compiling apploader_service v0.3.0-rc1 (/home/haoze/Kylin/xkernel-workspace/.wt-agentos-shared-dir-20261209/tee/apploader_service)
+   Compiling kernel-image-metadata v0.3.0-rc1 (/home/haoze/Kylin/xkernel-workspace/.wt-agentos-shared-dir-20261209/boot/kernel-image-metadata)
+   Compiling entry v0.3.0-rc1 (/home/haoze/Kylin/xkernel-workspace/.wt-agentos-shared-dir-20261209/entry)
+    Finished `release` profile [optimized] target(s) in 4m 43s
+warning: the following packages contain code that will be rejected by a future version of Rust: aes v0.9.3, memchr v2.8.3, polyval v0.7.3, sha1 v0.11.0, sha2 v0.11.1
+note: to see what the problems were, use the option `--future-incompat-report`, or run `cargo report future-incompatibilities --id 1`
+Built /home/haoze/Kylin/xkernel-workspace/.wt-agentos-shared-dir-20261209/target/xkmake/kplat-aarch64/release

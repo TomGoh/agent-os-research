@@ -1,0 +1,2 @@
+/images-xhyper/kylinos-desktop.tar.gz	../images/kylinos-desktop.tar.gz
+/images-xhyper/vm_config.json	../images/vm_config.json

@@ -1,0 +1,26 @@
+Building x-kernel...
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.07s
+     Running `target/tools/xkmake/x86_64-unknown-linux-gnu/debug/xkmake build --target-dir /home/haoze/Kylin/xkernel-workspace/.wt-agentos-shared-dir-20261209/target`
+📝 Generating Rust const definitions from resolved Kconfig...
+Output: /home/haoze/Kylin/xkernel-workspace/.wt-agentos-shared-dir-20261209/target/kbuild/kplat-aarch64
+📝 Generated config.rs at: /home/haoze/Kylin/xkernel-workspace/.wt-agentos-shared-dir-20261209/target/kbuild/kplat-aarch64/config.rs
+✅ Generated config.rs successfully
+warning: unused variable: `property_table_phys`
+   --> vendor/arm-gic-driver/src/version/v3/mod.rs:539:9
+    |
+539 |         property_table_phys: u64,
+    |         ^^^^^^^^^^^^^^^^^^^ help: if this is intentional, prefix it with an underscore: `_property_table_phys`
+    |
+    = note: `#[warn(unused_variables)]` (part of `#[warn(unused)]`) on by default
+
+warning: unused variable: `property_id_bits`
+   --> vendor/arm-gic-driver/src/version/v3/mod.rs:540:9
+    |
+540 |         property_id_bits: u8,
+    |         ^^^^^^^^^^^^^^^^ help: if this is intentional, prefix it with an underscore: `_property_id_bits`
+
+warning: `arm-gic-driver` (lib) generated 2 warnings (run `cargo fix --lib -p arm-gic-driver` to apply 2 suggestions)
+    Finished `release` profile [optimized] target(s) in 0.80s
+warning: the following packages contain code that will be rejected by a future version of Rust: aes v0.9.3, memchr v2.8.3, polyval v0.7.3, sha1 v0.11.0, sha2 v0.11.1
+note: to see what the problems were, use the option `--future-incompat-report`, or run `cargo report future-incompatibilities --id 1`
+Built /home/haoze/Kylin/xkernel-workspace/.wt-agentos-shared-dir-20261209/target/xkmake/kplat-aarch64/release

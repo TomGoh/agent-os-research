@@ -1,0 +1,34 @@
+Footer version:           1.0
+Image size:               2782294016 bytes
+Original image size:      2738311168 bytes
+VBMeta offset:            2781700096
+VBMeta size:              832 bytes
+--
+Minimum libavb version:   1.0
+Header Block:             256 bytes
+Authentication Block:     0 bytes
+Auxiliary Block:          576 bytes
+Algorithm:                NONE
+Rollback Index:           0
+Flags:                    0
+Rollback Index Location:  0
+Release String:           'avbtool 1.3.0'
+Descriptors:
+    Hashtree descriptor:
+      Version of dm-verity:  1
+      Image Size:            2738311168 bytes
+      Tree Offset:           2738311168
+      Tree Size:             21565440 bytes
+      Data Block Size:       4096 bytes
+      Hash Block Size:       4096 bytes
+      FEC num roots:         2
+      FEC offset:            2759876608
+      FEC size:              21823488 bytes
+      Hash Algorithm:        sha1
+      Partition Name:        system_ext
+      Salt:                  700bb7cbe897218cc7be67da43d51e41b9af4d86d4ecf98247a00b69e72b5d45
+      Root Digest:           14c5c8274729b48e184e39cdf30ed0ea4488ba62
+      Flags:                 0
+    Prop: com.android.build.system_ext.os_version -> '16'
+    Prop: com.android.build.system_ext.fingerprint -> 'GreatWall/pd2508/pd2508:16/BP4A.251205.006/eng.root_1796731443:userdebug/dev-keys'
+    Prop: com.android.build.system_ext.security_patch -> '2025-12-05'

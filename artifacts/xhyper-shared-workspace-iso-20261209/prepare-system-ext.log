@@ -1,0 +1,84 @@
+Started 2026-12-09T10:18:53+08:00
+/home/haoze/Kylin/misc/ISO/.agentos-shared-workspace-build-20261209/parts/system_ext_a.img: OK
+/home/haoze/Kylin/xkernel-workspace/.agentos-shared-dir-20261209/agentos-branch-kernel.bin: OK
+/home/haoze/.cache/agent-os-android-share.e4Pjdtvz/direct-rust/xkernel_vm_service.stripped: OK
+/home/haoze/Kylin/agent-os/guest/start.sh: OK
+Verifying image original/system_ext.img using embedded public key
+vbmeta: Successfully verified footer and NONE vbmeta struct in original/system_ext.img
+system_ext: Successfully verified sha1 hashtree of original/system_ext.img for image of 2738311168 bytes
+e2fsck 1.47.2 (1-Jan-2025)
+Pass 1: Checking inodes, blocks, and sizes
+Pass 2: Checking directory structure
+Pass 3: Checking directory connectivity
+Pass 4: Checking reference counts
+Pass 5: Checking group summary information
+system_ext: 250/336 files (1.2% non-contiguous), 666508/668533 blocks
+debugfs 1.47.2 (1-Jan-2025)
+rootfs.img: OK
+e2fsck 1.47.2 (1-Jan-2025)
+Pass 1: Checking inodes, blocks, and sizes
+Pass 2: Checking directory structure
+Pass 3: Checking directory connectivity
+Pass 4: Checking reference counts
+Pass 5: Checking group summary information
+xkernel-rootfs: 77600/188416 files (0.1% non-contiguous), 475552/748170 blocks
+Metadata verified /opt/agent-os/guest/start.sh {"attrs": [], "flags": "0x80000", "gid": "0", "mode": "0755", "project": "0", "uid": "0"}
+e2fsck 1.47.2 (1-Jan-2025)
+Pass 1: Checking inodes, blocks, and sizes
+Pass 2: Checking directory structure
+Pass 3: Checking directory connectivity
+Pass 4: Checking reference counts
+Pass 5: Checking group summary information
+xkernel-rootfs: 77600/188416 files (0.1% non-contiguous), 475552/748170 blocks
+debugfs 1.47.2 (1-Jan-2025)
+debugfs 1.47.2 (1-Jan-2025)
+Metadata verified /etc/agent_os/rootfs.img {"attrs": ["security.selinux"], "flags": "0x80000", "gid": "0", "mode": "0644", "project": "0", "uid": "0"}
+Metadata verified /bin/xkernel_vm_service {"attrs": ["security.selinux"], "flags": "0x80000", "gid": "2000", "mode": "0755", "project": "0", "uid": "0"}
+Metadata verified /etc/agent_os/kernel.bin {"attrs": ["security.selinux"], "flags": "0x80000", "gid": "0", "mode": "0644", "project": "0", "uid": "0"}
+Metadata verified /etc/init/xkernel_vm_service.rc {"attrs": ["security.selinux"], "flags": "0x80000", "gid": "0", "mode": "0644", "project": "0", "uid": "0"}
+Metadata verified /etc/agent_os/xkernel_vm.json {"attrs": ["security.selinux"], "flags": "0x80000", "gid": "0", "mode": "0644", "project": "0", "uid": "0"}
+e2fsck 1.47.2 (1-Jan-2025)
+Pass 1: Checking inodes, blocks, and sizes
+Pass 2: Checking directory structure
+Pass 3: Checking directory connectivity
+Pass 4: Checking reference counts
+Pass 5: Checking group summary information
+system_ext: 250/336 files (1.6% non-contiguous), 666554/668533 blocks
+Verifying image system_ext.img using embedded public key
+vbmeta: Successfully verified footer and NONE vbmeta struct in system_ext.img
+system_ext: Successfully verified sha1 hashtree of system_ext.img for image of 2738311168 bytes
+e2fsck 1.47.2 (1-Jan-2025)
+Pass 1: Checking inodes, blocks, and sizes
+Pass 2: Checking directory structure
+Pass 3: Checking directory connectivity
+Pass 4: Checking reference counts
+Pass 5: Checking group summary information
+system_ext: 250/336 files (1.6% non-contiguous), 666554/668533 blocks
+Metadata verified /etc/agent_os/rootfs.img {"attrs": ["security.selinux"], "flags": "0x80000", "gid": "0", "mode": "0644", "project": "0", "uid": "0"}
+debugfs 1.47.2 (1-Jan-2025)
+debugfs 1.47.2 (1-Jan-2025)
+e2fsck 1.47.2 (1-Jan-2025)
+Pass 1: Checking inodes, blocks, and sizes
+Pass 2: Checking directory structure
+Pass 3: Checking directory connectivity
+Pass 4: Checking reference counts
+Pass 5: Checking group summary information
+xkernel-rootfs: 77600/188416 files (0.1% non-contiguous), 475552/748170 blocks
+Metadata verified /opt/agent-os/guest/start.sh {"attrs": [], "flags": "0x80000", "gid": "0", "mode": "0755", "project": "0", "uid": "0"}
+debugfs 1.47.2 (1-Jan-2025)
+Metadata verified /etc/agent_os/xkernel_vm.json {"attrs": ["security.selinux"], "flags": "0x80000", "gid": "0", "mode": "0644", "project": "0", "uid": "0"}
+debugfs 1.47.2 (1-Jan-2025)
+Metadata verified /bin/xkernel_vm_service {"attrs": ["security.selinux"], "flags": "0x80000", "gid": "2000", "mode": "0755", "project": "0", "uid": "0"}
+debugfs 1.47.2 (1-Jan-2025)
+Metadata verified /etc/agent_os/kernel.bin {"attrs": ["security.selinux"], "flags": "0x80000", "gid": "0", "mode": "0644", "project": "0", "uid": "0"}
+debugfs 1.47.2 (1-Jan-2025)
+Metadata verified /etc/init/xkernel_vm_service.rc {"attrs": ["security.selinux"], "flags": "0x80000", "gid": "0", "mode": "0644", "project": "0", "uid": "0"}
+debugfs 1.47.2 (1-Jan-2025)
+system_ext_sha256=4e76718a3f9c141546996f3822775a92205585727165409fec518b3d2d1adf18
+guest_rootfs_sha256=439f5967707d39e8f0886cb3f8865f376e968942d1cf0c35b51a2a2c9d8a4e33
+guest_start_sha256=b024f455201ac114f20df9e4687fd570f9ffa15d6acdac59beb2e9953bdc821d
+xkernel_vm_config_sha256=1abc71af7faafd067bc41ec50ef6a606ce0c7dd14ad64767177009ee40ad0878
+xkernel_vm_service_sha256=727e0c8d26bf0841b1ba41cd27f54046ae65ebff160c2fd9ead5b53d74ce9766
+xkernel_kernel_sha256=9fea137c337acfaf581b9cedc6f7c4a4a5ec4fb6344bc1e843766c63ead9e6a4
+xkernel_vm_init_sha256=24d4c845a9efef758588122ac6d3237abd04bf76b3566b0f7c309623b48adfb2
+Finished 2026-12-09T10:20:17+08:00
