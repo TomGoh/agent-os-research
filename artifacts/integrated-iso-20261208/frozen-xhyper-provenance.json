@@ -1,0 +1,62 @@
+{
+  "host_memory_size": 64290816,
+  "host_offset": 11038720,
+  "host_receipt": {
+    "applied_host_reviews": {
+      "362408": {
+        "applied_commit": "4bc508edd9d0ac58d4a85f0acc5a1056ff891342",
+        "patchset": 1,
+        "review_commit": "3e42f2380842f585ff5a2c2243be6c28584e9157"
+      },
+      "362409": {
+        "applied_commit": "c4be1bb32bedf33ccad4ff0479ee66f2f816596e",
+        "patchset": 1,
+        "review_commit": "61f022d10a116b322d9fe00613880a7bf879d66c"
+      },
+      "362410": {
+        "applied_commit": "bdce08b86d7004fb8e7e5b8bca84e011f3bb3e91",
+        "patchset": 1,
+        "review_commit": "cba72c0c0421a7f657870c96af6d79878c749a90"
+      },
+      "362411": {
+        "applied_commit": "7afaa6ce029f5abc455afc25313bb73bf6bb2627",
+        "patchset": 1,
+        "review_commit": "0972c21fe2d3d502ec2add128dadc4421ee88b28"
+      }
+    },
+    "binary_architecture": "AArch64",
+    "config_sha256": "7e146abb087199307125b9c3b5d1df30d5ba731b3fa02b67331a645077c42659",
+    "factory_base_with_337442_4": "24500cd41aa2781ed400cf22bce1b418afd9232b",
+    "factory_vendor_head": "a2301db902b9810932d3daaf7f922a37e9077408",
+    "image": "/data3/ago/compare-v2/host/Image",
+    "image_ikconfig_sha256": "7e146abb087199307125b9c3b5d1df30d5ba731b3fa02b67331a645077c42659",
+    "image_sha256": "6e13b3984e2ebbcb234efa160dd9bdb52ad2b41dec2805064ed7f262c53b2fd5",
+    "image_size": 63445504,
+    "kernel_release": "6.6.103kylin6.6-fortest-4k-g7afaa6ce029f",
+    "pkvm_init_symbol": "__kvm_nvhe___pkvm_init",
+    "pkvm_source_unchanged": true,
+    "previous_config_sha256": "dce37f51bb96715ccad7edd9a385bb52e4b978c4a832acf349e4df5396053a1f",
+    "previous_enabled_config_unchanged": true,
+    "previous_image_sha256": "4cf20576b04889ff4ffe877f576f241871a158a77eb16acd5088c83fcbae3828",
+    "reuse": "XFS reflink of factory source and output, canonical paths in Docker",
+    "source_head": "7afaa6ce029f5abc455afc25313bb73bf6bb2627",
+    "xhyper_uapi_sha256": "a4ea669f5b4197a5c54dbb04a678935f06937523c8a3e6cfea8b43a5d2140d9a"
+  },
+  "host_sha256": "6e13b3984e2ebbcb234efa160dd9bdb52ad2b41dec2805064ed7f262c53b2fd5",
+  "host_size": 63445504,
+  "image_sha256": "00e3e1e2de1fdc61bf139362b1dc5fb897e521e01400ff486a0d037ca6a4714b",
+  "image_size": 74485760,
+  "manager_deployment_profile": "phytium-d3000m",
+  "manager_git_commit": "7e035206d746fe0257912b0d9a4e17305599c6b7",
+  "manager_offset": 10125312,
+  "manager_sha256": "a394615ab188461a0d4c0ea97167b6aa21f8d4724234e017a94840c197c9f859",
+  "manager_size": 910112,
+  "schema_version": 1,
+  "xhyper_gerrit_change": "362402/1",
+  "xhyper_git_commit": "754de935f46bf597cc4410fb0d72332858498304",
+  "xhyper_memory_size": 10121216,
+  "xhyper_private_heap_bytes": 268435456,
+  "xhyper_raw_sha256": "13dc5e3ff997eca27daa9e2aad7a99e530a43a056f7cd36856a43571f40252be",
+  "xhyper_raw_size": 7369216,
+  "xhyper_verified_prefix": "byte-identical after normalizing validated ARM64 and PE loader headers"
+}

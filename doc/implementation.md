@@ -79,7 +79,7 @@ Android 把网桥登记为网络共享服务（Tethering）的内部接口。服
 
 ## 兼容性与复现资料
 
-x-kernel 虚拟机内核采用 ARM64。源码以上游提交 `3652798b5c1d` 为基础，叠加适配提交 `fa9445c2e` 和 `7745e7a57`。后一提交调整虚拟设备使用的共享内存映射，保持宿主系统与虚拟设备对共享数据的缓存一致性。内核配置包含 PCI 虚拟块设备、网卡和虚拟套接字。用户空间来自 `starry-test-harness` 的 `rootfs-v20261120`，对应提交 `8edecd33`，包含 Debian/glibc、BusyBox 初始化程序、Node.js `24.22.3` 和 DSH `0.2.3-alpha.4`。打包脚本把启动脚本与 ARM64 静态中继装入 ext4 根盘副本，再回读文件并检查 ext4 一致性。[内核源码与构建配置](../artifacts/xkernel-dsh-npvm-20261208/rebase/README.md) · [根盘依赖及来源](../artifacts/xkernel-dsh-npvm-20261208/rootfs/runtime-manifest.toml) · [虚拟机载荷生成](../tools/prepare-android-payload.sh)
+x-kernel 虚拟机内核采用 ARM64。源码以上游提交 `3652798b5c1d` 为基础，叠加适配提交 `fa9445c2e` 和 `7745e7a57`。后一提交调整虚拟设备使用的共享内存映射，保持宿主系统与虚拟设备对共享数据的缓存一致性。内核配置包含 PCI 虚拟块设备、网卡和虚拟套接字。根盘从 `starry-test-harness` 发布的 Debian/glibc 镜像派生，构建时加入 Node.js、DSH 及本项目的启动程序。[内核源码与构建配置](../artifacts/xkernel-dsh-npvm-20261208/rebase/README.md) · [根盘的来源与生成步骤](README.md#x-kernel-虚拟机的系统盘和内核)
 
 历史测试已验证基础 Bash、伪终端输入和缩放、文件监听及 DSH 内置搜索。x-kernel 对 Linux 调用接口的支持仍在完善。下表保留各项限制产生的实际影响。[Linux 接口核查与原始证据](../artifacts/xkernel-dsh-npvm-20261208/dsh-abi-audit/README.md)
 

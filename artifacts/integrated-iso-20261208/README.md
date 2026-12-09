@@ -12,6 +12,8 @@
 
 本次使用编译机 `compiler` 的 `/data3/ago/agent-os-integrated-20261208`。普通版目标为 `pd2508-bp4a-userdebug`。安装器沿用已冻结的 Compare ISO，默认安装 XHyper Agent OS，保留原 pKVM 对照项。XHyper Host 内核、启动组和 V10 桌面磁盘来自冻结版。
 
+宿主内核、XHyper 和 V10 磁盘的来源记录从冻结对照 ISO 的 `/build-info` 目录提取，并与修订后的双入口 ISO 内的相应文件逐字节核对。[宿主内核构建来源](frozen-host-provenance.json) · [XHyper 打包来源](frozen-xhyper-provenance.json) · [对照 ISO 构建标识](frozen-BUILD-IDENTITY.txt)
+
 ## 输入和构建
 
 - [独立参考树和缓存](prepare-reference.sh) 使用 XFS reflink 复制原源码和 XHyper Android 输出，在容器内保留原有源码及 `OUT_DIR` 的逻辑路径。参考源在 `/data3/ago/kylin100`，缓存为 `/data3/ago/compare-v2/android/out-xhyper`。构建前核对原 `super`、`system`、`system_ext`、`vendor` 镜像与缓存副本逐字节一致。 [参考源清单](frozen-aosp-manifest.xml) · [原始产品身份](frozen-android-provenance.json)

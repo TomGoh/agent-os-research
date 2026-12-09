@@ -1,0 +1,41 @@
+{
+  "image": "/data3/ago/compare-v2/host/Image",
+  "image_sha256": "6e13b3984e2ebbcb234efa160dd9bdb52ad2b41dec2805064ed7f262c53b2fd5",
+  "image_size": 63445504,
+  "kernel_release": "6.6.103kylin6.6-fortest-4k-g7afaa6ce029f",
+  "source_head": "7afaa6ce029f5abc455afc25313bb73bf6bb2627",
+  "factory_vendor_head": "a2301db902b9810932d3daaf7f922a37e9077408",
+  "factory_base_with_337442_4": "24500cd41aa2781ed400cf22bce1b418afd9232b",
+  "previous_image_sha256": "4cf20576b04889ff4ffe877f576f241871a158a77eb16acd5088c83fcbae3828",
+  "previous_config_sha256": "dce37f51bb96715ccad7edd9a385bb52e4b978c4a832acf349e4df5396053a1f",
+  "applied_host_reviews": {
+    "362408": {
+      "patchset": 1,
+      "review_commit": "3e42f2380842f585ff5a2c2243be6c28584e9157",
+      "applied_commit": "4bc508edd9d0ac58d4a85f0acc5a1056ff891342"
+    },
+    "362409": {
+      "patchset": 1,
+      "review_commit": "61f022d10a116b322d9fe00613880a7bf879d66c",
+      "applied_commit": "c4be1bb32bedf33ccad4ff0479ee66f2f816596e"
+    },
+    "362410": {
+      "patchset": 1,
+      "review_commit": "cba72c0c0421a7f657870c96af6d79878c749a90",
+      "applied_commit": "bdce08b86d7004fb8e7e5b8bca84e011f3bb3e91"
+    },
+    "362411": {
+      "patchset": 1,
+      "review_commit": "0972c21fe2d3d502ec2add128dadc4421ee88b28",
+      "applied_commit": "7afaa6ce029f5abc455afc25313bb73bf6bb2627"
+    }
+  },
+  "config_sha256": "7e146abb087199307125b9c3b5d1df30d5ba731b3fa02b67331a645077c42659",
+  "image_ikconfig_sha256": "7e146abb087199307125b9c3b5d1df30d5ba731b3fa02b67331a645077c42659",
+  "xhyper_uapi_sha256": "a4ea669f5b4197a5c54dbb04a678935f06937523c8a3e6cfea8b43a5d2140d9a",
+  "previous_enabled_config_unchanged": true,
+  "pkvm_source_unchanged": true,
+  "pkvm_init_symbol": "__kvm_nvhe___pkvm_init",
+  "binary_architecture": "AArch64",
+  "reuse": "XFS reflink of factory source and output, canonical paths in Docker"
+}

@@ -60,6 +60,30 @@ Android 为每台虚拟机创建一个独立的宿主机虚拟网口（TAP）。
 
 在更新界面选择兼容的 DSH 发行包后，虚拟机会先在单独的目录安装并试运行。通过网页检查后，管理程序将当前设置复制到新版本的数据目录，再切换活动版本。更新过程中网页服务会重启，原工作区路径继续沿用。换用一个兼容的发行包通常可以继续使用现有 Android 应用。[磁盘路径及发行包要求](implementation.md#磁盘和软件更新)
 
+## 安装镜像里的产物从哪里来
+
+### x-kernel 虚拟机的系统盘和内核
+
+`rootfs.img` 是虚拟机的系统盘模板。它是一份 ARM64 ext4 磁盘文件，里面有 Linux 用户空间、Node.js 和 DSH。构建分三步。
+
+1. **取用已发布的 Linux 系统盘。** 从 Gitee 上 `openkylin/starry-test-harness` 的 `rootfs-v20261120` 发行版下载 `xkernel-rootfs-glibc-aarch64.img.xz`，核对 SHA-256 后解压。Debian/glibc 用户空间已由上游编入这份镜像。发布标签对应提交 `daf99804637a`，下载脚本取自 `8edecd333e64`。构建在磁盘副本中保留 BusyBox 初始化程序、Bash、网络工具和 CA 证书，并移除 glibc 编译测试和 LTP 测试套件。[上游镜像清单](../artifacts/xkernel-dsh-npvm-20261208/rootfs/upstream-release/xkernel-rootfs-glibc-aarch64.img.manifest.toml) · [根盘重建步骤](../artifacts/xkernel-dsh-npvm-20261208/rootfs/README.md)
+2. **装入 DSH 和运行环境。** Node.js 使用官方 Linux ARM64 glibc 发行包 `24.22.3`。DSH 使用 npm 上发布的 `@deepseek-ai/dsh@0.2.3-alpha.4`，按 Linux ARM64/glibc 安装依赖并保留锁文件。本仓库的 DSH 子模块固定在 fork 的同版本源码提交 `da0d9842537f`。组装完成后，构建机在该磁盘的库环境中实际运行 Node.js 和 DSH，核对版本。[运行环境清单](../artifacts/xkernel-dsh-npvm-20261208/rootfs/runtime-manifest.toml) · [组装日志](../artifacts/xkernel-dsh-npvm-20261208/rootfs/output/assemble.log)
+3. **生成供 Android 安装的模板。** 在上一步的磁盘副本中加入本仓库 `guest/` 内的启动脚本、DHCP 配置脚本和 DSH 管理程序，并让 BusyBox 启动时运行这些程序。虚拟套接字中继的源码是 `guest/vsock-relay.c`。当次构建传入预先编译的 ARM64 静态中继，重建脚本也可以用交叉编译器直接生成它。脚本写盘后逐文件读回，并通过 ext4 一致性检查。Android 将这份模板装进 `system_ext` 分区，首次启动虚拟机时据此创建可写的实例盘。[中继源码](../guest/vsock-relay.c) · [模板生成脚本](../tools/prepare-android-payload.sh) · [当次构建调用](../artifacts/integrated-iso-20261208/build-evidence/payload-build.sh)
+
+虚拟机启动用的 `kernel.bin` 单独从 x-kernel 源码编译。上游基点为 `3652798b5c1d`，加上两笔虚拟设备 DMA 适配后，编译的提交是 `7745e7a57ec2`。安装镜像还带一个脚本生成的 8 MiB 全零占位盘 `dummy.img`，系统盘接在占位盘之后。修订镜像的审计从 Android 分区读回这三个文件，并核对了生成时的 SHA-256。[内核源码与构建命令](../artifacts/xkernel-dsh-npvm-20261208/rebase/README.md) · [三个安装文件的读回校验](../artifacts/integrated-iso-20261208/mac-fix/compiler/receipts/android/guest-payload.sha256)
+
+### Android、XHyper 和 V10 虚拟机
+
+安装镜像以已冻结的麒麟 100 普通版双入口对照 ISO 为底座。Android 源码固定在 `pt-pd2508-starkylin2.0_dev` 的一份版本清单上。编译机建立独立检出并复用原构建缓存，叠加应用、虚拟机服务和网络补丁，按 `pd2508-bp4a-userdebug` 构建。集成结果进入 `super.img`，这个镜像容纳 Android 的多个系统分区。新的 `super.tar.gz` 装入 XHyper 安装项，双入口镜像仍保留原来的 pKVM 安装载荷。[固定源码清单](../artifacts/integrated-iso-20261208/frozen-aosp-manifest.xml) · [产品集成脚本](../artifacts/integrated-iso-20261208/stage-product.sh) · [安装镜像重构记录](../artifacts/integrated-iso-20261208/mac-fix/README.md)
+
+| 产物 | 来源 |
+| --- | --- |
+| `AgentOs.apk` 和 `AgentOsRuntime.apk` | 从本仓库的 Android 应用和运行时代码随系统编译，由 Android 平台密钥签名。应用显示网页，运行时提供网页转发和状态查询。[产品清单](../android/product/agent-os.mk) · [应用读回校验](../artifacts/integrated-iso-20261208/mac-fix/compiler/receipts/android/app-apk.sha256) |
+| `xkernel_vm_service` | 从已有的 x-kernel 虚拟机服务源码 `5251ae1ee93f` 加上本仓库的 Agent OS 适配补丁后构建，负责创建虚拟机并打开网页和控制通道。[服务构建输入](../android/product/README.md) · [Agent OS 适配补丁](../android/product/patches/xkernel-vm-service-agent-os.patch) |
+| `virtmgr`、`vmnic` 和 `crosvm` | 前两个随 Android 虚拟化框架重新构建，加入每台虚拟机的网卡地址配置和共享网桥修复。XHyper 安装项使用基线中已适配 XHyper 的 `crosvm`，源码提交为 `0c0fadc1e672`。修订分区读回的 `crosvm` 与基线的散列一致。[基线的 Android 产物来源](../artifacts/integrated-iso-20261208/frozen-android-provenance.json) · [修订分区读回记录](../artifacts/integrated-iso-20261208/mac-fix/compiler/r2-inputs.txt) |
+| Android 宿主内核和 `xhyper.img` | 沿用冻结基线的启动载荷。两个安装项使用同一份来自麒麟 Linux 内核仓库（`klinux`）提交 `7afaa6ce029f` 的宿主内核。XHyper 安装项的启动包由 XHyper `754de935f46b`、飞腾 D3000M 平台的资源管理器 `7e035206d746` 和该宿主内核组成。[宿主内核来源](../artifacts/integrated-iso-20261208/frozen-host-provenance.json) · [XHyper 打包来源](../artifacts/integrated-iso-20261208/frozen-xhyper-provenance.json) |
+| V10 虚拟机磁盘 | 沿用冻结对照 ISO 中的 `images/kylinos-desktop.tar.gz` 和原虚拟机配置。两个安装项引用同一份桌面磁盘归档。已有记录可追溯至冻结 ISO 和归档内 QCOW2 磁盘的散列，更早的下载地址尚未找到可核对的记录。[基线磁盘散列](../artifacts/integrated-iso-20261208/frozen-BUILD-IDENTITY.txt) · [镜像内的路径回读](../artifacts/integrated-iso-20261208/mac-fix/iso-dual/v10-links.txt) |
+
 ## 装机后的验证结果
 
 2026 年 12 月 8 日，在 `10.42.27.18` 上从修订后的安装镜像重新安装系统并验证。Agent OS 首次请求启动后约 **17 秒**，虚拟机报告 DSH 网页就绪。V10 以原来的 **6 GiB 内存配置**启动，两台虚拟机都完成了外部 HTTPS 请求。V10 正常退出后，网桥地址保持一致，原 x-kernel 虚拟机再次完成外部 HTTPS 请求。[装机后验收记录](../artifacts/integrated-iso-20261208/board-r2-install-20261208/README.md)
