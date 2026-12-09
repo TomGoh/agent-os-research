@@ -70,11 +70,17 @@ Android 把网桥登记为网络共享服务（Tethering）的内部接口。服
 
 ### x-kernel 侧挂载和 DSH 入口
 
-1. `agentos` 分支的 ARM64 配置解析出 `KFEAT_FS_9P=y` 与 `KFEAT_DRIVER_VIRTIO_9P=y`。x-kernel 初始化文件系统时，用 Virtio-9P 客户端把 Android 导出挂载在 `/mnt/hostshare`。普通文件创建使用 9P2000.L 的 `TLCREATE`，并保留父目录的文件句柄。早期实现以 `TMKNOD` 创建普通文件，Android 侧 9P 服务端拒绝这类请求，因此当时能读写已有文件，无法新建普通文件。[x-kernel 分支](https://gitee.com/jose47/x-kernel/tree/agentos) · [创建文件的测试记录](../artifacts/xkernel-shared-storage-20261209/README.md#x-kernel-的实现)
+1. `agentos` 分支的 ARM64 配置解析出 `KFEAT_FS_9P=y` 与 `KFEAT_DRIVER_VIRTIO_9P=y`。本镜像提供一块标签为 `sl-shared` 的 Virtio-9P 设备。初始化文件系统时，x-kernel 使用这块设备创建 9P 客户端，发送 `TVERSION` 协商 `9P2000.L`，再以 `TATTACH` 取得指向导出根目录的 9P 句柄。挂载完成后，Guest 对 `/mnt/hostshare` 的文件操作可以通过这个客户端访问 Android 导出。[x-kernel 挂载实现](https://gitee.com/jose47/x-kernel/blob/c91881093bf4bdc484883c6090a92c05612c90e9/fs/boot/src/lib.rs) · [协议客户端](https://gitee.com/jose47/x-kernel/blob/c91881093bf4bdc484883c6090a92c05612c90e9/net/9p/src/client.rs)
 2. `guest/start.sh` 从 `/proc/mounts` 检查 `/mnt/hostshare` 是否确实挂载了 `9p`，再将它绑定挂载到 `/mnt/sl-shared`。脚本在 Guest 主目录 `/root` 创建 `Android` 符号链接，指向这个挂载点。DSH 目录选择器从 Guest 主目录打开，因此能从列表进入同一份共享存储。`AGENTOS_WORKSPACE` 未设置时，脚本将它设为 `/mnt/sl-shared`，供 DSH 管理器启动初始版本时选作工作区。[启动脚本](../guest/start.sh) · [DSH 管理器](../guest/agentos-dsh.mjs) · [目录选择器实测](../artifacts/xkernel-shared-storage-20261209/workspace-picker.txt)
 3. 共享设备缺失或内核挂载失败时，内核记录原因并继续启动。启动程序只有在检测到有效共享挂载时才设置共享工作区。未指定其他路径时，DSH 初始版本使用实例盘中的 `/root/dsh-workspace`。正常共享启动可检查串口的 `AGENT_OS_GUEST_SHARED_PICKER_ENTRY` 和 `AGENT_OS_GUEST_SHARED_WORKSPACE`，后者对应由启动程序设置默认路径的情况。[无共享设备的启动测试](../artifacts/xkernel-shared-storage-20261209/without-share.txt) · [共享目录验收步骤](validation.md#检查-android-共享工作区)
 
-从 DSH 读取或写入共享文件时，请求沿 Guest 文件系统、Virtio-9P 设备和 Android 上的 9P 服务端双向传递。网页和控制请求使用各自的 vsock 端口，外部 HTTPS 使用虚拟网卡和共享网桥。V10 通过独立的 Virtio-FS 导出访问 Android 的部分目录。两台虚拟机在共享范围重叠处访问的是同一份 Android 文件。[系统数据流](README.md#android-文件怎样成为工作区) · [V10 实际挂载点](../artifacts/xkernel-shared-storage-20261209/v10-shared-mounts.txt)
+### 一次文件请求怎样往返
+
+DSH 打开共享目录里的 `Documents/notes.txt` 时，Guest 文件系统把路径解析转交给 9P 客户端。需要查找 Android 文件时，客户端发送 `TWALK`，从已有目录句柄逐段查找，再用 `TLOPEN` 打开文件。`TREAD` 携带要读取的偏移和长度，`TWRITE` 携带偏移和要写入的字节。x-kernel 的 Virtio-9P 驱动把编码后的请求缓冲区和用于接收结果的缓冲区提交给 virtqueue（虚拟设备的共享队列）。Android 上 `crosvm` 的 9P 服务端处理请求，在导出的目录内执行文件操作，再通过该队列返回文件内容、写入长度或错误。上层应用通过普通文件接口收到结果。[x-kernel 9P 客户端](https://gitee.com/jose47/x-kernel/blob/c91881093bf4bdc484883c6090a92c05612c90e9/net/9p/src/client.rs) · [Virtio-9P 驱动的请求和完成处理](https://gitee.com/jose47/x-kernel/blob/c91881093bf4bdc484883c6090a92c05612c90e9/drivers/devices/virtio/src/virtio_9p.rs)
+
+新建普通文件使用 `TLCREATE`，这条请求会把传入的目录句柄变成打开后的文件句柄。客户端先复制目录句柄，再用副本创建文件，保留原句柄供后续目录操作。早期实现用 `TMKNOD` 创建普通文件，Android 的 9P 服务端拒绝该请求，当时已有文件可以读写，新建普通文件失败。[创建文件的测试记录](../artifacts/xkernel-shared-storage-20261209/README.md#x-kernel-的实现)
+
+网页和控制请求使用各自的 vsock 端口，外部 HTTPS 使用虚拟网卡和共享网桥，文件操作使用 Virtio-9P 的设备队列。V10 通过独立的 Virtio-FS 导出访问 Android 的部分目录。两台虚拟机在共享范围重叠处访问的是同一份 Android 文件。[共享文件链路图](README.md#android-文件怎样成为工作区) · [V10 实际挂载点](../artifacts/xkernel-shared-storage-20261209/v10-shared-mounts.txt)
 
 ## 磁盘和软件更新
 

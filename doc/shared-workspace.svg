@@ -1,0 +1,99 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1240" height="806" viewBox="0 0 1240 806" role="img" aria-labelledby="title desc">
+  <title id="title">Android 文件怎样成为 DSH 工作区</title>
+  <desc id="desc">在安装镜像的非保护 AVF 实例中，xkernel_vm_service 读取 share_android_storage 配置。启用后，服务通过 AVF 向 crosvm 传入固定参数 --shared-dir=/storage/emulated/0:sl-shared:type=p9。Android init 为服务添加 everybody 附加组，使 crosvm 能经过现有的 Android FUSE 存储入口。文件读写经 Android 的 /storage/emulated/0、crosvm 9P 服务端、Virtio-9P 设备和 x-kernel 的 9P 客户端双向传递。内核将共享挂载到 /mnt/hostshare，Guest 启动脚本再将它绑定挂载到 /mnt/sl-shared。未显式设置工作目录时，DSH 使用 /mnt/sl-shared。符号链接 /root/Android 只为 DSH 目录选择器指向该挂载点。三个视角下的 Documents/notes.txt 都是同一份文件。</desc>
+  <defs>
+    <style>
+      text { font-family: "Noto Sans CJK SC", "Microsoft YaHei", "PingFang SC", sans-serif; fill: #17283f; }
+      .title { font-size: 29px; font-weight: 700; }
+      .subtitle { font-size: 16px; fill: #475972; }
+      .section { font-size: 19px; font-weight: 700; }
+      .name { font-size: 17px; font-weight: 700; }
+      .detail { font-size: 14px; fill: #354963; }
+      .code { font-family: "DejaVu Sans Mono", "Consolas", monospace; font-size: 14px; fill: #354963; }
+      .config { fill: none; stroke: #27616d; stroke-width: 2; marker-end: url(#config); }
+      .files { fill: none; stroke: #8a6438; stroke-width: 2; marker-start: url(#files); marker-end: url(#files); }
+      .mount { fill: none; stroke: #8a6438; stroke-width: 2; marker-end: url(#files); }
+      .link { fill: none; stroke: #6853a0; stroke-width: 2; marker-end: url(#link); }
+    </style>
+    <marker id="config" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#27616d"/></marker>
+    <marker id="files" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" fill="#8a6438"/></marker>
+    <marker id="link" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#6853a0"/></marker>
+  </defs>
+
+  <rect width="1240" height="806" rx="22" fill="#f7f9fc"/>
+  <text x="38" y="56" class="title">Android 文件怎样成为 DSH 工作区</text>
+  <text x="40" y="86" class="subtitle">在 Android 和虚拟机中，可以通过不同的路径访问同一份共享文件。</text>
+
+  <rect x="36" y="112" width="1168" height="184" rx="16" fill="#eaf5f6" stroke="#b2ced3"/>
+  <text x="58" y="144" class="section">启动时配置共享</text>
+  <g fill="#fff" stroke="#b2ced3">
+    <rect x="58" y="160" width="268" height="87" rx="10"/>
+    <rect x="376" y="160" width="287" height="87" rx="10"/>
+    <rect x="715" y="160" width="467" height="87" rx="10"/>
+  </g>
+  <text x="75" y="188" class="name">安装镜像的实例配置</text>
+  <text x="75" y="221" class="code">share_android_storage: true</text>
+  <text x="393" y="188" class="name">虚拟机服务读取配置</text>
+  <text x="393" y="211" class="code">xkernel_vm_service</text>
+  <text x="393" y="233" class="detail">仅在非保护 AVF 实例中启用</text>
+  <text x="732" y="188" class="name">AVF 向 crosvm 传入固定导出参数</text>
+  <text x="732" y="221" class="code">--shared-dir=/storage/emulated/0:sl-shared:type=p9</text>
+  <path class="config" d="M329 203H373"/>
+  <path class="config" d="M666 203H712"/>
+  <text x="58" y="275" class="detail">Android init 将 everybody 加入服务附加组，使 crosvm 能经过 /storage 访问现有 FUSE 存储。</text>
+
+  <rect x="36" y="319" width="1168" height="356" rx="16" fill="#fff8eb" stroke="#d8c299"/>
+  <text x="58" y="352" class="section">双向文件读写</text>
+  <rect x="56" y="370" width="419" height="154" rx="12" fill="#eaf5f6" stroke="#b2ced3"/>
+  <rect x="700" y="370" width="484" height="283" rx="12" fill="#f2eef9" stroke="#c9bce0"/>
+  <text x="73" y="401" class="name">Android 宿主系统</text>
+  <text x="718" y="401" class="name">x-kernel 虚拟机</text>
+
+  <g fill="#fff" stroke="#b2ced3">
+    <rect x="73" y="417" width="192" height="83" rx="9"/>
+    <rect x="307" y="417" width="150" height="83" rx="9"/>
+  </g>
+  <text x="87" y="443" class="name">原始共享目录</text>
+  <text x="87" y="466" class="code">/storage/emulated/0</text>
+  <text x="87" y="487" class="detail">Android 用户 0</text>
+  <text x="323" y="443" class="name">crosvm</text>
+  <text x="323" y="470" class="detail">9P 服务端</text>
+
+  <rect x="499" y="417" width="178" height="83" rx="9" fill="#fff" stroke="#d8c299"/>
+  <text x="588" y="443" class="name" text-anchor="middle">Virtio-9P 设备</text>
+  <text x="588" y="470" class="detail" text-anchor="middle">标签 sl-shared</text>
+
+  <g fill="#fff" stroke="#c9bce0">
+    <rect x="718" y="417" width="180" height="83" rx="9"/>
+    <rect x="942" y="417" width="222" height="83" rx="9"/>
+    <rect x="718" y="554" width="180" height="81" rx="9"/>
+    <rect x="942" y="554" width="222" height="81" rx="9"/>
+  </g>
+  <text x="733" y="443" class="name">9P 客户端</text>
+  <text x="733" y="470" class="detail">由 x-kernel 内核驱动</text>
+  <text x="958" y="443" class="name">内核挂载点</text>
+  <text x="958" y="470" class="code">/mnt/hostshare</text>
+
+  <path class="files" d="M268 458H304"/>
+  <path class="files" d="M460 458H496"/>
+  <path class="files" d="M680 458H715"/>
+  <path class="files" d="M901 458H939"/>
+
+  <path class="mount" d="M1053 503V551"/>
+  <text x="1066" y="531" class="detail">脚本绑定挂载</text>
+  <text x="733" y="579" class="name">目录选择器入口</text>
+  <text x="733" y="601" class="code">/root/Android</text>
+  <text x="733" y="622" class="detail">符号链接</text>
+  <path class="link" d="M901 598H939"/>
+  <text x="958" y="579" class="name">DSH 默认工作目录</text>
+  <text x="958" y="601" class="code">/mnt/sl-shared</text>
+  <text x="958" y="622" class="detail">未显式设置工作目录时使用</text>
+
+  <rect x="36" y="697" width="1168" height="87" rx="12" fill="#eef3f9" stroke="#bfcee0"/>
+  <text x="57" y="725" class="name">同一份文件的三个路径</text>
+  <text x="57" y="756" class="code">/storage/emulated/0/Documents/notes.txt</text>
+  <text x="418" y="756" class="name" text-anchor="middle">＝</text>
+  <text x="451" y="756" class="code">/mnt/sl-shared/Documents/notes.txt</text>
+  <text x="780" y="756" class="name" text-anchor="middle">＝</text>
+  <text x="815" y="756" class="code">/root/Android/Documents/notes.txt</text>
+</svg>

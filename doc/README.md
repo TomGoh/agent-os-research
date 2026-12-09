@@ -39,11 +39,18 @@ Android 还通过另一条套接字连接查询 DSH 是否就绪、取得网页�
 
 ## Android 文件怎样成为工作区
 
-Android 文件管理器中的内部共享存储对应用户 0 的 `/storage/emulated/0`。包含共享存储的镜像会把这一整棵目录交给 Agent OS 实例，包括其中的 `Documents`、`Download` 和 `DCIM`。范围以这个路径为边界，Android 应用的私有数据目录位于其他路径。
+DSH 的窗口显示在 Android 桌面上，实际打开、读取和修改文件的是 x-kernel 虚拟机里的 DSH 进程。虚拟机有自己的盘和目录，Android 文件管理器里的 `Documents` 起初并不在这块盘上。共享存储让虚拟机能像打开本地文件一样，读写保存在 Android 上的原文件。
 
-Android 的虚拟机程序 `crosvm` 通过 Virtio-9P 文件设备提供这个目录。DSH 在 x-kernel 虚拟机里访问 `/mnt/sl-shared` 时，x-kernel 把文件操作交给 `crosvm`，由它访问 Android 上的原文件。比如在 DSH 中保存 `/mnt/sl-shared/Documents/notes.txt`，Android 文件管理器可直接在 `Documents` 中打开该文件。上图中的共享文件通道由这个虚拟设备提供。[挂载、权限与回退配置](implementation.md#android-共享目录怎样接入虚拟机)
+1. **Android 选定共享范围。** Android 文件管理器里的内部共享存储对应用户 0 的 `/storage/emulated/0`，包括 `Documents`、`Download` 和 `DCIM`。启动 Agent OS 虚拟机时，管理服务通过 Android 虚拟化框架（AVF）把这个路径交给负责提供虚拟设备的 `crosvm`。`crosvm` 将这个目录作为共享的根，Android 应用自己的私有目录位于这个范围之外。
+2. **虚拟机把共享目录接入自己的文件系统。** x-kernel 找到 `crosvm` 提供的文件设备，两端约定怎样发送“列目录”“读文件”“写文件”之类的请求。这套请求格式叫 **9P**。**Virtio** 是两端交换这些请求和结果的虚拟设备接口。连接就绪后，x-kernel 把共享目录接到 `/mnt/hostshare`。启动脚本再用绑定挂载，在 `/mnt/sl-shared` 打开访问同一目录的第二个路径。
+3. **DSH 把共享路径显示为工作区。** DSH 的「添加工作区」从虚拟机主目录开始。启动脚本在这里创建名为 **Android** 的链接，打开它就会进入 `/mnt/sl-shared`。用户可以选择整个共享目录或其中一个子目录。共享可用且未另外指定路径时，DSH 默认使用 `/mnt/sl-shared`。共享不可用时，DSH 仍可使用实例盘内的本地工作目录。
+4. **Android 读写原文件，结果返回虚拟机。** 例如 DSH 打开 `Documents/notes.txt` 时，x-kernel 把查找、打开和读取请求通过这个虚拟设备交给 `crosvm`。`crosvm` 从 Android 原目录取出文件内容，沿同一设备返回给 x-kernel。保存改动时，`crosvm` 写入 `/storage/emulated/0/Documents/notes.txt`，所以 Android 文件管理器可以直接打开修改后的文件。打开目录选择器的网页请求使用[上一节的本机网页通道](#一条对话怎样到达模型并返回)，读取文件本身使用下图中的文件设备。
 
-在 DSH 的「添加工作区」界面，从「主目录」点开 **Android**，选择共享根目录或子目录。这个入口指向虚拟机内的 `/mnt/sl-shared`。共享可用且未另行指定工作区时，DSH 默认使用这个挂载点。共享不可用时，软件仍可使用实例盘中的本地工作目录。[选择器实机记录](../artifacts/xkernel-shared-storage-20261209/workspace-picker.txt)
+![Android 共享工作区链路。从 Android 的 /storage/emulated/0 经 crosvm 和 Virtio-9P 到 x-kernel 的 /mnt/hostshare，再通过绑定挂载和主目录 Android 链接提供给 DSH。](shared-workspace.svg)
+
+图中的 `everybody` 是 Android 给虚拟机服务的附加组，用于访问 `/storage` 下由 FUSE 提供的共享目录。FUSE 是 Android 在这一层提供目录访问的文件系统接口。图下方的三个文件路径对应 Android 上的同一份 `notes.txt`。
+
+[挂载、权限与协议细节](implementation.md#android-共享目录怎样接入虚拟机) · [选择器实机记录](../artifacts/xkernel-shared-storage-20261209/workspace-picker.txt)
 
 V10 通过另一套名为 Virtio-FS 的文件设备共享若干 Android 目录。在实机上，V10 的 `/mnt/sk-shared/文档` 与 Agent OS 的 `/mnt/sl-shared/Documents` 对应 Android 上的同一个 `Documents` 目录。实测中，V10 从自己的挂载点读回了 Android 和 x-kernel 创建的文件。[V10 挂载点](../artifacts/xkernel-shared-storage-20261209/v10-shared-mounts.txt) · [文件读回](../artifacts/xkernel-shared-storage-20261209/v10-read-shared-files.txt)
 
