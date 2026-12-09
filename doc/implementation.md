@@ -71,7 +71,8 @@ Android 把网桥登记为网络共享服务（Tethering）的内部接口。服
 | `/opt/agent-os/guest` | 启动程序、网络配置脚本、DSH 管理器和虚拟套接字中继。 |
 | `/opt/deepseek-harness` | 随安装镜像交付的初始 DSH 软件。 |
 | `/root/.dsh` | 初始版本的 DSH 用户状态及配置，包括用户后来录入的模型配置。 |
-| `/root/dsh-workspace` | 默认工作区。切换 DSH 版本后继续从此路径访问工作区。 |
+| `/root/dsh-workspace` | 未开启 Android 存储共享时的默认工作目录。 |
+| `/mnt/sl-shared`、`~/Android` | 开启共享后，DSH 以共享挂载点作为默认工作目录。在「添加工作区」的主目录列表中，选择 `Android` 进入同一份共享存储。 |
 | `/run/agent-os` | 本次启动期间使用的就绪标记和控制套接字。 |
 | `/var/lib/agent-os` | 下载的发行包、版本专用的数据目录以及 `active.json` 中的激活版本记录。 |
 

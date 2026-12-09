@@ -14,6 +14,8 @@ Android 应用使用的 `xkernel_vm_service` 通过已有的 AVF 参数接口传
 
 本次设备使用调试环境中的临时绑定挂载，Android 重启后会恢复使用系统镜像内的服务和配置。要使共享在系统启动后生效，需把补丁、虚拟机载荷和启用共享的产品配置打入安装镜像。实机验证覆盖普通文件读写、新建和重命名。
 
+DSH 的目录选择器打开时从 Guest 主目录开始浏览。后续验证在主目录增加 `Android` 链接，指向现有的 `/mnt/sl-shared` 挂载点。重新打开应用后，选择器显示该入口，点进去能够浏览 Android 的 `DCIM`、`Documents`、`Download` 等目录。[启动与界面验证](workspace-picker.txt)
+
 ## 重建并验证
 
 1. 在独立检出中按[冻结内核构建记录](../xkernel-dsh-npvm-20261208/rebase/README.md)获取 `7745e7a57ec2`，对该检出应用 [x-kernel 补丁](x-kernel-9p.patch)。从 ARM64 的 `gunyah_crosvm_defconfig` 初始化 `.config`，设置 `KFEAT_FS_9P=y` 与 `KFEAT_DRIVER_VIRTIO_9P=y`，运行 `make defconfig`，确认生效后运行 `make build`。

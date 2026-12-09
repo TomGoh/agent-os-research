@@ -14,7 +14,7 @@
 
 在非保护 AVF 配置中，可以用 `share_android_storage` 显式开启共享。先在虚拟机服务的 Agent OS 适配上叠加[共享补丁](patches/xkernel-vm-service-android-share.patch)，再用开启 Virtio-9P 的 x-kernel 构建虚拟机载荷。该开关缺省关闭。开启后，服务以 `sl-shared` 标签导出 Android 用户 0 的 `/storage/emulated/0`。Android 初始化程序给该服务添加现有的 `everybody` 组，以经过原有 FUSE 存储入口。[内核构建与实机记录](../../artifacts/xkernel-shared-storage-20261209/README.md)
 
-x-kernel 将共享目录挂载到 `/mnt/hostshare`。Guest 启动程序把同一个挂载呈现在 `/mnt/sl-shared`，并将整个共享目录作为 DSH 的默认工作目录。此时 Guest 可以访问 Android 允许访问的共享存储内容，DSH 的会话和模型配置仍保存在其虚拟机实例盘中。[Guest 启动程序](../../guest/start.sh)
+x-kernel 将共享目录挂载到 `/mnt/hostshare`。Guest 启动程序把同一个挂载呈现在 `/mnt/sl-shared`，并将整个共享目录作为 DSH 的默认工作目录。DSH 的目录选择器从 Guest 主目录打开，因此启动程序也在主目录内提供 `Android` 入口。选择这个入口或其中的子目录即可添加相应的工作区。DSH 的会话和模型配置保存在虚拟机实例盘中。[Guest 启动程序](../../guest/start.sh)
 
 ## 网络和生命周期
 

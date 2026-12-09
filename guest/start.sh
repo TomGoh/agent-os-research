@@ -33,19 +33,30 @@ has_9p_mount() {
     /bin/busybox awk -v path="$1" '$2 == path && $3 == "9p" { found = 1 } END { exit !found }' /proc/mounts
 }
 
-if has_9p_mount /mnt/hostshare; then
-    shared=/mnt/sl-shared
-    if has_9p_mount "$shared" || {
+shared=/mnt/sl-shared
+picker_entry="$HOME/Android"
+if has_9p_mount /mnt/hostshare && ! has_9p_mount "$shared"; then
+    if ! {
         /bin/busybox mkdir -p "$shared" &&
         /bin/busybox mount -o bind /mnt/hostshare "$shared"
     }; then
-        if [ -z "${AGENTOS_WORKSPACE+x}" ]; then
-            export AGENTOS_WORKSPACE="$shared"
-            echo "AGENT_OS_GUEST_SHARED_WORKSPACE=$shared"
-        fi
-    else
         echo 'AGENT_OS_GUEST_SHARED_MOUNT_FAILED' >&2
     fi
+fi
+
+picker_target=$(/bin/busybox readlink "$picker_entry" 2>/dev/null || :)
+if has_9p_mount "$shared"; then
+    if [ "$picker_target" = "$shared" ] || /bin/busybox ln -sT "$shared" "$picker_entry"; then
+        echo "AGENT_OS_GUEST_SHARED_PICKER_ENTRY=$picker_entry"
+    else
+        echo 'AGENT_OS_GUEST_SHARED_PICKER_ENTRY_UNAVAILABLE' >&2
+    fi
+    if [ -z "${AGENTOS_WORKSPACE+x}" ]; then
+        export AGENTOS_WORKSPACE="$shared"
+        echo "AGENT_OS_GUEST_SHARED_WORKSPACE=$shared"
+    fi
+elif [ "$picker_target" = "$shared" ]; then
+    /bin/busybox rm -- "$picker_entry" || echo 'AGENT_OS_GUEST_SHARED_PICKER_CLEANUP_FAILED' >&2
 fi
 
 if [ "${AGENTOS_PRECONFIGURED_NETWORK:-0}" != 1 ]; then

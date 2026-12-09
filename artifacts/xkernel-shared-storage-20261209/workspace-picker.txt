@@ -1,0 +1,10 @@
+2026-12-09 10:01 +08:00, Android 10.42.27.18
+Before: the initial directory picker was rooted at the Guest home and had no Android entry.
+b024f455201ac114f20df9e4687fd570f9ffa15d6acdac59beb2e9953bdc821d  /data/local/tmp/aos-picker2-1209/disk/opt/agent-os/guest/start.sh
+AGENT_OS_GUEST_SHARED_PICKER_ENTRY=/root/Android
+AGENT_OS_GUEST_SHARED_WORKSPACE=/mnt/sl-shared
+AGENT_OS_GUEST_READY
+V10 process preserved: 15730
+state=READY seq=24 op=7 instance=4 cid=2054 reclaim_confirmed=false protected=false without_firmware=false dice=false memory_mib=2048 cpus=2 readiness=true via_avf=true uptime=93s reason="" last_exit="stopped on request" session=afbc568d-5c86-43d2-8e92-813297c9db65/22152/43129347
+After: the Android entry appeared in the initial home directory list.
+Clicked Android in the Agent OS WebView folder picker. The breadcrumb was 主目录 > Android, and the list included DCIM, Documents and Download.
